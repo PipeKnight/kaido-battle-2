@@ -1,4 +1,4 @@
-# Kaido Battle 2: Chain Reaction / Kaido Racer — static recompilation
+# Kaido Racer / Kaido Battle 2: Chain Reaction
 
 An early, unreleased port of the 2004 Genki mountain racer for PS2. Supply your
 own DVD image. The Emotion Engine program is translated on your computer and
