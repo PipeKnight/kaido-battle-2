@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 
 CLOCK = "1700000000"
 
@@ -48,6 +49,9 @@ def main():
     parser.add_argument("out", type=Path, help="new output folder")
     parser.add_argument("--frames", type=int, required=True)
     parser.add_argument("--inputs", type=Path, help="text file of FRAME:BUTTON:HOLD or FRAME:AXIS:VALUE:HOLD")
+    parser.add_argument("--replay", type=Path, help="driver.inputs of an earlier run, replayed as plain pad input")
+    parser.add_argument("--driver", help="program in tools/ that plays through the PS2_DRIVE hook")
+    parser.add_argument("--driver-args", default="", help="its options, as one string")
     parser.add_argument("--at", type=int, nargs="*", default=[])
     parser.add_argument("--every", type=int)
     parser.add_argument("--card", type=Path, help="copy this memory card into the run")
@@ -74,6 +78,11 @@ def main():
     for token in args.inputs.read_text().split("\n") if args.inputs else []:
         for item in token.split("#")[0].split():
             command += ["--press" if item.count(":") == 2 else "--axis", item]
+    if args.replay:
+        sys.path.insert(0, str(Path(__file__).parent))
+        from hook import plain_inputs
+        for item in plain_inputs(args.replay, args.frames):
+            command += ["--press" if item.count(":") == 2 else "--axis", item]
     if args.load_state:
         command += ["--load-state", args.load_state.resolve()]
     if args.save_state:
@@ -81,8 +90,20 @@ def main():
     env = {k: v for k, v in os.environ.items() if not k.startswith("PS2_")}
     env["PS2_GS"] = args.renderer
     env.update(item.split("=", 1) for item in args.set)
-    with (out / "run.log").open("wb") as log:
-        code = subprocess.run(command, cwd=out, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=args.timeout).returncode
+    driver = None
+    if args.driver:
+        os.mkfifo(out / "commands")
+        os.mkfifo(out / "replies")
+        env["PS2_DRIVE"] = str(out / "commands") + "," + str(out / "replies")
+        driver = subprocess.Popen([sys.executable, "-B", Path(__file__).with_name(args.driver), out, *args.driver_args.split()])
+    try:
+        with (out / "run.log").open("wb") as log:
+            code = subprocess.run(command, cwd=out, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=args.timeout).returncode
+        if driver and driver.wait(60):
+            raise SystemExit("The driver failed")
+    finally:
+        if driver and driver.poll() is None:
+            driver.kill()
     if code:
         raise SystemExit(f"Runner exited with {code}; see {out / 'run.log'}")
     lines = summarize(out, args.frames, args.allow_misses)

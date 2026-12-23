@@ -1,0 +1,128 @@
+"""Drive a course along the road line the game keeps in memory. Started by probe.py --driver through the PS2_DRIVE hook.
+
+It only reads the car position and the road, and answers with ordinary pad input, which hook.py records for a replay
+without this program. Addresses belong to the European disc, SLES_531.91 v1.02.
+"""
+import argparse
+import json
+import math
+from pathlib import Path
+import struct
+
+from hook import BUTTONS, CROSS, SQUARE, Hook
+
+CAR = 0x004365B0  # x, y, z in metres
+FRONT, REAR = 0x01EEB020, 0x01EEB2A0  # left wheels; the line between them is where the car points
+RATE = 60  # the game advances 1/60 s per frame, in the 50 Hz mode too
+STEP = 2.5  # metres between road points
+# Course sections: address of the first centre point, records of 32 bytes starting with x, y, z, number of points.
+COURSES = {"hakone-down": [(0x00B8C348, 565, True), (0x00B7DB8C, 740, True)]}
+
+
+def road(hook, name):
+    points = []
+    for address, count, backwards in COURSES[name]:
+        data = hook.read(address, 32 * count)
+        part = [struct.unpack_from("<3f", data, 32 * i) for i in range(count)]
+        points += [(p[0], p[2]) for p in (reversed(part) if backwards else part)]
+    gaps = [math.dist(a, b) for a, b in zip(points, points[1:])]
+    if not all(0.5 < g < 6 for g in gaps):
+        raise SystemExit(f"The road is not where it was expected (steps {min(gaps):.1f} to {max(gaps):.1f} m)")
+    return points
+
+
+def angle(a, b):
+    return math.atan2(b[1] - a[1], b[0] - a[0])
+
+
+class Pilot:
+    def __init__(self, path, args):
+        self.path, self.a = path, args
+        self.at = self.last = self.yaw = None
+        self.slow = self.back = 0
+        self.travel = 0.0
+        n = len(path)
+        span = 4
+        bends = [0.0] * n
+        for i in range(span, n - span):
+            a, b, c = path[i - span], path[i], path[i + span]
+            bends[i] = math.remainder(angle(b, c) - angle(a, b), math.tau) / (span * STEP)
+        self.bends = bends
+        self.limit = [min(args.top, math.sqrt(args.grip / abs(b))) if abs(b) > 1e-4 else args.top for b in bends]
+        for i in range(n - 2, -1, -1):  # brake early enough for what follows
+            self.limit[i] = min(self.limit[i], math.sqrt(self.limit[i + 1] ** 2 + 2 * args.brake * STEP))
+
+    def step(self, me):
+        a, path = self.a, self.path
+        if self.last is None:
+            self.last = me
+            self.at = min(range(len(path)), key=lambda i: math.dist(path[i], me))
+            return CROSS, 128, 0.0, 0.0
+        vx, vz = (me[0] - self.last[0]) * RATE, (me[1] - self.last[1]) * RATE
+        self.last = me
+        v = math.hypot(vx, vz)
+        self.travel += v / RATE
+        self.at = min(range(max(0, self.at - 3), min(len(path), self.at + 12)), key=lambda i: math.dist(path[i], me))
+        i = self.at
+        heading = math.atan2(vz, vx) if v > 2 else self.yaw if self.yaw is not None else angle(path[i], path[min(i + 2, len(path) - 1)])
+        turn = math.remainder(heading - self.yaw, math.tau) * RATE if self.yaw is not None else 0.0
+        self.yaw = heading
+        side = math.sin(math.atan2(me[1] - path[i][1], me[0] - path[i][0]) - angle(path[i], path[min(i + 1, len(path) - 1)])) * math.dist(path[i], me)
+        target = path[min(len(path) - 1, i + max(2, round((a.near + a.ahead * v) / STEP)))]
+        distance = math.dist(me, target)
+        error = math.remainder(angle(me, target) - heading, math.tau)
+        want = 2 * v * math.sin(error) / max(distance, 1)  # yaw rate that leads through the target point
+        steer = a.gain * (want + a.damp * (want - turn)) / max(v, 5) * 10
+        limit = self.limit[min(len(path) - 1, i + round(v * 0.25 / STEP))]
+        if self.back:
+            self.back -= 1
+            return SQUARE, 128 - int(100 * math.copysign(1, error)), v, side
+        self.slow = self.slow + 1 if v < 1.5 and self.travel > 10 else 0
+        if self.slow > 90:
+            self.slow, self.back = 0, 90
+        stick = max(0, min(255, round(128 + 127 * max(-1, min(1, steer)))))
+        buttons = SQUARE if v > limit + 1.5 else CROSS if v < limit else 0
+        return buttons, stick, v, side
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--course", choices=COURSES, default="hakone-down")
+    parser.add_argument("--grip", type=float, default=7.0, help="cornering, m/s2")
+    parser.add_argument("--brake", type=float, default=5.0, help="braking, m/s2")
+    parser.add_argument("--top", type=float, default=40, help="speed limit, m/s")
+    parser.add_argument("--near", type=float, default=4.0, help="look ahead, metres")
+    parser.add_argument("--ahead", type=float, default=0.45, help="look ahead, seconds")
+    parser.add_argument("--gain", type=float, default=1.6, help="stick per yaw rate")
+    parser.add_argument("--damp", type=float, default=0.5)
+    parser.add_argument("--hold", default="", help="BUTTONS:FIRST:LAST[:STICK], joined buttons with +, for trying controls")
+    parser.add_argument("--stop", type=int, default=10**9, help="let go of the pad from this frame on")
+    args = parser.parse_args()
+    hook = Hook(args.folder)
+    pilot = None
+    held, first, last, forced = (args.hold.split(":") + [""])[:4] if args.hold else ("", 0, -1, "")
+    held = sum(BUTTONS[b] for b in held.split("+") if b)
+    with open(args.folder / "pilot.txt", "w") as log:
+        while (frame := hook.frame()) is not None:
+            if pilot is None:
+                pilot = Pilot(road(hook, args.course), args)
+            x, y, z = hook.floats(CAR, 3)
+            front, rear = hook.floats(FRONT, 3), hook.floats(REAR, 3)
+            nose = math.atan2(front[2] - rear[2], front[0] - rear[0])
+            buttons, stick, v, side = pilot.step((x, z))
+            if frame >= args.stop:
+                buttons, stick = 0, 128
+            if int(first) <= frame <= int(last):
+                buttons, stick = held, int(forced) if forced else stick
+            hook.pad(frame, buttons, stick)
+            if frame % 30 == 0:
+                log.write(f"{frame} at {pilot.at} pos {x:.1f},{y:.1f},{z:.1f} v {v:.1f} limit {pilot.limit[pilot.at]:.1f} side {side:.1f} "
+                          f"slip {math.degrees(math.remainder(nose - pilot.yaw, math.tau)) if pilot.yaw is not None else 0:.0f} "
+                          f"stick {stick} buttons {buttons:04x}{' BACK' if pilot.back else ''}\n")
+                log.flush()
+    (args.folder / "pilot.json").write_text(json.dumps(vars(args), default=str))
+
+
+if __name__ == "__main__":
+    main()
