@@ -55,7 +55,8 @@ def main():
     parser.add_argument("--save-state", help="FRAME:FILE, passed to the runner")
     parser.add_argument("--reference", type=Path)
     parser.add_argument("--allow-misses", action="store_true")
-    parser.add_argument("--renderer", default="software", choices=("software", "gpu"))
+    parser.add_argument("--renderer", default="soft", choices=("soft", "gpu"))
+    parser.add_argument("--timeout", type=int, default=1500, help="seconds")
     parser.add_argument("--set", action="append", default=[], metavar="PS2_NAME=VALUE")
     args = parser.parse_args()
     out = args.out.resolve()
@@ -81,7 +82,7 @@ def main():
     env["PS2_GS"] = args.renderer
     env.update(item.split("=", 1) for item in args.set)
     with (out / "run.log").open("wb") as log:
-        code = subprocess.run(command, cwd=out, env=env, stdout=log, stderr=subprocess.STDOUT).returncode
+        code = subprocess.run(command, cwd=out, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=args.timeout).returncode
     if code:
         raise SystemExit(f"Runner exited with {code}; see {out / 'run.log'}")
     lines = summarize(out, args.frames, args.allow_misses)
