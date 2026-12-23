@@ -4,6 +4,7 @@ It only reads the car position and the road, and answers with ordinary pad input
 without this program. Addresses belong to the European disc, SLES_531.91 v1.02.
 """
 import argparse
+from array import array
 import json
 import math
 from pathlib import Path
@@ -13,6 +14,7 @@ from hook import BUTTONS, CROSS, SQUARE, Hook
 
 CAR = 0x004365B0  # x, y, z in metres
 FRONT, REAR = 0x01EEB020, 0x01EEB2A0  # left wheels; the line between them is where the car points
+HANDBRAKE = BUTTONS["r2"]
 RATE = 60  # the game advances 1/60 s per frame, in the 50 Hz mode too
 STEP = 2.5  # metres between road points
 # Course sections: address of the first centre point, records of 32 bytes starting with x, y, z, number of points.
@@ -39,7 +41,8 @@ class Pilot:
     def __init__(self, path, args):
         self.path, self.a = path, args
         self.at = self.last = self.yaw = None
-        self.slow = self.back = 0
+        self.slow = self.back = self.pull = self.rest = self.finished = 0
+        self.nose = 0.0
         self.travel = 0.0
         n = len(path)
         span = 4
@@ -73,7 +76,18 @@ class Pilot:
         error = math.remainder(angle(me, target) - heading, math.tau)
         want = 2 * v * math.sin(error) / max(distance, 1)  # yaw rate that leads through the target point
         steer = a.gain * (want + a.damp * (want - turn)) / max(v, 5) * 10
+        if a.drift:
+            bend = self.bends[min(len(path) - 1, i + round((2 + 0.25 * v) / STEP))]
+            slip = math.degrees(math.remainder(self.nose - heading, math.tau)) if v > 4 else 0
+            self.pull, self.rest = max(0, self.pull - 1), max(0, self.rest - 1)
+            if abs(bend) > a.tight and v > 9 and abs(slip) < a.slip and not self.rest:
+                self.pull, self.rest = a.drift, a.drift + a.pause
+            if self.pull:
+                return HANDBRAKE | (CROSS if a.power else 0), 128 + int(math.copysign(127, bend)), v, side
         limit = self.limit[min(len(path) - 1, i + round(v * 0.25 / STEP))]
+        if self.finished or (v < 0.3 and self.travel > a.finish):
+            self.finished += 1  # result screens: three taps, then leave the menu alone
+            return (CROSS if self.finished % 150 < 6 and 150 <= self.finished < 600 else 0), 128, v, side
         if self.back:
             self.back -= 1
             return SQUARE, 128 - int(100 * math.copysign(1, error)), v, side
@@ -96,6 +110,14 @@ def main():
     parser.add_argument("--ahead", type=float, default=0.45, help="look ahead, seconds")
     parser.add_argument("--gain", type=float, default=1.6, help="stick per yaw rate")
     parser.add_argument("--damp", type=float, default=0.5)
+    parser.add_argument("--drift", type=int, default=0, help="handbrake pulls in corners, frames each")
+    parser.add_argument("--pause", type=int, default=30, help="frames between pulls")
+    parser.add_argument("--tight", type=float, default=0.02, help="bend that counts as a corner, 1/m")
+    parser.add_argument("--slip", type=float, default=10, help="pull again below this slip angle")
+    parser.add_argument("--power", action="store_true", help="accelerate while pulling")
+    parser.add_argument("--finish", type=float, default=1000, help="metres after which a standstill means the goal")
+    parser.add_argument("--points", type=lambda t: int(t, 0), help="address of the point total, for the log")
+    parser.add_argument("--score", help="BEFORE:AFTER:VALUE, list words that go from 0 to VALUE between two frames")
     parser.add_argument("--hold", default="", help="BUTTONS:FIRST:LAST[:STICK], joined buttons with +, for trying controls")
     parser.add_argument("--stop", type=int, default=10**9, help="let go of the pad from this frame on")
     args = parser.parse_args()
@@ -108,9 +130,20 @@ def main():
             if pilot is None:
                 pilot = Pilot(road(hook, args.course), args)
             x, y, z = hook.floats(CAR, 3)
+            points = struct.unpack("<I", hook.read(args.points, 4))[0] if args.points else 0
             front, rear = hook.floats(FRONT, 3), hook.floats(REAR, 3)
             nose = math.atan2(front[2] - rear[2], front[0] - rear[0])
+            pilot.nose = nose
             buttons, stick, v, side = pilot.step((x, z))
+            if args.score:
+                first_at, second_at, value = map(int, args.score.split(":"))
+                if frame in (first_at, second_at):
+                    words = array("I", hook.read(0x00100000, 0x01F00000))
+                    if frame == first_at:
+                        zero = words
+                    else:
+                        as_float = struct.unpack("<I", struct.pack("<f", value))[0]
+                        print("score words", [hex(0x00100000 + 4 * i) for i, w in enumerate(words) if w in (value, as_float) and zero[i] == 0])
             if frame >= args.stop:
                 buttons, stick = 0, 128
             if int(first) <= frame <= int(last):
@@ -119,7 +152,7 @@ def main():
             if frame % 30 == 0:
                 log.write(f"{frame} at {pilot.at} pos {x:.1f},{y:.1f},{z:.1f} v {v:.1f} limit {pilot.limit[pilot.at]:.1f} side {side:.1f} "
                           f"slip {math.degrees(math.remainder(nose - pilot.yaw, math.tau)) if pilot.yaw is not None else 0:.0f} "
-                          f"stick {stick} buttons {buttons:04x}{' BACK' if pilot.back else ''}\n")
+                          f"stick {stick} buttons {buttons:04x} points {points}{' BACK' if pilot.back else ''}\n")
                 log.flush()
     (args.folder / "pilot.json").write_text(json.dumps(vars(args), default=str))
 
