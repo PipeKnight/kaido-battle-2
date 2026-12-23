@@ -1,0 +1,23 @@
+# Cold boot to the grid of Turbo Festa, Hakone downhill (SLES-53191 v1.02, empty card). FRAME:BUTTON:HOLD
+# boot
+100:cross:6 300:cross:6 500:cross:6 620:cross:6 760:start:6 900:start:6 1040:start:6 1180:start:6 1320:start:6 1460:start:6 1600:start:6 
+# title
+1900:start:6 2000:start:6 2120:cross:6 2240:cross:6 2340:cross:6 
+# account
+2420:down:4 2440:down:4 2460:down:4 2480:down:4 2500:down:4 2520:right:4 2550:cross:6 2660:cross:6 2760:cross:6 2860:cross:6 2940:cross:6 
+# career
+3020:start:6 3200:start:6 3330:cross:6 3450:cross:6 3550:cross:6 
+# shop
+3630:cross:6 3750:cross:6 3870:cross:6 3990:cross:6 
+# buy
+4090:cross:6 4190:cross:6 4290:cross:6 4390:cross:6 4490:cross:6 
+# hakone
+4700:cross:6 4810:cross:6 4920:cross:6 
+# home2
+5070:start:6 5210:cross:6 5310:cross:6 5410:cross:6 
+# entry
+5560:cross:6 5660:down:4 5680:down:4 5710:cross:6 5830:cross:6 5930:cross:6 6020:cross:6 
+# race1
+6230:cross:6 6330:cross:6 6430:cross:6 6530:cross:6 
+# grid
+6890:cross:6 7010:cross:6 
