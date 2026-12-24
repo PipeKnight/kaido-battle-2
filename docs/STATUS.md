@@ -40,7 +40,7 @@ The guest clock runs at 5.9 million cycles a frame, which is the PAL rate.
 | Save and full restart, after the win | New process, card copied: 560,000 CP, Monday of day 1, 5 fans, car mileage 0.291 km. The event list shows Turbo Festa with its 1st place mark |
 | Part | Engine S Level 1 for 200,000 CP: 64 to 86 PS, 10.1 to 13.3 kgm, 700 to 702 kg. After save and full restart: 86 PS, "S Level 1" under Equipment, 312,000 CP. On the road, same driver program: 19.3 instead of 17.9 m/s at the same point of the first straight, highest reading 20.4 instead of 19.4 m/s |
 | Night battle | Rival Taichi Yumoto (Sepia Bullet) challenged in the Hakone parking area for 70,000 CP. Driven in the rain for 24.8 s until the gauge was empty: "YOU LOSE", the bet is taken, back to the parking menu. A won battle has not been seen. Road, rain, headlights and both cars look right in 14 pictures (software). `tests/night-battle.inputs` plays all of it from a cold boot, 25,836 frames, with an identical result picture |
-| Graphics card against software | Showroom: no pixel differs by more than 2 levels. Start line: about 500 pixels do; the visible part is the white frame of the small map, which lacks its right edge and has a dotted bottom edge on the card. Open defect |
+| Graphics card against software | Showroom: no pixel differs by more than 2 levels. Start line: about 500 pixels do; the visible part is the bottom edge of the small map's white frame, dotted on the card and solid in software. Open defect. (An earlier version of this file also called the right edge missing. That was wrong: enlarged, it is there) |
 
 Points come from drifting. "Collision bonus" pays 1,000 and 2,000 points in the winning run; nobody has compared that with a console.
 
@@ -64,6 +64,11 @@ road and removed body panels from the showroom car. I first took that showroom d
 
 Whole Turbo Festa course, in-car view: 54 pictures, one every 100 frames (`tests/turbo-festa.inputs` from the grid), no stretched
 polygons; all 54 equal the ones from the first patch. Other courses and cameras are unchecked.
+
+## Speed
+
+`tools/perf.py` times 900 frames of the night battle at 1x and 2x, on all allowed cores and on two, in under three minutes. No result yet:
+the one trial ran beside many other jobs. The disc needs 50 frames a second.
 
 ## Not observed
 
