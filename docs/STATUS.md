@@ -80,8 +80,17 @@ Path 3) are not taken and not compared yet.
 
 ## Speed
 
-`tools/perf.py` times 900 frames of the night battle at 1x and 2x, on all allowed cores and on two, in under three minutes. No result yet:
-the one trial ran beside many other jobs. The disc needs 50 frames a second.
+Measured on 24 December 2026 with `tools/perf.py`: 894 frames of the night battle in the rain per run, a frame budget of 20 ms (50 Hz).
+
+| Resolution, processor cores | Average fps | 1 % low fps | Median ms | 99 % ms | Worst ms | Frames over budget |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1x, 8 | 133.6 | 99.2 | 7.5 | 8.3 | 16.1 | 0 |
+| 1x, 2 | 104.2 | 60.5 | 9.8 | 15.2 | 18.4 | 0 |
+| 2x, 8 | 95.6 | 76.8 | 10.5 | 11.5 | 18.4 | 0 |
+| 2x, 2 | 77.0 | 49.5 | 13.1 | 19.3 | 22.5 | 2 |
+
+Limits: one scene, a strong graphics card, efficiency cores of a recent processor, no real window or sound device. Other work ran on the
+machine's remaining cores. No vector program was compiled or interpreted during the measurement.
 
 ## Not observed
 
