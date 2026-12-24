@@ -1,5 +1,6 @@
 """Checks of the disc reader and the player's options with made-up images. No game data."""
 import json
+import os
 from pathlib import Path
 import struct
 import subprocess
@@ -70,10 +71,12 @@ class Player(unittest.TestCase):
     def test_every_packaged_script_starts_with_an_isolated_python(self):
         """The portable Python for Windows does not look for modules beside a script; -I does the same here."""
         from package import TOOLS
-        for name in TOOLS:
-            if name.endswith(".py"):
-                with self.subTest(name):
-                    subprocess.run([sys.executable, "-I", "-B", ROOT / "tools" / name, "--help"], check=True, stdout=subprocess.DEVNULL)
+        # The helpers that only print their help belong here too: --help must work without other programs and change nothing.
+        icons = [(ROOT / f"packaging/icon.{kind}").stat().st_mtime_ns for kind in ("ico", "icns")]
+        for name in [*(n for n in TOOLS if n.endswith(".py")), "package.py", "check_artifacts.py", "check_package.py", "check_profile.py", "icons.py"]:
+            with self.subTest(name):
+                subprocess.run([sys.executable, "-I", "-B", ROOT / "tools" / name, "--help"], check=True, stdout=subprocess.DEVNULL, env=dict(os.environ, PATH=""))
+        self.assertEqual(icons, [(ROOT / f"packaging/icon.{kind}").stat().st_mtime_ns for kind in ("ico", "icns")])
 
     def test_every_launcher_argument_is_known_to_both_entry_points(self):
         options = subprocess.check_output([sys.executable, "-B", ROOT / "tools/desktop.py", "--help"], text=True)

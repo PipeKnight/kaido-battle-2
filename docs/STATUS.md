@@ -137,8 +137,15 @@ and starts the game. `tools/package.py` makes the packages; they hold no game da
 | Mods | no |
 
 RecompLauncher itself has not run the profile, and the score on its card is unknown. The workflow
-builds all three packages: run 51612378605 on commit adcefda passed for Windows, Linux and macOS, with the runtime compiled and run from the
-unpacked package on each system, and all packages hold the same files. None of them has been set up with a disc on Windows or macOS.
+builds all three packages: run 51638100418 on commit 8405e23 passed for Windows, Linux and macOS, with the runtime compiled and run from the
+unpacked package on each system, all packages hold the
+same files, and each has its icon. On Windows the test used the Python that players get. None of them has been set up with a disc on Windows or macOS.
+
+## Open: one frame of "YOU WIN"
+
+When a lost battle's result screen appears, its first frame says "YOU WIN" and every later one "YOU LOSE". Drawing every frame gives the
+same, with compiled vector code and the software renderer. Whether the console also shows that frame is unknown. The loss itself is handled
+as a loss: the bet is taken.
 
 ## Not observed
 
@@ -149,5 +156,5 @@ prints one there is unknown.
 ## Next
 
 1. Win a night battle.
-2. A test by hand; the list is in ACCEPTANCE.md.
+2. A test by hand; the list is in HAND-TEST.md.
 3. The Windows and macOS packages with a disc.
