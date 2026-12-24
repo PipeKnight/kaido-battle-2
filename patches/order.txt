@@ -70,3 +70,12 @@ spu2-reverb-state.patch
 quick-audio.patch
 test-driver.patch
 vu-kick-store.patch
+riding-keys.patch
+load-pads.patch
+state-version-message.patch
+held-textures.patch
+live-sse41.patch
+build-simd.patch
+texel-rounding.patch
+test-skip-draw.patch
+no-sdl-picture.patch

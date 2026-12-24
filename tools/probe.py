@@ -106,7 +106,7 @@ def main():
             driver.kill()
     if code:
         raise SystemExit(f"Runner exited with {code}; see {out / 'run.log'}")
-    lines = summarize(out, args.frames, args.allow_misses, "PS2_NO_DRAW" not in env)
+    lines = summarize(out, args.frames, args.allow_misses, "PS2_TEST_DRAW_EVERY" not in env)
     if args.reference and sorted(args.reference.read_text().splitlines()) != sorted(l.rstrip() for l in lines):
         raise SystemExit(f"Captures differ from {args.reference}")
 

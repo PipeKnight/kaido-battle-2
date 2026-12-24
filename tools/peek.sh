@@ -1,5 +1,5 @@
 # Source this inside a queued job, like tools/branch.sh: peek NAME FROM FRAMES EVERY "FRAME:BUTTON:HOLD ..."
-# Runs without drawing (local/bin/ps2run.nodraw, tests/no-draw.patch) and draws five frames at each sample. Much faster than
+# Runs without drawing (PS2_TEST_DRAW_EVERY, patches/test-skip-draw.patch) and draws five frames at each sample. Much faster than
 # branch on a busy machine; compare with the normal runner before calling a picture correct.
 peek() {
   local name=$1 from=$2 frames=$3 every=$4 keys=$5 out=local/steps/$1 iso=${ISO:-$HOME/recomp/discs/kaido-battle-2/image/kaido-racer-eu.iso}
@@ -9,8 +9,8 @@ peek() {
   state=local/steps/$from/end.state; [ -f "local/steps/$from/card.ps2" ] && card=(--card "local/steps/$from/card.ps2")
   for ((f = base + every; f <= base + frames; f += every)); do
     next=$out/n$f
-    python3 tools/probe.py local/bin/ps2run.nodraw "$iso" local/backend/games/kaido2 "$next" --frames $((f + 1)) --inputs "$out/inputs.txt" \
-      --load-state "$state" "${card[@]}" --save-state "$f:end.state" --allow-misses --set PS2_NO_DRAW=1 > /dev/null || return
+    python3 tools/probe.py local/bin/ps2run "$iso" local/backend/games/kaido2 "$next" --frames $((f + 1)) --inputs "$out/inputs.txt" \
+      --load-state "$state" "${card[@]}" --save-state "$f:end.state" --allow-misses --set PS2_TEST_DRAW_EVERY=1000000 > /dev/null || return
     [ -f "$next/card.ps2" ] && card=(--card "$next/card.ps2")
     python3 tools/probe.py local/bin/ps2run "$iso" local/backend/games/kaido2 "$out/p$f" --frames $((f + 6)) --at $((f + 5)) \
       --inputs "$out/inputs.txt" --load-state "$next/end.state" "${card[@]}" --allow-misses > /dev/null &&

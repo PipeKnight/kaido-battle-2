@@ -1,6 +1,6 @@
 """Beam search for a high score: from saved states, try several driving styles, keep the best and go on from there.
 
-Runs inside one queued job. The runner may skip drawing (PS2_NO_DRAW, tests/no-draw.patch) because only the input is kept;
+Runs inside one queued job. The runner may skip drawing (PS2_TEST_DRAW_EVERY, patches/test-skip-draw.patch) because only the input is kept;
 replay it with the normal runner before calling it a result.
 """
 import argparse
@@ -34,7 +34,7 @@ def main():
         end = frame + args.step
         command = [sys.executable, "-B", Path(__file__).with_name("probe.py"), args.runner, args.iso, args.game, folder,
                    "--frames", str(end + 1), "--load-state", node["state"], "--save-state", f"{end}:end.state", "--allow-misses",
-                   "--driver", "pilot.py", "--driver-args", f"{style} --points {args.points} --finish 99999", "--set", "PS2_NO_DRAW=1"]
+                   "--driver", "pilot.py", "--driver-args", f"{style} --points {args.points} --finish 99999", "--set", "PS2_TEST_DRAW_EVERY=1000000"]
         done = subprocess.run([*map(str, command)], capture_output=True, text=True)
         lines = (folder / "pilot.txt").read_text().splitlines() if (folder / "pilot.txt").exists() else []
         last = re.search(r" at (\d+) .* v ([\d.]+) .*points (\d+)", lines[-1]) if lines else None
