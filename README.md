@@ -3,9 +3,8 @@
 An independent port of Genki's 2004 mountain racer for PlayStation 2. It compiles the game on your computer from your own disc and runs
 it in a window. It works with the European disc `SLES-53191` (version 1.02) only.
 
-**There is no release yet.** On Linux, a daytime race was won, a part was bought and a night battle was driven to its result, all with
-scripted controllers and no screen. Nobody has played it by hand, and Windows and macOS are untested. See
-[status](docs/STATUS.md) for what has been observed and [acceptance](docs/ACCEPTANCE.md) for what is open.
+**There is no download yet.** The first release, v0.1.0, is being prepared; its files will appear under
+[Releases](https://github.com/PipeKnight/kaido-battle-2/releases).
 
 No game data is included. You need an image of your own disc.
 
@@ -14,19 +13,36 @@ No game data is included. You need an image of your own disc.
 | Kaido Racer (Europe) | SLES-53191 | PAL | works as described above |
 | Kaido Battle 2: Chain Reaction (Japan) | SLPM-65514 | NTSC | not accepted; I have no disc to test |
 
-## Playing
+## What works, and what nobody has tested
+
+Everything was tested with programs that press the buttons, on Linux and without a screen.
+
+| | |
+| --- | --- |
+| Seen working | Menus and career start at 50 and 60 Hz, a daytime event won, a part bought and fitted, a night battle in the rain driven to its result (lost), save and full restart, partial pressure on accelerator and brake |
+| Setup | From the finished Linux package with a real disc, and a start with each setting for RecompLauncher |
+| Not tested by hand | Screen, sound and films, a real controller. Nobody has played it by hand |
+| Not tested with a disc | A real Windows PC and a Mac. There the packages were only built and started without the game |
+| Not seen | A won night battle, courses other than Hakone, languages other than English, slower graphics cards |
+
+[Status](docs/STATUS.md) names the evidence, [acceptance](docs/ACCEPTANCE.md) what is open, and the [test by hand](docs/HAND-TEST.md) what a
+player with a disc could help to find out.
+
+## Download and play
 
 | System | File | Needed first |
 | --- | --- | --- |
-| Windows x64 | `KaidoRacer-Windows-x64.exe`, or the Easy Setup ZIP for RecompLauncher | nothing; the first start downloads the build tools |
+| Windows x64 | `KaidoRacer-Windows-x64.exe`, or `KaidoRacer-Easy-Setup-Windows-x64.zip` for RecompLauncher | nothing; the first start downloads the build tools |
 | Linux x64 | `KaidoRacer-Linux-x64.AppImage` or `.tar.gz` | Python 3.10+, Clang, CMake, Ninja, curl, SDL2 development files |
-| macOS 15, Apple Silicon | `KaidoRacer-macOS-arm64.dmg` | the same, for example `brew install cmake ninja sdl2` and Xcode's command line tools |
+| macOS 15 or later, Apple Silicon | `KaidoRacer-macOS-arm64.dmg` | the same, for example `brew install cmake ninja sdl2` and Xcode's command line tools |
 
-These files come from the [packaging workflow](.github/workflows/packages.yml); none is published yet. Start the file and choose your disc
-image. The first start builds the game, which takes several minutes. Later starts go straight to the game. Memory card, keys, quick saves
+The [packaging workflow](.github/workflows/packages.yml) builds these files. Start the file and choose your disc image. The first start
+builds the game, which took 11 minutes on four slow processor cores. Later starts go straight to the game. Memory card, keys, quick saves
 and logs are kept in the data folder: `%LOCALAPPDATA%\KaidoRacerRecomp`, `~/.local/share/KaidoRacerRecomp` or
 `~/Library/Application Support/KaidoRacerRecomp`.
 
+- **Choose 60 Hz.** On the game's first menu take "Test NTSC(60Hz)" and press Start within ten seconds. At 50 Hz the game itself runs about
+  17% slow.
 - **F1**, or Select and Start together, opens the menu: quick saves, picture, resolution, keys, quit.
 - `--controls racing-triggers` puts accelerator and brake on the triggers and leaves the buttons free.
 - `--help` lists every option.

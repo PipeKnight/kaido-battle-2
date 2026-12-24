@@ -15,6 +15,8 @@ SLES-53191.
 
 The image matches the CRC in its archive. Image and boot program also match the SHA-1 sums that
 [Kaido-Decomp-Racer](https://github.com/ShawnDarr96/Kaido-Decomp-Racer) publishes for this edition.
+The packaged disc check accepts this image. It refuses seven other PS2 games (SLES-51302, SLPM-65268, SLPM-65897, PBPX-95201, SLUS-21449,
+SLPS-20185, SCES-51684) and names the serial it found; a file of zeros is refused because it holds no disc file system.
 **Japan (SLPM-65514): untested, no disc.** `inspect_disc.py` accepts its ID by design only.
 
 ## Translation
@@ -136,10 +138,15 @@ and starts the game. `tools/package.py` makes the packages; they hold no game da
 | Checks the Player's Copy | yes: serial SLES-53191 |
 | Mods | no |
 
-RecompLauncher itself has not run the profile, and the score on its card is unknown. The workflow
+That makes five of six. The evidence: `tools/check_profile.py` runs the profile's own commands with the Linux package. It gives a wrong file and
+expects a refusal, runs the setup step, starts the game with each of the seven setting choices, and finds the save files at the paths in the
+profile. The packaging workflow checks that the Easy Setup ZIP holds the program and the profile. RecompLauncher itself has not run it, and
+the score on its card is unknown until the project is submitted.
+
+The workflow
 builds all three packages: run 51638100418 on commit 8405e23 passed for Windows, Linux and macOS, with the runtime compiled and run from the
-unpacked package on each system, all packages hold the
-same files, and each has its icon. On Windows the test used the Python that players get. None of them has been set up with a disc on Windows or macOS.
+unpacked package on each system. All packages hold the same files, and each has its icon. On Windows the test used the Python that players
+get. None of them has been set up with a disc on a real Windows PC or a Mac.
 
 ## Open: one frame of "YOU WIN"
 
@@ -150,11 +157,11 @@ as a loss: the bet is taken.
 ## Not observed
 
 A won night battle, sound judged by a listener, other languages, other courses,
-Windows, macOS, a window with live input, and speed. "Current Video Mode:" shows no value on the 50/60 Hz menu; whether the console
+Windows, macOS, and a window with live input. "Current Video Mode:" shows no value on the 50/60 Hz menu; whether the console
 prints one there is unknown.
 
 ## Next
 
 1. Win a night battle.
-2. A test by hand; the list is in HAND-TEST.md.
+2. The first release, v0.1.0. A test by hand is welcome but not needed for it; the list is in HAND-TEST.md.
 3. The Windows and macOS packages with a disc.

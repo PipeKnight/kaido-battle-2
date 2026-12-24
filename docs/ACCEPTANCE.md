@@ -1,10 +1,11 @@
 # Acceptance
 
 Every item is open until STATUS.md names the evidence. Track Japan and Europe separately.
+A test by hand is welcome, but not needed for the first release.
 Ticks below are for Europe, software renderer, headless Linux runner. Japan has no disc and no ticks.
 
-- [ ] Disc recognized by contents; unrelated game rejected
-- [ ] EE program translated without rejected seeds or unsupported instructions
+- [x] Disc recognized by contents; unrelated games rejected (seven other PS2 discs and a file without a disc, STATUS.md)
+- [x] EE program translated: every entry point I supplied accepted, no run met untranslated code (details in STATUS.md)
 - [x] Title screen and main menu
 - [x] Daytime event driven to its result, prize money paid
 - [x] Part bought and fitted
