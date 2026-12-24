@@ -38,8 +38,8 @@ to vector memory. Compiled and interpreted vector code give identical pictures a
 
 - Start line at Hakone, frames 7204 and 7212: clean road.
 - Showroom, frame 4000: whole car. **Not identical to the picture without a patch:** 108 pixels differ (60 on frame 3960), all in a
-  thin line along the car shadow. Enlarged, the unpatched picture has a jagged sliver there and the patched one has a clean edge. I
-  read that as one more rejected triangle; there is no console picture to confirm it.
+  thin line along the car shadow. Enlarged, the unpatched picture has a jagged sliver there and the patched one has a clean edge. The
+  patched picture is very likely right (one more rejected triangle gone); no console picture confirms it.
 
 The first version (`vu-deferred-kick.patch`, 83eabbf to 0bcf714) was wrong. It held every packet until the next kick, repaired the
 road and removed body panels from the showroom car. I first took that showroom difference for harmless. Do not use it.
