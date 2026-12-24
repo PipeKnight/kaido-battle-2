@@ -28,6 +28,7 @@
     "program": [
       "KaidoRacer-Windows-x64.exe",
       "KaidoRacer-Linux-x64.AppImage",
+      "AppRun",
       "KaidoRacer.app"
     ],
     "args": [
@@ -45,6 +46,7 @@
     "program": [
       "KaidoRacer-Windows-x64.exe",
       "KaidoRacer-Linux-x64.AppImage",
+      "AppRun",
       "KaidoRacer.app"
     ],
     "args": [

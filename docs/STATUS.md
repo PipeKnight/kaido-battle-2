@@ -140,13 +140,17 @@ and starts the game. `tools/package.py` makes the packages; they hold no game da
 
 That makes five of six. The evidence: `tools/check_profile.py` runs the profile's own commands with the Linux package. It gives a wrong file and
 expects a refusal, runs the setup step, starts the game with each of the seven setting choices, and finds the save files at the paths in the
-profile. The packaging workflow checks that the Easy Setup ZIP holds the program and the profile. RecompLauncher itself has not run it, and
+profile. The packaging workflow checks that the profile lies at the top of the Windows and macOS ZIPs, the
+AppImage and the tarball, where RecompLauncher reads it. RecompLauncher itself has not run it, and
 the score on its card is unknown until the project is submitted.
 
 The workflow
 builds all three packages: run 51638100418 on commit 8405e23 passed for Windows, Linux and macOS, with the runtime compiled and run from the
 unpacked package on each system. All packages hold the same files, and each has its icon. On Windows the test used the Python that players
 get. None of them has been set up with a disc on a real Windows PC or a Mac.
+
+**Release build.** A manual start of the workflow with a version builds the files without "-dev", collects them with their checksums, attests
+where they come from and verifies that. It publishes nothing. The version stands in `tools/package.py` only. Shared with my Racing Battle port.
 
 ## Open: one frame of "YOU WIN"
 
