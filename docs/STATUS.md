@@ -45,8 +45,12 @@ The guest clock runs at 5.9 million cycles a frame, which is the PAL rate.
 Points come from drifting. "Collision bonus" pays 1,000 and 2,000 points in the winning run; nobody has compared that with a console.
 
 **50 Hz speed:** the event countdown loses one second per 60 frames while the disc runs at 50 frames a second, so the game is about 17%
-slow in 50 Hz mode. This is the game's own doing: its car update passes a fixed 1/60 s per frame (read in Kaido-Decomp-Racer). The 60 Hz
-choice on the first menu should therefore play at the intended speed; it has not been tried here.
+slow in 50 Hz mode. This is the game's own doing: its car update passes a fixed 1/60 s per frame (read in Kaido-Decomp-Racer).
+
+**60 Hz mode:** "Test NTSC(60Hz)" on the first menu, then Start within ten seconds; Cross cancels the test. From a cold boot the game keeps
+the mode through the career start into Turbo Festa, and the car drives (software renderer, 9,900 frames, 49 pictures viewed). The guest
+runs 4.91 million cycles per frame there against 5.90 million in 50 Hz mode, which is 60 frames a second. With the fixed step of 1/60 s the
+game therefore plays at its intended speed only in this mode. The night battle has not been tried in it.
 
 ## Fixed: trees stretched over the road
 
@@ -97,14 +101,37 @@ Measured on 24 December 2026 with `tools/perf.py`: 894 frames of the night battl
 Limits: one scene, a strong graphics card, efficiency cores of a recent processor, no real window or sound device. Other work ran on the
 machine's remaining cores. No vector program was compiled or interpreted during the measurement.
 
+## Packages and player setup
+
+`tools/desktop.py` is what players start: it checks the disc, compiles the game, plays the first race unseen to prepare the vector programs,
+and starts the game. `tools/package.py` makes the packages; they hold no game data. On Linux, with the unpacked package and my disc:
+
+- The package's own test passes: a made-up program runs at 50 Hz and in a window (SDL's dummy screen), and the controller test passes for
+  the classic, racing trigger and wheel layouts.
+- The setup finishes in 11 minutes on four slow shared cores, uses 310 MB and prepares 49 vector programs.
+- A career up to the night battle needs 14 more programs. The game compiles those while playing, which can cost short stutters.
+- `tools/check_profile.py` plays the launcher's part: a wrong file is refused, the game starts with each of the seven setting choices, and
+  the memory card and `keys.ini` are where the profile says.
+
+| RecompLauncher feature | Covered by `recomplauncher.json` |
+| --- | --- |
+| Easy Setup | yes |
+| Settings in the Launcher | yes: display, resolution, controller layout |
+| Save Backups | yes: memory card and key settings, not quick saves |
+| Setup Step | yes |
+| Checks the Player's Copy | yes: serial SLES-53191 |
+| Mods | no |
+
+RecompLauncher itself has not run the profile, and the score on its card is unknown. The Windows and macOS packages have not been built yet.
+
 ## Not observed
 
-A won night battle, sound judged by a listener, 60 Hz mode, other languages, other courses,
+A won night battle, sound judged by a listener, other languages, other courses,
 Windows, macOS, a window with live input, and speed. "Current Video Mode:" shows no value on the 50/60 Hz menu; whether the console
 prints one there is unknown.
 
 ## Next
 
 1. Win a night battle.
-2. Try the 60 Hz mode.
-3. Packages for Windows, Linux and macOS.
+2. Windows and macOS packages from the workflow.
+3. A test by hand; the list is in ACCEPTANCE.md.
