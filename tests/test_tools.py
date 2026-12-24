@@ -81,6 +81,15 @@ class Player(unittest.TestCase):
         self.assertIn(f'AssemblyInformationalVersion("{version}")', (ROOT / "packaging/Launcher.cs").read_text(encoding="utf-8"))
         self.assertIn(f'release version="{version.split("-")[0]}"', (ROOT / "packaging/appdata.xml").read_text(encoding="utf-8"))
 
+    def test_the_icon_leaves_the_archive_in_the_windows_program_findable(self):
+        # The compiler puts the icon behind the archive, and zip readers look for its end only in the last 64 KB of the file.
+        icon = (ROOT / "packaging/icon.ico").read_bytes()
+        self.assertLess(len(icon), 32 << 10)
+        for i in range(struct.unpack_from("<H", icon, 4)[0]):
+            width, length, start = struct.unpack_from("<B7xII", icon, 6 + 16 * i)
+            self.assertLessEqual(start + length, len(icon))
+            self.assertEqual(icon[start:start + 4] == b"\x89PNG", width == 0 or width >= 64)
+
 
 if __name__ == "__main__":
     unittest.main()
