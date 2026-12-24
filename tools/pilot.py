@@ -26,9 +26,10 @@ def road(hook, name):
     for address, count, backwards in COURSES[name]:
         data = hook.read(address, 32 * count)
         part = [struct.unpack_from("<3f", data, 32 * i) for i in range(count)]
-        points += [(p[0], p[2]) for p in (reversed(part) if backwards else part)]
+        # a night battle leaves the outermost records of a section empty
+        points += [(p[0], p[2]) for p in (reversed(part) if backwards else part) if math.isfinite(p[0]) and math.isfinite(p[2])]
     gaps = [math.dist(a, b) for a, b in zip(points, points[1:])]
-    if not all(0.5 < g < 6 for g in gaps):
+    if not all(0.5 < g < 8 for g in gaps):  # 7.5 m where two sections meet without their empty records
         raise SystemExit(f"The road is not where it was expected (steps {min(gaps):.1f} to {max(gaps):.1f} m)")
     return points
 

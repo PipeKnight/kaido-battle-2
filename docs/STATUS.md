@@ -13,7 +13,8 @@ SLES-53191.
 | Boot program | `SLES_531.91`, 2,552,240 bytes, SHA-256 `1338416f75356e455a2add4e0712753695eb125f8fd8b7495a5dc8c32ad06094` |
 | Contents | 123 files; `BUILD.DAT` with `BUILD.TOC`, PSS movies, 14 IOP modules, no second EE program, no debug symbols |
 
-The image matches the CRC in its archive. It has not been compared with a published dump database.
+The image matches the CRC in its archive. Image and boot program also match the SHA-1 sums that
+[Kaido-Decomp-Racer](https://github.com/ShawnDarr96/Kaido-Decomp-Racer) publishes for this edition.
 **Japan (SLPM-65514): untested, no disc.** `inspect_disc.py` accepts its ID by design only.
 
 ## Translation
@@ -35,16 +36,17 @@ The guest clock runs at 5.9 million cycles a frame, which is the PAL rate.
 | --- | --- |
 | Turbo Festa won | 1st, 6,370 points of 3,500 needed, prize 50,000 CP, balance 510,000 to 560,000 CP. The event ends as soon as the target is reached, here after two of seven corners; a second win ended the same way, and two runs below the target drove the whole course |
 | Replay of the win | `tests/turbo-festa-win.inputs` from a cold boot, no driver program: the result picture is identical |
-| Turbo Festa, whole course | 5th, 530 points, 2,000 CP: `tests/turbo-festa.inputs`. Replayed from the grid; not yet run from a cold boot in one go |
-| Save and full restart, after the win | New process, card copied: 560,000 CP, Monday of day 1, 5 fans, car mileage 0.291 km. The stored ranking in the event list was not looked at |
-| Part | Engine S Level 1 for 200,000 CP: 64 to 86 PS, 10.1 to 13.3 kgm, 700 to 702 kg. After save and full restart: 86 PS, "S Level 1" under Equipment, 312,000 CP. Its effect on the road was not measured |
-| Night | Night menu, rain, Hakone parking area with a rival car and its data (Taichi Yumoto, 70,000 CP). No battle yet |
+| Turbo Festa, whole course | 5th, 530 points, 2,000 CP: `tests/turbo-festa.inputs`. Replayed from a cold boot in one go: the last picture is identical |
+| Save and full restart, after the win | New process, card copied: 560,000 CP, Monday of day 1, 5 fans, car mileage 0.291 km. The event list shows Turbo Festa with its 1st place mark |
+| Part | Engine S Level 1 for 200,000 CP: 64 to 86 PS, 10.1 to 13.3 kgm, 700 to 702 kg. After save and full restart: 86 PS, "S Level 1" under Equipment, 312,000 CP. On the road, same driver program: 19.3 instead of 17.9 m/s at the same point of the first straight, highest reading 20.4 instead of 19.4 m/s |
+| Night battle | Rival Taichi Yumoto (Sepia Bullet) challenged in the Hakone parking area for 70,000 CP. Driven in the rain for 24.8 s until the gauge was empty: "YOU LOSE", the bet is taken, back to the parking menu. A won battle has not been seen. Road, rain, headlights and both cars look right in 14 pictures (software) |
 | Graphics card against software | Showroom: no pixel differs by more than 2 levels. Start line: about 500 pixels do; the visible part is the white frame of the small map, which lacks its right edge and has a dotted bottom edge on the card. Open defect |
 
 Points come from drifting. "Collision bonus" pays 1,000 and 2,000 points in the winning run; nobody has compared that with a console.
 
 **50 Hz speed:** the event countdown loses one second per 60 frames while the disc runs at 50 frames a second, so the game is about 17%
-slow in 50 Hz mode. Whether the console does the same is unknown.
+slow in 50 Hz mode. This is the game's own doing: its car update passes a fixed 1/60 s per frame (read in Kaido-Decomp-Racer). The 60 Hz
+choice on the first menu should therefore play at the intended speed; it has not been tried here.
 
 ## Fixed: trees stretched over the road
 
@@ -65,11 +67,10 @@ polygons; all 54 equal the ones from the first patch. Other courses and cameras 
 
 ## Not observed
 
-A night rival battle, how the part changes the driving, sound judged by a listener, 60 Hz mode, other languages, other courses,
+A won night battle, sound judged by a listener, 60 Hz mode, other languages, other courses,
 Windows, macOS, a window with live input, and speed. "Current Video Mode:" shows no value on the 50/60 Hz menu; whether the console
 prints one there is unknown.
 
 ## Next
 
-1. Challenge a rival in the parking area and drive the battle to its result.
-2. Find the cause of the incomplete map frame on the graphics card.
+1. Find the cause of the incomplete map frame on the graphics card.

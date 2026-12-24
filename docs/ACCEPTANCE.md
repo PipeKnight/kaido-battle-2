@@ -8,8 +8,8 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] Title screen and main menu
 - [x] Daytime event driven to its result, prize money paid
 - [x] Part bought and fitted
-- [ ] Night rival battle driven to its result
-- [ ] Save, full restart and reload: upgrade, money and result preserved (upgrade, money and day are; the stored ranking is not checked)
+- [x] Night rival battle driven to its result (lost; a win is still to be seen)
+- [x] Save, full restart and reload: upgrade, money and result preserved
 - [ ] Movies, music, engine and effects in sync
 - [ ] Original speed (NTSC and PAL), measured in an exclusive window
 - [ ] Classic pad, analog pressure, racing triggers, wheel

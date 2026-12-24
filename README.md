@@ -27,3 +27,8 @@ python3 tools/probe.py local/backend/build/native-kaido2/ps2run game.iso \
 ```
 
 Everything derived from the disc stays in the ignored `local/` directory.
+
+## Other people's work
+
+- [Kaido-Decomp-Racer](https://github.com/ShawnDarr96/Kaido-Decomp-Racer) by ShawnDarr96, a decompilation of the same edition. It has no
+  licence, so only findings were used and no code: the checksums of the disc and the fixed time step of the car update.
