@@ -136,7 +136,9 @@ and starts the game. `tools/package.py` makes the packages; they hold no game da
 | Checks the Player's Copy | yes: serial SLES-53191 |
 | Mods | no |
 
-RecompLauncher itself has not run the profile, and the score on its card is unknown. The Windows and macOS packages have not been built yet.
+RecompLauncher itself has not run the profile, and the score on its card is unknown. The workflow
+builds all three packages: run 51612378605 on commit adcefda passed for Windows, Linux and macOS, with the runtime compiled and run from the
+unpacked package on each system, and all packages hold the same files. None of them has been set up with a disc on Windows or macOS.
 
 ## Not observed
 
@@ -147,5 +149,5 @@ prints one there is unknown.
 ## Next
 
 1. Win a night battle.
-2. Windows and macOS packages from the workflow.
-3. A test by hand; the list is in ACCEPTANCE.md.
+2. A test by hand; the list is in ACCEPTANCE.md.
+3. The Windows and macOS packages with a disc.

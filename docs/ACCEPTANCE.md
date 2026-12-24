@@ -11,11 +11,17 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] Night rival battle driven to its result (lost; a win is still to be seen)
 - [x] Save, full restart and reload: upgrade, money and result preserved
 - [ ] Movies, music, engine and effects in sync
-- [ ] Original speed (NTSC and PAL), measured in an exclusive window
-- [ ] Classic pad, analog pressure, racing triggers, wheel
+- [x] Speed above 50 frames a second in one night battle (limits in STATUS.md)
+- [ ] Speed in the 60 Hz mode and in a real window
+- [x] 60 Hz mode from a cold boot into the first race
+- [x] Analog pressure: partial and full accelerator and brake measured in the game
+- [ ] Classic pad, racing triggers and wheel with real devices
 - [ ] Roadside foliage and rails: the sibling Drift 2 needed draw guards here
-- [ ] Windows, Linux and macOS packages
-- [ ] RecompLauncher card at 5 of 6 or better
+- [x] Windows, Linux and macOS packages built and compared (workflow run 51612378605 on commit adcefda)
+- [x] Player setup from the Linux package with a disc, start with every launcher setting (no screen)
+- [ ] The Windows and macOS packages set up and started with a disc
+- [ ] A test by hand; the list is below
+- [ ] RecompLauncher runs the profile; card at 5 of 6 or better
 
 ## To try by hand
 
