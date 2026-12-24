@@ -97,6 +97,8 @@ class Player(unittest.TestCase):
             width, length, start = struct.unpack_from("<B7xII", icon, 6 + 16 * i)
             self.assertLessEqual(start + length, len(icon))
             self.assertEqual(icon[start:start + 4] == b"\x89PNG", width == 0 or width >= 64)
+            if icon[start:start + 4] == b"\x89PNG":  # true colour with alpha; some viewers ignore the transparency of a palette
+                self.assertEqual(tuple(icon[start + 24:start + 26]), (8, 6))
 
     def test_the_check_of_the_packages_expects_files_that_exist(self):
         import check_artifacts
