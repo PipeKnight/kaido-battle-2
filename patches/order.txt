@@ -88,3 +88,4 @@ ps2-native-recomp-iop-loader-stack.patch
 ps2-native-recomp-z-headless-exit.patch
 ee-dynamic-delay-slot.patch
 pad-pedal-range.patch
+host-uploads.patch

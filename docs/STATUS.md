@@ -89,6 +89,10 @@ set-ups, 0 differences). Software renderer, 8,801 frames from a cold boot and th
 identical. Path 3 order, palette history, the IOP loader's stack, a quiet exit without a window and calls in delay slots: the same 29
 pictures are identical, the guest runs 83 cycles shorter over 8,801 frames. The game was not seen to need any of these.
 
+**Slow uploads (Linux, NVIDIA).** In some starts of my other ports the driver lets the upload to the graphics card fall to about 2 MB/s, and the
+game to 0.3 pictures a second until it is restarted. `patches/host-uploads.patch`, from my Racing Battle port and tested there, notices this and
+sends the data through ordinary memory instead. I have not seen the fault in this game.
+
 ## Speed
 
 Measured on 24 December 2026 with `tools/perf.py`: 894 frames of the night battle in the rain per run, a frame budget of 20 ms (50 Hz).
