@@ -1,6 +1,6 @@
 """Time a night battle in the rain against a rival car from a saved state, 1x and 2x, on all allowed cores and on two of them.
 
-Meaningful only while nothing else uses the machine; the coordinator runs it. The input is the recorded drive
+Meaningful only while nothing else uses the machine. The input is the recorded drive
 (tests/night-battle.inputs) given as --press and --axis, so no driver process takes part. Every measured run comes after an
 unmeasured one at the same scale, and the script fails if a measured run compiled or interpreted a vector program. Drawing is
 uncapped and the step that shows the picture is left out (PS2_NO_SDL_PICTURE). Adapted from perf.py of the Battle Gear 3 and

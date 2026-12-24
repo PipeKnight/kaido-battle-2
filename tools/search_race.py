@@ -1,6 +1,6 @@
 """Beam search for a high score: from saved states, try several driving styles, keep the best and go on from there.
 
-Runs inside one queued job. The runner may skip drawing (PS2_TEST_DRAW_EVERY, patches/test-skip-draw.patch) because only the input is kept;
+The runner may skip drawing (PS2_TEST_DRAW_EVERY, patches/test-skip-draw.patch) because only the input is kept;
 replay it with the normal runner before calling it a result.
 """
 import argparse

@@ -1,8 +1,8 @@
-# Source this inside a queued job, like tools/branch.sh: peek NAME FROM FRAMES EVERY "FRAME:BUTTON:HOLD ..."
+# Source this like tools/branch.sh: peek NAME FROM FRAMES EVERY "FRAME:BUTTON:HOLD ..."
 # Runs without drawing (PS2_TEST_DRAW_EVERY, patches/test-skip-draw.patch) and draws five frames at each sample. Much faster than
 # branch on a busy machine; compare with the normal runner before calling a picture correct.
 peek() {
-  local name=$1 from=$2 frames=$3 every=$4 keys=$5 out=local/steps/$1 iso=${ISO:-$HOME/recomp/discs/kaido-battle-2/image/kaido-racer-eu.iso}
+  local name=$1 from=$2 frames=$3 every=$4 keys=$5 out=local/steps/$1 iso=${ISO:-local/disc.iso}
   local base f k state next card=()
   base=$(cat "local/steps/$from/end"); rm -rf "$out"; mkdir -p "$out"
   for k in $keys; do echo "$((base + ${k%%:*})):${k#*:}"; done > "$out/inputs.txt"
