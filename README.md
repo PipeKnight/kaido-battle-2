@@ -2,15 +2,16 @@
 
 An independent port of Genki's 2004 mountain racer for PlayStation 2. It compiles the game on your computer from your own disc and runs
 it in a window. It works with the European disc `SLES-53191` (version 1.02) only.
+The original title is 街道バトル2 CHAIN REACTION (Kaidō Battle 2: Chain Reaction).
 
-**There is no download yet.** The first release, v0.1.0, is being prepared; its files will appear under
-[Releases](https://github.com/PipeKnight/kaido-battle-2/releases).
+Files are on the [Releases](https://github.com/PipeKnight/kaido-battle-2/releases) page from v0.1.0 on. This is an early version: nobody has
+played it by hand yet.
 
-No game data is included. You need an image of your own disc.
+No game data is included. You need an image of your own disc. The only game art here is the icon.
 
 | Edition | Boot ID | Video | State |
 | --- | --- | --- | --- |
-| Kaido Racer (Europe) | SLES-53191 | PAL | works as described above |
+| Kaido Racer (Europe) | SLES-53191 | PAL | works as described below |
 | Kaido Battle 2: Chain Reaction (Japan) | SLPM-65514 | NTSC | not accepted; I have no disc to test |
 
 ## What works, and what nobody has tested
@@ -22,7 +23,7 @@ Everything was tested with programs that press the buttons, on Linux and without
 | Seen working | Menus and career start at 50 and 60 Hz, a daytime event won, a part bought and fitted, a night battle in the rain driven to its result (lost), save and full restart, partial pressure on accelerator and brake |
 | Setup | From the finished Linux package with a real disc, and a start with each setting for RecompLauncher |
 | Not tested by hand | Screen, sound and films, a real controller. Nobody has played it by hand |
-| Not tested with a disc | A real Windows PC and a Mac. There the packages were only built and started without the game |
+| Not tested with a disc | A real Windows PC and a Mac. Under Wine the Windows files set the game up and played the first minutes like the Linux ones |
 | Not seen | A won night battle, courses other than Hakone, languages other than English, slower graphics cards |
 
 [Status](docs/STATUS.md) names the evidence, [acceptance](docs/ACCEPTANCE.md) what is open, and the [test by hand](docs/HAND-TEST.md) what a
@@ -69,3 +70,6 @@ For the Windows package see [docs/WINDOWS-PACKAGE.md](docs/WINDOWS-PACKAGE.md). 
 - [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp) (MIT up to 17 December 2026): the backend, and from a later revision
   the `XGKICK` fix ae0af58a by ripsnort (`patches/vu-xgkick-delay.patch`).
 - The packaging, the player setup and most of `patches/` are shared with my other PS2 ports.
+
+The icon is the game's official cover art. It belongs to its owners, Genki and Konami, and is
+[not covered by the MIT licence](packaging/ICON.md).

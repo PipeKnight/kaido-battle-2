@@ -17,9 +17,11 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] 60 Hz mode from a cold boot into the first race
 - [x] Analog pressure: partial and full accelerator and brake measured in the game
 - [ ] Classic pad, racing triggers and wheel with real devices
-- [ ] Roadside foliage and rails: the sibling Drift 2 needed draw guards here
-- [x] Windows, Linux and macOS packages built and compared (workflow run 51638100418 on commit 8405e23)
+- [x] Roadside foliage and rails: no triangle crosses the camera plane, no draw guard needed (Hakone by day and night)
+- [x] Windows, Linux and macOS packages built and compared (workflow run 51643626600 on commit 2a65486)
+- [ ] The cover art as icon in all finished packages (Linux checked)
 - [x] Player setup from the Linux package with a disc, start with every launcher setting (no screen)
-- [ ] The Windows and macOS packages set up and started with a disc
+- [x] The Windows files set up and started with a disc under Wine, without the EXE's own first steps
+- [ ] The Windows and macOS packages set up and started with a disc on a real PC and a Mac
 - [ ] A test by hand; the list is in [HAND-TEST.md](HAND-TEST.md)
 - [ ] RecompLauncher runs the profile; card at 5 of 6 or better

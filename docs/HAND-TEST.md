@@ -23,7 +23,7 @@ What only a person with a screen, speakers and a controller can judge. About 40 
 8. Compare 60 Hz with 50 Hz once. In 50 Hz the game is meant to run about a sixth slower.
 9. Engine, tyres, collisions and music sound right, without gaps or crackling.
 10. Trees, fences, signs and headlights do not flicker, vanish or stretch across the road.
-11. The frame of the small map is whole on all four sides, at 1x and 2x.
+11. The frame of the small map is whole on all four sides, at 1x and 2x. A slight shimmer of thin lines is the game's own.
 12. The car follows the controller at once. With `--controls racing-triggers` half a trigger gives about half throttle and
     half braking, and letting go releases both.
 13. Leave the window while accelerating: the car does not keep going.

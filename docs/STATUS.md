@@ -1,6 +1,6 @@
 # Status, 24 December 2026
 
-Unreleased. The European edition boots, and a test driver wins the first daytime event with pad input only. Buying a part, saving
+Version 0.1.0 is the first release. The European edition boots, and a test driver wins the first daytime event with pad input only. Buying a part, saving
 and reloading after a full restart work. **No person has played it.** Every result below comes from the headless Linux runner on
 SLES-53191.
 
@@ -149,8 +149,39 @@ builds all three packages: run 51638100418 on commit 8405e23 passed for Windows,
 unpacked package on each system. All packages hold the same files, and each has its icon. On Windows the test used the Python that players
 get. None of them has been set up with a disc on a real Windows PC or a Mac.
 
+The files of the 0.1.0 trial build (run 51643626600) were tested on Linux with a disc: the AppImage's setup from an empty data folder, a
+start with each setting, and the save files, all through the commands of the launcher profile.
+
 **Release build.** A manual start of the workflow with a version builds the files without "-dev", collects them with their checksums, attests
 where they come from and verifies that. It publishes nothing. The version stands in `tools/package.py` only. Shared with my Racing Battle port.
+
+**Icon.** All packages carry the official European cover; [ICON.md](../packaging/ICON.md) names the owners and the source. The Windows icon is
+larger than the 64 KB in which Python looks for the end of an archive, so the checks read the EXE with `tools/launcher_zip.py`, shared with my
+Bomberman Kart port. Players are not affected: the EXE reads its own files.
+
+## The Windows program under Wine
+
+Wine 9.0 on Linux, a fresh prefix, the files from the Windows package. The portable Clang, CMake, Ninja and Python that the package names were
+unpacked by a script, with the package's own checksums. The setup from my disc finished in 11 minutes: 144 units, 49 vector programs.
+
+- The guest runs the same 44,826,906,114 cycles over the first 7,600 frames as on Linux. Of 38 pictures 37 are identical; of 154 from the
+  first 3,100 frames 151 are. The others differ in 8 to 24 pixels; the one I measured differs by one brightness level.
+- The game starts with every display, resolution and controller choice of the launcher profile. Card and key file are in their places.
+
+Not covered: the EXE's own first steps (file dialog, unpacking, tools through PowerShell), which need the real .NET Framework, and Windows
+graphics drivers, sound and speed.
+
+## Roadside objects need no guard
+
+My Tokyo Xtreme Racer Drift 2 port has to leave out roadside triangles that cross the camera plane and stretch over the road. Here a counter
+looked at every textured triangle in 63 pictures and their neighbours, through the winning race by day and a night battle in the rain: none
+crosses the camera plane. The large ones are road and verge close to the car; without them the road has holes. Hakone only.
+
+## Half the lines per picture
+
+The game draws 448 lines and shows every second one per picture, as interlaced PS2 games do. In a single screenshot thin lines and small
+digits can therefore look broken, such as the top edge of the map. The next picture holds the missing lines. Software renderer and graphics
+card agree.
 
 ## Open: one frame of "YOU WIN"
 
@@ -167,5 +198,5 @@ prints one there is unknown.
 ## Next
 
 1. Win a night battle.
-2. The first release, v0.1.0. A test by hand is welcome but not needed for it; the list is in HAND-TEST.md.
+2. A test by hand; the list is in HAND-TEST.md.
 3. The Windows and macOS packages with a disc.

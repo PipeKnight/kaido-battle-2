@@ -36,12 +36,18 @@ I set the game up from the finished Linux package and started it with each setti
 
 - I drove night battles to their result but have not won one. What follows a win at night is untested.
 - Not tested by hand: a real controller or wheel, the picture in full screen, and whether sound and films are clean and in step.
-- Not tested with a disc: a real Windows PC and a Mac. There the packages passed a test with a made-up program.
+- Not tested with a disc: a real Windows PC and a Mac. The packages passed a test with a made-up program there. Under Wine, the Windows
+  files set the game up from my disc and played the first minutes like the Linux ones.
 - Not seen: courses other than Hakone, languages other than English, slower graphics cards, Steam Deck.
 - New vector programs are compiled while you play for the first time, which can cause short stutters. Try 1x if the game is slow.
+- The game shows every second line per picture, so thin lines and small digits can shimmer.
 - After a lost battle the result screen says "YOU WIN" for one picture before "YOU LOSE". It counts as a loss.
 
+The icon is the game's official cover art. It belongs to its owners, Genki and Konami, and is not covered by the MIT licence.
+
 For reports, the newest file from the `logs` folder helps. Please do not post disc data.
+
+I use AI coding tools to help implement and test the port.
 
 [Setup and controls](https://github.com/PipeKnight/kaido-battle-2/blob/v0.1.0/README.md) ·
 [Tested routes](https://github.com/PipeKnight/kaido-battle-2/blob/v0.1.0/docs/STATUS.md) ·
