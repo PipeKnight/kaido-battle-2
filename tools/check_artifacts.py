@@ -17,7 +17,7 @@ from desktop import digest
 EXPECTED = {"Windows-X64": (f"{NAME}-Windows-x64.exe", f"{NAME}-Easy-Setup-Windows-x64.zip"),
             "Linux-X64": (f"{NAME}-Linux-x64.AppImage", f"{NAME}-Linux-x64.tar.gz"),
             "macOS-ARM64": (f"{NAME}-macOS-arm64.dmg", f"{NAME}-macOS-arm64.zip")}
-COMMON = {"LICENSE", "patches/LICENSE", "VERSION", "runtime.zip", *(f"tools/{t}.py" for t in TOOLS), *(f"tests/{r}-pal.route" for r in ROUTES)}
+COMMON = {"LICENSE", "patches/LICENSE", "VERSION", "runtime.zip", *(f"tools/{t}" for t in TOOLS), *(f"tests/{r}-pal.route" for r in ROUTES)}
 
 
 def need(condition, message):

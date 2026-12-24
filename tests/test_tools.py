@@ -90,6 +90,11 @@ class Player(unittest.TestCase):
             self.assertLessEqual(start + length, len(icon))
             self.assertEqual(icon[start:start + 4] == b"\x89PNG", width == 0 or width >= 64)
 
+    def test_the_check_of_the_packages_expects_files_that_exist(self):
+        import check_artifacts
+        for name in check_artifacts.COMMON - {"VERSION", "runtime.zip"}:
+            self.assertTrue((ROOT / name).is_file(), name)
+
 
 if __name__ == "__main__":
     unittest.main()
