@@ -101,6 +101,20 @@ Measured on 24 December 2026 with `tools/perf.py`: 894 frames of the night battl
 Limits: one scene, a strong graphics card, efficiency cores of a recent processor, no real window or sound device. Other work ran on the
 machine's remaining cores. No vector program was compiled or interpreted during the measurement.
 
+## Pedals
+
+The game reads how hard Cross and Square are pressed. `tools/pedals.py` held constant pressures from the start of Turbo Festa with the stick
+centred. Speed in m/s after 159 driven frames on Cross, and 85 frames after the brake was pressed at 14.5 m/s:
+
+| Pressure (of 255) | 4 | 8 | 14 | 20 | 32 | 50 | 52 and more |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Cross | 0 | 0.4 | 0.4 | 1.7 | 3.3 | 5.0 | 5.2 |
+| Square | 14.1 | 13.2 | 11.3 | 9.3 | 6.8 | 6.0 | 6.0 |
+
+Without a correction three quarters of a trigger's travel would do nothing. The racing trigger and wheel layouts therefore spread their
+travel over the pressures 8 to 52 (`patches/pad-pedal-range.patch`). Buttons, keys and the classic layout keep their pressures. The pad test
+covers partial, full and released triggers together with buttons. Nobody has driven with real triggers yet.
+
 ## Packages and player setup
 
 `tools/desktop.py` is what players start: it checks the disc, compiles the game, plays the first race unseen to prepare the vector programs,

@@ -28,6 +28,8 @@ LIB = ".dll" if os.name == "nt" else ".dylib" if sys.platform == "darwin" else "
 ROUTES = {"prepare": 7600}
 # Entry points that the translator does not find by itself, for the one program they were made from.
 ENTRIES = ROOT / "tools/entries.txt"
+# Pressures from the first that moves or slows the car to the first with full effect, measured with tools/pedals.py: accelerator, brake.
+PEDALS = "8-52,8-52"
 RUNNER = "build/ps2run" + EXE
 CLOCK = "1700000000"  # any fixed time, so that the setup always plays the same
 
@@ -195,7 +197,7 @@ def play(args, slot, info, image, compiler):
     data = args.data_dir
     (data / "logs").mkdir(parents=True, exist_ok=True)
     env = environment(slot, compiler, args.api)
-    env.update(PS2_KEYS=str(data / "keys.ini"), PS2_PAD_PROFILE=args.controls)
+    env.update(PS2_KEYS=str(data / "keys.ini"), PS2_PAD_PROFILE=args.controls, PS2_PAD_PEDAL_RANGE=PEDALS)
     if args.size:
         env["PS2_WINDOW_SIZE"] = args.size
     if args.presentation == "sdl":
