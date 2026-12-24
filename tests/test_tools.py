@@ -67,6 +67,14 @@ class Discs(unittest.TestCase):
 
 
 class Player(unittest.TestCase):
+    def test_every_packaged_script_starts_with_an_isolated_python(self):
+        """The portable Python for Windows does not look for modules beside a script; -I does the same here."""
+        from package import TOOLS
+        for name in TOOLS:
+            if name.endswith(".py"):
+                with self.subTest(name):
+                    subprocess.run([sys.executable, "-I", "-B", ROOT / "tools" / name, "--help"], check=True, stdout=subprocess.DEVNULL)
+
     def test_every_launcher_argument_is_known_to_both_entry_points(self):
         options = subprocess.check_output([sys.executable, "-B", ROOT / "tools/desktop.py", "--help"], text=True)
         windows = (ROOT / "packaging/Launcher.cs").read_text(encoding="utf-8")
