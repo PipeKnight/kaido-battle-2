@@ -20,11 +20,11 @@ Everything was tested with programs that press the buttons, on Linux and without
 
 | | |
 | --- | --- |
-| Seen working | Menus and career start at 50 and 60 Hz, a daytime event won, a part bought and fitted, a night battle in the rain driven to its result (lost), save and full restart, partial pressure on accelerator and brake |
+| Seen working | Menus and career start at 50 and 60 Hz, a daytime event won, a part bought and fitted, a night battle in the rain won, save and full restart, partial pressure on accelerator and brake |
 | Setup | From the finished Linux package with a real disc, and a start with each setting for RecompLauncher |
 | Not tested by hand | Screen, sound and films, a real controller. Nobody has played it by hand |
 | Not tested with a disc | A real Windows PC and a Mac. Under Wine the Windows files set the game up and played the first minutes like the Linux ones |
-| Not seen | A won night battle, courses other than Hakone, languages other than English, slower graphics cards |
+| Not seen | Courses other than Hakone, languages other than English, slower graphics cards |
 
 [Status](docs/STATUS.md) names the evidence, [acceptance](docs/ACCEPTANCE.md) what is open, and the [test by hand](docs/HAND-TEST.md) what a
 player with a disc could help to find out.

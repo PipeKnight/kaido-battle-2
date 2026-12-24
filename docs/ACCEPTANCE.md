@@ -9,7 +9,7 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] Title screen and main menu
 - [x] Daytime event driven to its result, prize money paid
 - [x] Part bought and fitted
-- [x] Night rival battle driven to its result (lost; a win is still to be seen)
+- [x] Night rival battle won and paid out (`tests/night-battle-win.inputs`)
 - [x] Save, full restart and reload: upgrade, money and result preserved
 - [ ] Movies, music, engine and effects in sync
 - [x] Speed above 50 frames a second in one night battle (limits in STATUS.md)

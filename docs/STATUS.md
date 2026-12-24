@@ -1,6 +1,6 @@
 # Status, 24 December 2026
 
-Version 0.1.0 is the first release. The European edition boots, and a test driver wins the first daytime event with pad input only. Buying a part, saving
+Version 0.1.0 is the first release. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only. Buying a part, saving
 and reloading after a full restart work. **No person has played it.** Every result below comes from the headless Linux runner on
 SLES-53191.
 
@@ -41,7 +41,8 @@ The guest clock runs at 5.9 million cycles a frame, which is the PAL rate.
 | Turbo Festa, whole course | 5th, 530 points, 2,000 CP: `tests/turbo-festa.inputs`. Replayed from a cold boot in one go: the last picture is identical |
 | Save and full restart, after the win | New process, card copied: 560,000 CP, Monday of day 1, 5 fans, car mileage 0.291 km. The event list shows Turbo Festa with its 1st place mark |
 | Part | Engine S Level 1 for 200,000 CP: 64 to 86 PS, 10.1 to 13.3 kgm, 700 to 702 kg. After save and full restart: 86 PS, "S Level 1" under Equipment, 312,000 CP. On the road, same driver program: 19.3 instead of 17.9 m/s at the same point of the first straight, highest reading 20.4 instead of 19.4 m/s |
-| Night battle | Rival Taichi Yumoto (Sepia Bullet) challenged in the Hakone parking area for 70,000 CP. Driven in the rain for 24.8 s until the gauge was empty: "YOU LOSE", the bet is taken, back to the parking menu. A won battle has not been seen. Road, rain, headlights and both cars look right in 14 pictures (software). `tests/night-battle.inputs` plays all of it from a cold boot, 25,836 frames, with an identical result picture |
+| Night battle | Rival Taichi Yumoto (Sepia Bullet) challenged in the Hakone parking area for 70,000 CP. Driven in the rain for 24.8 s until the gauge was empty: "YOU LOSE", the bet is taken, back to the parking menu. Road, rain, headlights and both cars look right in 14 pictures (software). `tests/night-battle.inputs` plays all of it from a cold boot, 25,836 frames, with an identical result picture |
+| Night battle won | Compact Giant, downhill in the rain, 50.562 s: "YOU WIN" stays on the result screen, the game pays the bet of 7,000 CP (17,000 to 24,000 CP) and the sound source Guitar05, then returns to the parking area. The car had Engine S Level 1, wet tyres Level 3 front and rear and weight reduction Level 1. One of eight drives with different settings of the driver program won (`--wait --rival --course hakone-night --top 60 --grip 15 --hairpin 10 --brake 8 --cut 2.5 --gain 2`). `tests/night-battle-win.inputs` plays all of it from a cold boot without the driver program, 28,500 frames: 37 of 37 pictures from the battle to the result are identical |
 | Graphics card against software | Showroom: no pixel differs by more than 2 levels. Start line: 4 pixels do |
 
 Points come from drifting. "Collision bonus" pays 1,000 and 2,000 points in the winning run; nobody has compared that with a console.
@@ -195,12 +196,11 @@ as a loss: the bet is taken.
 
 ## Not observed
 
-A won night battle, sound judged by a listener, other languages, other courses,
+Sound judged by a listener, other languages, other courses,
 Windows, macOS, and a window with live input. "Current Video Mode:" shows no value on the 50/60 Hz menu; whether the console
 prints one there is unknown.
 
 ## Next
 
-1. Win a night battle.
-2. A test by hand; the list is in HAND-TEST.md.
-3. The Windows and macOS packages with a disc.
+1. A test by hand; the list is in HAND-TEST.md.
+2. The Windows and macOS packages with a disc.

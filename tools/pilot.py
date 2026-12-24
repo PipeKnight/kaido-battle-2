@@ -14,11 +14,14 @@ from hook import BUTTONS, CROSS, SQUARE, Hook
 
 CAR = 0x004365B0  # x, y, z in metres
 FRONT, REAR = 0x01EEB020, 0x01EEB2A0  # left wheels; the line between them is where the car points
+CARS = 0x0036F358  # holds the address of the list of cars: the player's first, then the rival's (name from Kaido-Decomp-Racer)
+PLACE = 0x110  # x, y, z inside a car
 HANDBRAKE = BUTTONS["r2"]
 RATE = 60  # the game advances 1/60 s per frame, in the 50 Hz mode too
 STEP = 2.5  # metres between road points
 # Course sections: address of the first centre point, records of 32 bytes starting with x, y, z, number of points.
 COURSES = {"hakone-down": [(0x00B8C348, 565, True), (0x00B7DB8C, 740, True)]}
+COURSES["hakone-night"] = [*COURSES["hakone-down"], (0x00B73790, 524, True)]  # night battles start later and go further
 
 
 def road(hook, name):
@@ -38,8 +41,50 @@ def angle(a, b):
     return math.atan2(b[1] - a[1], b[0] - a[0])
 
 
+def cut_corners(centre, width):
+    """The line of least bending that stays within WIDTH metres of the middle of the road."""
+    line = [list(p) for p in centre]
+    for _ in range(400 if width else 0):
+        for i in range(2, len(line) - 2):
+            a, b, c, d = line[i - 2], line[i - 1], line[i + 1], line[i + 2]
+            x, z = ((4 * (b[k] + c[k]) - a[k] - d[k]) / 6 for k in (0, 1))
+            off = math.hypot(x - centre[i][0], z - centre[i][1])
+            if off > width:
+                x, z = (m + (v - m) * width / off for m, v in zip(centre[i], (x, z)))
+            line[i] = [x, z]
+    return [tuple(p) for p in line]
+
+
+def recorded(name, path, pace):
+    """A line and speeds from the rival.txt of an earlier run (frame x z per line), joined to the road behind its end.
+
+    The road in memory can end before the goal; the rival's line does not. With pace 0 the speeds come from the grip as on the road."""
+    rows = [tuple(map(float, line.split())) for line in open(name)]
+    line, speeds, last = [], [], None
+    for i, (_, x, z) in enumerate(rows):
+        if last and math.dist(last, (x, z)) < STEP:
+            continue
+        a, b = rows[max(0, i - 6)], rows[min(len(rows) - 1, i + 6)]
+        line.append((x, z))
+        speeds.append(math.dist(a[1:], b[1:]) * RATE / max(b[0] - a[0], 1) * pace)
+        last = (x, z)
+    speeds[:12] = [99.0] * min(12, len(speeds))  # pull away as fast as the car can
+    if pace < 0:  # the road first, then the rival's line behind the end of the road
+        near = min(range(len(line)), key=lambda i: math.dist(line[i], path[-1]))
+        return path + line[near + 2:], []
+    end = min(range(len(path)), key=lambda i: math.dist(path[i], line[-1]))
+    return line + path[end + 2:], speeds if pace else []
+
+
+def rival(hook):
+    """Address of the second car, or 0."""
+    cars = struct.unpack("<I", hook.read(CARS, 4))[0]
+    car = struct.unpack("<I", hook.read(cars + 4, 4))[0] if 0x00100000 <= cars < 0x02000000 else 0
+    return car if 0x00100000 <= car < 0x02000000 else 0
+
+
 class Pilot:
-    def __init__(self, path, args):
+    def __init__(self, path, args, speeds=()):
         self.path, self.a = path, args
         self.at = self.last = self.yaw = None
         self.slow = self.back = self.pull = self.rest = self.finished = 0
@@ -50,11 +95,14 @@ class Pilot:
         bends = [0.0] * n
         for i in range(span, n - span):
             a, b, c = path[i - span], path[i], path[i + span]
-            bends[i] = math.remainder(angle(b, c) - angle(a, b), math.tau) / (span * STEP)
+            bends[i] = math.remainder(angle(b, c) - angle(a, b), math.tau) / max((math.dist(a, b) + math.dist(b, c)) / 2, 1)
         self.bends = bends
-        self.limit = [min(args.top, math.sqrt(args.grip / abs(b))) if abs(b) > 1e-4 else args.top for b in bends]
+        low = args.hairpin or args.grip  # bends of 20 m radius and less; from 60 m on --grip counts, between them a mix
+        grip = [low + (args.grip - low) * max(0, min(1, (1 / max(abs(b), 1e-4) - 20) / 40)) for b in bends]
+        self.limit = [min(args.top, math.sqrt(g / abs(b))) if abs(b) > 1e-4 else args.top for g, b in zip(grip, bends)]
         for i in range(n - 2, -1, -1):  # brake early enough for what follows
             self.limit[i] = min(self.limit[i], math.sqrt(self.limit[i + 1] ** 2 + 2 * args.brake * STEP))
+        self.limit[:len(speeds)] = speeds
 
     def step(self, me):
         a, path = self.a, self.path
@@ -105,6 +153,7 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("--course", choices=COURSES, default="hakone-down")
     parser.add_argument("--grip", type=float, default=7.0, help="cornering, m/s2")
+    parser.add_argument("--hairpin", type=float, default=0, help="cornering in tight bends, m/s2; 0: the same as --grip")
     parser.add_argument("--brake", type=float, default=5.0, help="braking, m/s2")
     parser.add_argument("--top", type=float, default=40, help="speed limit, m/s")
     parser.add_argument("--near", type=float, default=4.0, help="look ahead, metres")
@@ -120,6 +169,11 @@ def main():
     parser.add_argument("--points", type=lambda t: int(t, 0), help="address of the point total, for the log")
     parser.add_argument("--score", help="BEFORE:AFTER:VALUE, list words that go from 0 to VALUE between two frames")
     parser.add_argument("--hold", default="", help="BUTTONS:FIRST:LAST[:STICK], joined buttons with +, for trying controls")
+    parser.add_argument("--rival", action="store_true", help="write the rival's place in every frame to rival.txt and log the gap")
+    parser.add_argument("--line", help="drive the line and speeds of this rival.txt instead of the middle of the road")
+    parser.add_argument("--pace", type=float, default=1.0, help="factor for the speeds of --line; 0: choose them from --grip; -1: use the line only behind the end of the road")
+    parser.add_argument("--cut", type=float, default=0, help="leave the middle of the road by up to this many metres to cut corners")
+    parser.add_argument("--wait", action="store_true", help="leave the pad alone until the race is loaded; start over when the car is moved")
     parser.add_argument("--stop", type=int, default=10**9, help="let go of the pad from this frame on")
     args = parser.parse_args()
     hook = Hook(args.folder)
@@ -129,8 +183,29 @@ def main():
     with open(args.folder / "pilot.txt", "w") as log:
         while (frame := hook.frame()) is not None:
             if pilot is None:
-                pilot = Pilot(road(hook, args.course), args)
+                try:
+                    path = cut_corners(road(hook, args.course), args.cut)
+                    other = rival(hook) if args.rival else 0
+                    if args.rival and not other:
+                        raise SystemExit("There is no rival")
+                except SystemExit:
+                    if not args.wait:
+                        raise
+                    hook.pad(frame)
+                    continue
+                pilot = Pilot(*((lambda line, speeds: (line, args, speeds))(*recorded(args.line, path, args.pace)) if args.line else (path, args)))
+                trace = open(args.folder / "rival.txt", "w") if other else None
             x, y, z = hook.floats(CAR, 3)
+            if args.wait and pilot.last and math.dist(pilot.last, (x, z)) > 5:  # placed on another road or at the start
+                pilot = None
+                hook.pad(frame)
+                continue
+            gap = ""
+            if other:
+                rx, _, rz = hook.floats(other + PLACE, 3)
+                trace.write(f"{frame} {rx:.3f} {rz:.3f}\n")
+                here, there = (min(range(len(path)), key=lambda i: math.dist(path[i], q)) for q in ((x, z), (rx, rz)))
+                gap = f" gap {(here - there) * STEP:.0f}"
             points = struct.unpack("<I", hook.read(args.points, 4))[0] if args.points else 0
             front, rear = hook.floats(FRONT, 3), hook.floats(REAR, 3)
             nose = math.atan2(front[2] - rear[2], front[0] - rear[0])
@@ -153,7 +228,7 @@ def main():
             if frame % 30 == 0:
                 log.write(f"{frame} at {pilot.at} pos {x:.1f},{y:.1f},{z:.1f} v {v:.1f} limit {pilot.limit[pilot.at]:.1f} side {side:.1f} "
                           f"slip {math.degrees(math.remainder(nose - pilot.yaw, math.tau)) if pilot.yaw is not None else 0:.0f} "
-                          f"stick {stick} buttons {buttons:04x} points {points}{' BACK' if pilot.back else ''}\n")
+                          f"stick {stick} buttons {buttons:04x} points {points}{gap}{' BACK' if pilot.back else ''}\n")
                 log.flush()
     (args.folder / "pilot.json").write_text(json.dumps(vars(args), default=str))
 
