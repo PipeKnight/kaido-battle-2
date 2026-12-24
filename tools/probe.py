@@ -16,7 +16,7 @@ import sys
 CLOCK = "1700000000"
 
 
-def summarize(folder, frames, allow_misses=False):
+def summarize(folder, frames, allow_misses=False, pictures=True):
     log = (folder / "run.log").read_text(errors="replace")
     stop = re.search(r"\[ee\] stopped after (\d+) frames, (\d+) cycles: ([^\r\n]+)", log)
     if not stop or int(stop[1]) != frames or stop[3] != "frame limit reached":
@@ -36,7 +36,7 @@ def summarize(folder, frames, allow_misses=False):
         lines.append(f"{hashlib.sha256(data).hexdigest()}  {path.name}\n")
     (folder / "SHA256SUMS").write_text("".join(lines))
     print(f"{frames} frames, {stop[2]} cycles, {len(lines)} captures ({varied} non-uniform), {count} misses")
-    if lines and not varied:
+    if pictures and lines and not varied:
         raise SystemExit("Every capture is a single colour")
     return lines
 
@@ -106,7 +106,7 @@ def main():
             driver.kill()
     if code:
         raise SystemExit(f"Runner exited with {code}; see {out / 'run.log'}")
-    lines = summarize(out, args.frames, args.allow_misses)
+    lines = summarize(out, args.frames, args.allow_misses, "PS2_NO_DRAW" not in env)
     if args.reference and sorted(args.reference.read_text().splitlines()) != sorted(l.rstrip() for l in lines):
         raise SystemExit(f"Captures differ from {args.reference}")
 
