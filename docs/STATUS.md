@@ -40,7 +40,7 @@ The guest clock runs at 5.9 million cycles a frame, which is the PAL rate.
 | Save and full restart, after the win | New process, card copied: 560,000 CP, Monday of day 1, 5 fans, car mileage 0.291 km. The event list shows Turbo Festa with its 1st place mark |
 | Part | Engine S Level 1 for 200,000 CP: 64 to 86 PS, 10.1 to 13.3 kgm, 700 to 702 kg. After save and full restart: 86 PS, "S Level 1" under Equipment, 312,000 CP. On the road, same driver program: 19.3 instead of 17.9 m/s at the same point of the first straight, highest reading 20.4 instead of 19.4 m/s |
 | Night battle | Rival Taichi Yumoto (Sepia Bullet) challenged in the Hakone parking area for 70,000 CP. Driven in the rain for 24.8 s until the gauge was empty: "YOU LOSE", the bet is taken, back to the parking menu. A won battle has not been seen. Road, rain, headlights and both cars look right in 14 pictures (software). `tests/night-battle.inputs` plays all of it from a cold boot, 25,836 frames, with an identical result picture |
-| Graphics card against software | Showroom: no pixel differs by more than 2 levels. Start line: about 500 pixels do; the visible part is the bottom edge of the small map's white frame, dotted on the card and solid in software. Open defect. (An earlier version of this file also called the right edge missing. That was wrong: enlarged, it is there) |
+| Graphics card against software | Showroom: no pixel differs by more than 2 levels. Start line: 8 pixels do |
 
 Points come from drifting. "Collision bonus" pays 1,000 and 2,000 points in the winning run; nobody has compared that with a console.
 
@@ -63,6 +63,21 @@ Two earlier versions were replaced. `vu-deferred-kick.patch` (83eabbf) held ever
 word of its packet nine pairs after the kick, so the car in the showroom lost body panels. `vu-kick-store.patch` (c3233b3) waited only for a
 store in the next instruction; its pictures equal those of the current patch. Other courses and cameras are unchecked.
 
+## Fixed: dotted lines on the graphics card
+
+The bottom edge of the small map's frame was dotted on the graphics card and solid in software. The shader rounded half pixels to the even
+number, so a line starting on half a pixel hit every other pixel twice and left the ones between out. `patches/gpu-line-rounding.patch`
+rounds as the software renderer does. Start line, pixels that differ from software by more than 2 levels: 476 before, 8 after.
+The showroom is unchanged. The newest version of the backend project still has the fault.
+
+## Shared fixes
+
+Taken from the sibling projects: held textures, controllers after loading a state, state versions, vector levels, texel rounding, keyboard
+driving keys and focus loss. From a cold boot through the race, guest cycles, sound and machine state are unchanged. One of four pictures
+changes, in 10 pixels (texel rounding). The pad test passes its 78 checks. SSE4.1 and SSE2 builds: the choice is tested
+(`tests/simd_choice.sh`), a whole game built that way is not. The fixes that only the WRC projects have (IOP loader, thread start, palettes,
+Path 3) are not taken and not compared yet.
+
 ## Speed
 
 `tools/perf.py` times 900 frames of the night battle at 1x and 2x, on all allowed cores and on two, in under three minutes. No result yet:
@@ -76,4 +91,6 @@ prints one there is unknown.
 
 ## Next
 
-1. Find the cause of the incomplete map frame on the graphics card.
+1. Win a night battle.
+2. Try the 60 Hz mode.
+3. Compare the remaining fixes of the WRC projects.

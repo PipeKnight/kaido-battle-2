@@ -78,3 +78,4 @@ build-simd.patch
 texel-rounding.patch
 test-skip-draw.patch
 no-sdl-picture.patch
+gpu-line-rounding.patch
