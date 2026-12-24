@@ -78,7 +78,7 @@ build-simd.patch
 texel-rounding.patch
 test-skip-draw.patch
 no-sdl-picture.patch
-gpu-line-rounding.patch
+exact-lines.patch
 vif-in-place.patch
 quick-load-version-notice.patch
 decode-index.patch

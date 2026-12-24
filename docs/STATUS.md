@@ -40,7 +40,7 @@ The guest clock runs at 5.9 million cycles a frame, which is the PAL rate.
 | Save and full restart, after the win | New process, card copied: 560,000 CP, Monday of day 1, 5 fans, car mileage 0.291 km. The event list shows Turbo Festa with its 1st place mark |
 | Part | Engine S Level 1 for 200,000 CP: 64 to 86 PS, 10.1 to 13.3 kgm, 700 to 702 kg. After save and full restart: 86 PS, "S Level 1" under Equipment, 312,000 CP. On the road, same driver program: 19.3 instead of 17.9 m/s at the same point of the first straight, highest reading 20.4 instead of 19.4 m/s |
 | Night battle | Rival Taichi Yumoto (Sepia Bullet) challenged in the Hakone parking area for 70,000 CP. Driven in the rain for 24.8 s until the gauge was empty: "YOU LOSE", the bet is taken, back to the parking menu. A won battle has not been seen. Road, rain, headlights and both cars look right in 14 pictures (software). `tests/night-battle.inputs` plays all of it from a cold boot, 25,836 frames, with an identical result picture |
-| Graphics card against software | Showroom: no pixel differs by more than 2 levels. Start line: 8 pixels do |
+| Graphics card against software | Showroom: no pixel differs by more than 2 levels. Start line: 4 pixels do |
 
 Points come from drifting. "Collision bonus" pays 1,000 and 2,000 points in the winning run; nobody has compared that with a console.
 
@@ -66,9 +66,10 @@ store in the next instruction; its pictures equal those of the current patch. Ot
 ## Fixed: dotted lines on the graphics card
 
 The bottom edge of the small map's frame was dotted on the graphics card and solid in software. The shader rounded half pixels to the even
-number, so a line starting on half a pixel hit every other pixel twice and left the ones between out. `patches/gpu-line-rounding.patch`
-rounds as the software renderer does. Start line, pixels that differ from software by more than 2 levels: 476 before, 8 after.
-The showroom is unchanged. The newest version of the backend project still has the fault.
+number, so a line starting on half a pixel hit every other pixel twice and left the ones between out. `patches/exact-lines.patch`, from my
+Racing Battle port, computes lines in whole sixteenths of a pixel in both renderers. Its test lights 515,963 pixels without a hole or a
+difference between them. Start line, pixels that differ from software by more than 2 levels: 476 before, 4 after. The pictures of the
+software renderer at the start line and in the showroom are unchanged.
 
 ## Shared fixes
 
