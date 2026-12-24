@@ -75,8 +75,12 @@ The showroom is unchanged. The newest version of the backend project still has t
 Taken from the sibling projects: held textures, controllers after loading a state, state versions, vector levels, texel rounding, keyboard
 driving keys and focus loss. From a cold boot through the race, guest cycles, sound and machine state are unchanged. One of four pictures
 changes, in 10 pixels (texel rounding). The pad test passes its 78 checks. SSE4.1 and SSE2 builds: the choice is tested
-(`tests/simd_choice.sh`), a whole game built that way is not. The fixes that only the WRC projects have (IOP loader, thread start, palettes,
-Path 3) are not taken and not compared yet.
+(`tests/simd_choice.sh`), a whole game built that way is not.
+
+Second round: packets unpacked in place, the notice for old quick loads and the table of shared texture decodes (its own test: 121,134
+set-ups, 0 differences). Software renderer, 8,801 frames from a cold boot and the showroom: 29 of 29 pictures and the machine state are
+identical. Path 3 order, palette history, the IOP loader's stack, a quiet exit without a window and calls in delay slots: the same 29
+pictures are identical, the guest runs 83 cycles shorter over 8,801 frames. The game was not seen to need any of these.
 
 ## Speed
 
@@ -102,4 +106,4 @@ prints one there is unknown.
 
 1. Win a night battle.
 2. Try the 60 Hz mode.
-3. Compare the remaining fixes of the WRC projects.
+3. Packages for Windows, Linux and macOS.

@@ -79,3 +79,11 @@ texel-rounding.patch
 test-skip-draw.patch
 no-sdl-picture.patch
 gpu-line-rounding.patch
+vif-in-place.patch
+quick-load-version-notice.patch
+decode-index.patch
+ps2-native-recomp-gif-path3.patch
+ps2-native-recomp-gs-clut-history.patch
+ps2-native-recomp-iop-loader-stack.patch
+ps2-native-recomp-z-headless-exit.patch
+ee-dynamic-delay-slot.patch
