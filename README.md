@@ -32,3 +32,5 @@ Everything derived from the disc stays in the ignored `local/` directory.
 
 - [Kaido-Decomp-Racer](https://github.com/ShawnDarr96/Kaido-Decomp-Racer) by ShawnDarr96, a decompilation of the same edition. It has no
   licence, so only findings were used and no code: the checksums of the disc and the fixed time step of the car update.
+- [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp) (MIT up to 17 December 2026): the backend, and from a later revision
+  the `XGKICK` fix ae0af58a by ripsnort (`patches/vu-xgkick-delay.patch`).

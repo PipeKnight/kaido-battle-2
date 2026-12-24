@@ -51,19 +51,17 @@ choice on the first menu should therefore play at the intended speed; it has not
 ## Fixed: trees stretched over the road
 
 The vector programs write the last vertex of a strip in the instruction after `XGKICK`. The backend read the packet too early and
-drew triangles that the game had rejected. `patches/vu-kick-store.patch` sends the packet after that one instruction when it stores
-to vector memory. Compiled and interpreted vector code give identical pictures at both places checked, in software:
+drew triangles that the game had rejected. `patches/vu-xgkick-delay.patch`, the backend project's own later fix by ripsnort (MIT), reads
+the packet one instruction later. Software renderer, compiled and interpreted vector code give identical pictures:
 
-- Start line at Hakone, frames 7204 and 7212: clean road.
-- Showroom, frame 4000: whole car. **Not identical to the picture without a patch:** 108 pixels differ (60 on frame 3960), all in a
-  thin line along the car shadow. Enlarged, the unpatched picture has a jagged sliver there and the patched one has a clean edge. The
-  patched picture is very likely right (one more rejected triangle gone); no console picture confirms it.
+- Start line at Hakone: clean road. Showroom: whole car. 16 pictures through the winning race, 16 through the night battle.
+- Against no patch, 108 pixels change in the showroom (frame 4000), all in a thin line along the car's shadow: a jagged sliver without the
+  patch, a clean edge with it. The patched picture is very likely right; no console picture confirms it.
+- Whole Turbo Festa course, in-car view: 54 pictures, one every 100 frames, no stretched polygons.
 
-The first version (`vu-deferred-kick.patch`, 83eabbf to 0bcf714) was wrong. It held every packet until the next kick, repaired the
-road and removed body panels from the showroom car. I first took that showroom difference for harmless. Do not use it.
-
-Whole Turbo Festa course, in-car view: 54 pictures, one every 100 frames (`tests/turbo-festa.inputs` from the grid), no stretched
-polygons; all 54 equal the ones from the first patch. Other courses and cameras are unchecked.
+Two earlier versions were replaced. `vu-deferred-kick.patch` (83eabbf) held every packet until the next kick: one program rewrites the first
+word of its packet nine pairs after the kick, so the car in the showroom lost body panels. `vu-kick-store.patch` (c3233b3) waited only for a
+store in the next instruction; its pictures equal those of the current patch. Other courses and cameras are unchecked.
 
 ## Speed
 

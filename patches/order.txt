@@ -69,7 +69,7 @@ sdl-copy-ring.patch
 spu2-reverb-state.patch
 quick-audio.patch
 test-driver.patch
-vu-kick-store.patch
+vu-xgkick-delay.patch
 riding-keys.patch
 load-pads.patch
 state-version-message.patch
