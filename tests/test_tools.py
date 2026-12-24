@@ -89,16 +89,15 @@ class Player(unittest.TestCase):
         self.assertIn(f'AssemblyInformationalVersion("{version}")', (ROOT / "packaging/Launcher.cs").read_text(encoding="utf-8"))
         self.assertIn(f'release version="{version.split("-")[0]}"', (ROOT / "packaging/appdata.xml").read_text(encoding="utf-8"))
 
-    def test_the_icon_leaves_the_archive_in_the_windows_program_findable(self):
-        # The compiler puts the icon behind the archive, and zip readers look for its end only in the last 64 KB of the file.
-        icon = (ROOT / "packaging/icon.ico").read_bytes()
-        self.assertLess(len(icon), 32 << 10)
-        for i in range(struct.unpack_from("<H", icon, 4)[0]):
-            width, length, start = struct.unpack_from("<B7xII", icon, 6 + 16 * i)
-            self.assertLessEqual(start + length, len(icon))
-            self.assertEqual(icon[start:start + 4] == b"\x89PNG", width == 0 or width >= 64)
-            if icon[start:start + 4] == b"\x89PNG":  # true colour with alpha; some viewers ignore the transparency of a palette
-                self.assertEqual(tuple(icon[start + 24:start + 26]), (8, 6))
+    def test_icons_are_complete(self):
+        import icons
+        ico, icns = ((ROOT / f"packaging/icon.{kind}").read_bytes() for kind in ("ico", "icns"))
+        self.assertEqual([size for size, _ in icons.read_ico(ico)], list(icons.ICO))
+        self.assertEqual(icons.read_icns(icns), icons.ICNS)
+        self.assertLess(len(ico), icons.ICO_LIMIT, "Python could not open the Windows program as an archive; see tools/icons.py")
+        for damaged in (icns[:-1], icns.replace(b"ic07", b"ic08")):
+            with self.assertRaises(ValueError):
+                icons.read_icns(damaged)
 
     def test_the_check_of_the_packages_expects_files_that_exist(self):
         import check_artifacts
