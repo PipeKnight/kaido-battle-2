@@ -1,7 +1,8 @@
-# Status, 23 December 2026
+# Status, 24 December 2026
 
-Unreleased. The European edition boots, reaches its menus and career, and loads the first daytime event with a correct
-picture at the start line. **Nobody has driven it yet.** Every result below comes from the headless Linux runner on SLES-53191.
+Unreleased. The European edition boots, and a test driver wins the first daytime event with pad input only. Buying a part, saving
+and reloading after a full restart work. **No person has played it.** Every result below comes from the headless Linux runner on
+SLES-53191.
 
 ## Disc
 
@@ -30,6 +31,21 @@ story, home menu, new car dealer, purchase of a Daihatsu Mira (1,800,000 to 510,
 Turbo Festa entry (Hakone downhill, 1.3 km), grid and countdown. Inputs: `tests/grid.inputs`.
 The guest clock runs at 5.9 million cycles a frame, which is the PAL rate.
 
+| Check | Result |
+| --- | --- |
+| Turbo Festa won | 1st, 6,370 points of 3,500 needed, prize 50,000 CP, balance 510,000 to 560,000 CP. The event ends as soon as the target is reached, here after two of seven corners; a second win ended the same way, and two runs below the target drove the whole course |
+| Replay of the win | `tests/turbo-festa-win.inputs` from a cold boot, no driver program: the result picture is identical |
+| Turbo Festa, whole course | 5th, 530 points, 2,000 CP: `tests/turbo-festa.inputs`. Replayed from the grid; not yet run from a cold boot in one go |
+| Save and full restart, after the win | New process, card copied: 560,000 CP, Monday of day 1, 5 fans, car mileage 0.291 km. The stored ranking in the event list was not looked at |
+| Part | Engine S Level 1 for 200,000 CP: 64 to 86 PS, 10.1 to 13.3 kgm, 700 to 702 kg. After save and full restart: 86 PS, "S Level 1" under Equipment, 312,000 CP. Its effect on the road was not measured |
+| Night | Night menu, rain, Hakone parking area with a rival car and its data (Taichi Yumoto, 70,000 CP). No battle yet |
+| Graphics card against software | Showroom: no pixel differs by more than 2 levels. Start line: about 500 pixels do; the visible part is the white frame of the small map, which lacks its right edge and has a dotted bottom edge on the card. Open defect |
+
+Points come from drifting. "Collision bonus" pays 1,000 and 2,000 points in the winning run; nobody has compared that with a console.
+
+**50 Hz speed:** the event countdown loses one second per 60 frames while the disc runs at 50 frames a second, so the game is about 17%
+slow in 50 Hz mode. Whether the console does the same is unknown.
+
 ## Fixed: trees stretched over the road
 
 The vector programs write the last vertex of a strip in the instruction after `XGKICK`. The backend read the packet too early and
@@ -43,15 +59,17 @@ to vector memory. Compiled and interpreted vector code give identical pictures a
 
 The first version (`vu-deferred-kick.patch`, 83eabbf to 0bcf714) was wrong. It held every packet until the next kick, repaired the
 road and removed body panels from the showroom car. I first took that showroom difference for harmless. Do not use it.
-Other courses and cameras are unchecked.
+
+Whole Turbo Festa course, in-car view: 54 pictures, one every 100 frames (`tests/turbo-festa.inputs` from the grid), no stretched
+polygons; all 54 equal the ones from the first patch. Other courses and cameras are unchecked.
 
 ## Not observed
 
-Driving, a finished event, prize money, buying a part, night rivals, saving and reloading, sound, 60 Hz mode, other languages,
-Windows, macOS, a window with live input, and speed. "Current Video Mode:" shows no value on the 50/60 Hz menu; whether
-the console prints one there is unknown.
+A night rival battle, how the part changes the driving, sound judged by a listener, 60 Hz mode, other languages, other courses,
+Windows, macOS, a window with live input, and speed. "Current Video Mode:" shows no value on the 50/60 Hz menu; whether the console
+prints one there is unknown.
 
 ## Next
 
-1. Find the car positions in memory and drive Turbo Festa to its result with the test driver.
-2. Buy and fit a part, challenge a night rival, save, restart and check money, part and result.
+1. Challenge a rival in the parking area and drive the battle to its result.
+2. Find the cause of the incomplete map frame on the graphics card.
