@@ -186,10 +186,13 @@ crosses the camera plane. The large ones are road and verge close to the car; wi
 
 The game shows 224 lines per picture and draws every second picture half a line higher, as interlaced PS2 games do. A TV puts the lines of
 one between those of the other. Up to 0.1.0 the window mixed both at the same height: thin lines, gauge marks and small digits looked
-frayed, and everything that moves was double. Two patches from my Battle Gear 3 port change that, and the player setup switches both on:
+frayed, and everything that moves was double. Three patches from my other ports change that, and the player setup switches them on:
 
-- `patches/field-lines.patch` (`PS2_FIELD_LINES`) moves the picture that is drawn higher down by half a line.
-- `patches/field-motion.patch` (`PS2_FIELD_MOTION`) mixes two pictures only where nothing moves. Moving things come from the newest one.
+- `patches/field-lines.patch` (`PS2_FIELD_LINES`, from Battle Gear 3) moves the picture that is drawn higher down by half a line.
+- `patches/field-motion.patch` (`PS2_FIELD_MOTION`, from Battle Gear 3) mixes two pictures only where nothing moves. Moving things come from
+  the newest one.
+- `patches/field-motion-text.patch` (part of `PS2_FIELD_MOTION`, from Wangan Midnight) keeps fixed lettering over a moving picture complete.
+  What has not changed for 44 pictures, about 0.9 seconds, counts as fixed.
 
 Checked standing still: the two pictures lie 0.2 to 0.9 of a line apart, mostly 0.3 to 0.5 and always in the same direction, in 39 of 41
 saved situations (menus, shop, races by day and night) and at 15 points of the start. The other two are a screen wipe, where the pictures
@@ -199,12 +202,18 @@ text does not shake.
 
 Checked while driving: the same frames at 67 and 59 km/h by day and at 90 and 108 km/h at night in the rain, without a setting, with field
 lines alone and with both, with the software renderer and with the graphics card at 3x (through SDL). Signs, trees and running digits are
-double without a setting and with field lines alone. With both they are single. The picture the graphics card draws straight through
-WebGPU was not compared while driving in this game; Battle Gear 3 was.
+double without a setting and with field lines alone. With both they are single, but dial numbers in front of the moving road lost half
+their lines (160 looked like 1k0).
 
-Known limits: a part of the picture that moves has only half its lines. Dial numbers in front of the moving road are therefore incomplete for
-moments (160 can look like 1k0) and change from picture to picture. The pictures were judged by eye; nobody has watched the change on a
-screen yet. A single picture written with `--frames-dir` still holds only every second line.
+With the third patch the dial numbers are complete, the needles and signs are single and the running time shows no trace of the digit
+before. This was compared on the way players normally get, straight through WebGPU at 3x: at 59 km/h by day in a 1280x960 window, at
+108 km/h at night in windows of 1280x960 and 1920x1440, and at 118 km/h at night in 1920x1440. With the software renderer it was compared at
+45 km/h by day and 115 km/h at night. All pictures were judged by eye; nobody has watched the change on a screen yet. The backend's own test
+of the rule (`ps2fieldmotiontest`) is part of the package check.
+
+Known limits: digits that change more often than about once a second have only half their lines while they run. Lettering can miss a line
+for moments when something bright appears behind it, and new lettering needs 0.9 seconds to become complete over a moving picture. A
+single picture written with `--frames-dir` still holds only every second line.
 
 ## Open: one frame of "YOU WIN"
 
