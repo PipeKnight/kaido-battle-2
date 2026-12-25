@@ -184,9 +184,16 @@ crosses the camera plane. The large ones are road and verge close to the car; wi
 
 ## Half the lines per picture
 
-The game draws 448 lines and shows every second one per picture, as interlaced PS2 games do. In a single screenshot thin lines and small
-digits can therefore look broken, such as the top edge of the map. The next picture holds the missing lines. Software renderer and graphics
-card agree.
+The game shows 224 lines per picture and draws every second picture half a line higher, as interlaced PS2 games do. A TV puts the lines of
+one between those of the other. Up to 0.1.0 the window mixed both at the same height: thin lines, gauge marks and small digits looked
+frayed. `patches/field-lines.patch` (`PS2_FIELD_LINES`), from my Battle Gear 3 port, now moves the picture that is drawn higher down by
+half a line. The player setup switches it on.
+
+Checked: the two pictures lie 0.2 to 0.9 of a line apart, mostly 0.3 to 0.5 and always in the same direction, in 39 of 41 saved
+situations (menus, shop, races by day and night) and at 15 points of the start. The other two are a screen wipe, where the pictures differ anyway, and a screen without
+anything to measure. Window pictures at the start line and in the parts shop were compared by eye with the setting off and on: with the
+software renderer, and with the graphics card at 3x both through SDL and straight through WebGPU. Still text does not shake. A single
+picture written with `--frames-dir` still holds only every second line.
 
 ## Open: one frame of "YOU WIN"
 
