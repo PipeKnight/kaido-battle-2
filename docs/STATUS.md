@@ -102,8 +102,9 @@ port, the language menu fills the height of a 1920x1080 screen and nothing is mi
 manager (openbox), and finds the fault when the guard is off.
 
 **Slow uploads (Linux, NVIDIA).** In some starts of my other ports the driver lets the upload to the graphics card fall to about 2 MB/s, and the
-game to 0.3 pictures a second until it is restarted. `patches/host-uploads.patch`, from my Racing Battle port and tested there, notices this and
-sends the data through ordinary memory instead. I have not seen the fault in this game.
+game to 0.3 pictures a second until it is restarted. `patches/host-uploads.patch`, from my Racing Battle port, notices this and sends the data through
+ordinary memory instead. The form in 0.1.2 also notices smaller slow uploads; in Battle Gear 3 all 15 slow starts out of 100 then ran at full speed.
+I have not seen the fault in this game. Its test (`ps2uploadtest`) is part of the package check.
 
 ## Speed
 
