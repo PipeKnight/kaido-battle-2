@@ -90,6 +90,17 @@ set-ups, 0 differences). Software renderer, 8,801 frames from a cold boot and th
 identical. Path 3 order, palette history, the IOP loader's stack, a quiet exit without a window and calls in delay slots: the same 29
 pictures are identical, the guest runs 83 cycles shorter over 8,801 frames. The game was not seen to need any of these.
 
+**No sound driver.** 0.1.1 does not start when SDL finds no usable sound driver, for example with an `SDL_AUDIODRIVER` setting it does not know. With
+`patches/sound-driver.patch`, from my Battle Gear 3 port, it starts without sound and says so in the log.
+
+**Clock without sound.** `patches/silent-clock.patch`, also from there, keeps menus from running too fast without a sound device. In this game I did not see
+that fault: 1,200 pictures of the language menu at 50 Hz ran at 49.9 and 50.0 a second in 0.1.1 and at 50.0 twice with the patch, without a sound driver at
+50.0 as well. SDL's dummy device gives 50.4 with both. The 60 Hz mode was not timed.
+
+**Full screen without a window manager (Linux, X11).** 0.1.1 shows a cut-off part of the picture there. With `patches/fullscreen-guard.patch`, from my Enthusia
+port, the language menu fills the height of a 1920x1080 screen and nothing is missing. Its test (`ps2fullscreentest`) passes with and without a window
+manager (openbox), and finds the fault when the guard is off.
+
 **Slow uploads (Linux, NVIDIA).** In some starts of my other ports the driver lets the upload to the graphics card fall to about 2 MB/s, and the
 game to 0.3 pictures a second until it is restarted. `patches/host-uploads.patch`, from my Racing Battle port and tested there, notices this and
 sends the data through ordinary memory instead. I have not seen the fault in this game.
