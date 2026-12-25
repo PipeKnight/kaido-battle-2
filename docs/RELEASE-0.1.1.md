@@ -10,4 +10,5 @@ The patches come from my Battle Gear 3 and Wangan Midnight ports.
 
 ### Known limits
 
+- At the very first start the window can stay black for some seconds while the graphics driver prepares itself. Later starts are quick.
 - Fast running digits have only half their lines in each picture, and dial numbers can miss a line for moments.

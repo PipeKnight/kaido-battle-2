@@ -108,6 +108,18 @@ Measured on 24 December 2026 with `tools/perf.py`: 894 frames of the night battl
 Limits: one scene, a strong graphics card, efficiency cores of a recent processor, no real window or sound device. Other work ran on the
 machine's remaining cores. No vector program was compiled or interpreted during the measurement.
 
+**Black window at the first start.** The graphics driver has to compile the shaders once, and the window stays black meanwhile. Measured on
+25 December 2026 with the installed game, one copy at a time, on an NVIDIA RTX 4000 SFF Ada under Linux, while other work kept the
+processor busy (load 63 to 67 on 12 cores), so a player's PC should be faster:
+
+| Start | First picture after | Processor time until then | Runs |
+| --- | --- | --- | --- |
+| First, empty shader cache | 14.6 to 21.1 s | 19 to 29 s | 3 |
+| First, with `--scale auto` | 12.7 and 13.0 s | 14 to 15 s | 2 |
+| Every later start | 4.4 to 4.6 s | 0.5 to 0.6 s | 5 |
+
+A normal start also prepares the other resolutions for the F1 menu; `--scale auto` does not. That is only the smaller part of the wait.
+
 ## Pedals
 
 The game reads how hard Cross and Square are pressed. `tools/pedals.py` held constant pressures from the start of Turbo Festa with the stick
@@ -220,8 +232,9 @@ two pictures had been dropped just before, and the dial numbers are complete apa
 yet. The backend's own test of the rules (`ps2fieldmotiontest`) is part of the package check.
 
 Known limits: digits that change more often than about once a second have only half their lines while they run. Lettering can miss a line
-for moments when something bright appears behind it, and new lettering needs 0.9 seconds to become complete over a moving picture. A
-single picture written with `--frames-dir` still holds only every second line.
+for moments when something bright appears behind it, and new lettering needs 0.9 seconds to become complete over a moving picture. Battle
+Gear 3 found a faint line under a running "1" in every sixth picture; in the 119 pictures counted here it did not show at the hundredths
+digit. A single picture written with `--frames-dir` still holds only every second line.
 
 ## Open: one frame of "YOU WIN"
 
