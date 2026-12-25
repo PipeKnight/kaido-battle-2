@@ -4,8 +4,8 @@ An independent port of Genki's 2004 mountain racer for PlayStation 2. It compile
 it in a window. It works with the European disc `SLES-53191` (version 1.02) only.
 The original title is 街道バトル2 CHAIN REACTION (Kaidō Battle 2: Chain Reaction).
 
-Files are on the [Releases](https://github.com/PipeKnight/kaido-battle-2/releases) page from v0.1.0 on. This is an early version: nobody has
-played it by hand yet.
+The current version is [0.1.1](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v0.1.1), which shows moving things and small lettering
+cleanly. This is an early version: nobody has played it by hand yet.
 
 No game data is included. You need an image of your own disc. The only game art here is the icon.
 
@@ -20,10 +20,10 @@ Everything was tested with programs that press the buttons, on Linux and without
 
 | | |
 | --- | --- |
-| Seen working | Menus and career start at 50 and 60 Hz, a daytime event won, a part bought and fitted, a night battle in the rain won, save and full restart, partial pressure on accelerator and brake |
-| Setup | From the finished Linux package with a real disc, and a start with each setting for RecompLauncher |
+| Seen working | Moving things shown once and small lettering complete, in window pictures by day and at night. Menus and career start at 50 and 60 Hz, a daytime event won, a part bought and fitted, a night battle in the rain won, save and full restart, partial pressure on accelerator and brake |
+| Setup | From the finished Linux package with a real disc, also over a setup of 0.1.0 with its saves, and a start with each setting for RecompLauncher |
 | Not tested by hand | Screen, sound and films, a real controller. Nobody has played it by hand |
-| Not tested with a disc | A real Windows PC and a Mac. Under Wine the Windows files set the game up and played the first minutes like the Linux ones |
+| Not tested with a disc | A real Windows PC and a Mac. Under Wine the Windows files of 0.1.0 set the game up and played the first minutes like the Linux ones |
 | Not seen | Courses other than Hakone, languages other than English, slower graphics cards |
 
 [Status](docs/STATUS.md) names the evidence, [acceptance](docs/ACCEPTANCE.md) what is open, and the [test by hand](docs/HAND-TEST.md) what a
@@ -38,7 +38,8 @@ player with a disc could help to find out.
 | macOS 15 or later, Apple Silicon | `KaidoRacer-macOS-arm64.dmg` | the same, for example `brew install cmake ninja sdl2` and Xcode's command line tools |
 
 The [packaging workflow](.github/workflows/packages.yml) builds these files. Start the file and choose your disc image. The first start
-builds the game, which took 11 minutes on four slow processor cores. Later starts go straight to the game. Memory card, keys, quick saves
+builds the game, which took 11 minutes on four slow processor cores. Later starts go straight to the game; the first start of a new version
+builds it once more and keeps your data. Memory card, keys, quick saves
 and logs are kept in the data folder: `%LOCALAPPDATA%\KaidoRacerRecomp`, `~/.local/share/KaidoRacerRecomp` or
 `~/Library/Application Support/KaidoRacerRecomp`.
 

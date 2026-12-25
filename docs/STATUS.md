@@ -1,6 +1,6 @@
-# Status, 24 December 2026
+# Status, 25 December 2026
 
-Version 0.1.0 is the first release. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only. Buying a part, saving
+The current version is 0.1.1. It changes how the window shows the picture; the game code is that of 0.1.0. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only. Buying a part, saving
 and reloading after a full restart work. **No person has played it.** Every result below comes from the headless Linux runner on
 SLES-53191.
 
@@ -96,7 +96,7 @@ sends the data through ordinary memory instead. I have not seen the fault in thi
 
 ## Speed
 
-Measured on 24 December 2026 with `tools/perf.py`: 894 frames of the night battle in the rain per run, a frame budget of 20 ms (50 Hz).
+Measured on 24 December 2026 before the release of 0.1.0, with `tools/perf.py`: 894 frames of the night battle in the rain per run, a frame budget of 20 ms (50 Hz).
 
 | Resolution, processor cores | Average fps | 1 % low fps | Median ms | 99 % ms | Worst ms | Frames over budget |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -105,7 +105,7 @@ Measured on 24 December 2026 with `tools/perf.py`: 894 frames of the night battl
 | 2x, 8 | 95.6 | 76.8 | 10.5 | 11.5 | 18.4 | 0 |
 | 2x, 2 | 77.0 | 49.5 | 13.1 | 19.3 | 22.5 | 2 |
 
-Limits: one scene, a strong graphics card, efficiency cores of a recent processor, no real window or sound device. Other work ran on the
+Limits: the picture mixing of 0.1.1 is not in these figures; one scene, a strong graphics card, efficiency cores of a recent processor, no real window or sound device. Other work ran on the
 machine's remaining cores. No vector program was compiled or interpreted during the measurement.
 
 **Black window at the first start.** The graphics driver has to compile the shaders once, and the window stays black meanwhile. Measured on
@@ -168,6 +168,11 @@ get. None of them has been set up with a disc on a real Windows PC or a Mac.
 
 The files of the 0.1.0 trial build (run 51643626600) were tested on Linux with a disc: the AppImage's setup from an empty data folder, a
 start with each setting, and the save files, all through the commands of the launcher profile.
+
+**Update from 0.1.0.** Checked on Linux with the released AppImage of 0.1.0 and the files of 0.1.1. 0.1.0 set the game up in an empty home
+folder, saved a career and made a quick save, and the resolution in `keys.ini` was changed. The setup of 0.1.1 over it built the game once more and
+removed the former build. Card, keys, quick saves and the remembered disc were unchanged. The career loads with the same four pictures as in
+0.1.0, and F8 loads the quick save in the window.
 
 **Release build.** A manual start of the workflow with a version builds the files without "-dev", collects them with their checksums, attests
 where they come from and verifies that. It publishes nothing. The version stands in `tools/package.py` only. Shared with my Racing Battle port.
