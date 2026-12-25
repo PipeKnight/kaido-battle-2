@@ -103,7 +103,8 @@ manager (openbox), and finds the fault when the guard is off.
 
 **Slow uploads (Linux, NVIDIA).** In some starts of my other ports the driver lets the upload to the graphics card fall to about 2 MB/s, and the
 game to 0.3 pictures a second until it is restarted. `patches/host-uploads.patch`, from my Racing Battle port, notices this and sends the data through
-ordinary memory instead. The form in 0.1.2 also notices smaller slow uploads; in Battle Gear 3 all 15 slow starts out of 100 then ran at full speed.
+ordinary memory instead. The form in 0.1.2 also notices smaller slow uploads: in Battle Gear 3 it noticed all 15 slow starts out of 100, whose menus then
+ran at 60 pictures a second. Races after such a start were slower there than in a healthy start, and the reason is still open.
 I have not seen the fault in this game. Its test (`ps2uploadtest`) is part of the package check.
 
 ## Speed
@@ -136,6 +137,17 @@ processor busy (load 63 to 67 on 12 cores), so a player's PC should be faster:
 | Every later start | 4.4 to 4.6 s | 0.5 to 0.6 s | 5 |
 
 A normal start also prepares the other resolutions for the F1 menu; `--scale auto` does not. That is only the smaller part of the wait.
+
+From 0.1.2 the setup does this work at its end: it runs two pictures without a window, and the driver keeps the shaders. Same card, busy server, two
+runs each, every run with an empty shader cache:
+
+| First start | First picture after | Compiling, for each of four resolutions |
+| --- | --- | --- |
+| Without the step | 17.6 and 18.6 s | 2.3 to 3.8 s |
+| After the step, which took 11.8 and 13.2 s | 6.0 and 6.3 s | 0.03 to 0.05 s |
+
+Without a usable card the setup says so and still finishes. Seen only on Linux with an NVIDIA card; whether other drivers and Windows keep the shaders is not
+tested. The wait comes back when the driver is updated or its cache is emptied.
 
 ## Pedals
 
