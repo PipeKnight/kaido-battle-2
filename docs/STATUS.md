@@ -96,17 +96,22 @@ sends the data through ordinary memory instead. I have not seen the fault in thi
 
 ## Speed
 
-Measured on 24 December 2026 before the release of 0.1.0, with `tools/perf.py`: 894 frames of the night battle in the rain per run, a frame budget of 20 ms (50 Hz).
+A night battle in the rain on the version that became 0.1.1, measured on 25 December 2026 while nothing else ran on the server: 569 pictures a run, a
+window on the graphics card, no frame limit. Each figure is in pictures a second; the slowest 1 % is the average of those pictures. The cores are
+efficiency cores of a recent processor, much slower than its fast ones; the card is an NVIDIA RTX 4000 SFF Ada.
 
-| Resolution, processor cores | Average fps | 1 % low fps | Median ms | 99 % ms | Worst ms | Frames over budget |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1x, 8 | 133.6 | 99.2 | 7.5 | 8.3 | 16.1 | 0 |
-| 1x, 2 | 104.2 | 60.5 | 9.8 | 15.2 | 18.4 | 0 |
-| 2x, 8 | 95.6 | 76.8 | 10.5 | 11.5 | 18.4 | 0 |
-| 2x, 2 | 77.0 | 49.5 | 13.1 | 19.3 | 22.5 | 2 |
+| Resolution | 2 cores: average, slowest 1 % | 4 cores | 8 cores | The card alone, ms a picture |
+| --- | --- | --- | --- | --- |
+| 1x | 125, 73 | 139, 109 | 143, 112 | 5.1 |
+| 2x | 100, 60 | 106, 81 | 108, 87 | 7.3 |
+| 3x | 75, 46 | 78, 62 | 79, 65 | 10.1 |
+| 4x | 53, 35 | 57, 47 | 57, 48 | 13.6 |
 
-Limits: the picture mixing of 0.1.1 is not in these figures; one scene, a strong graphics card, efficiency cores of a recent processor, no real window or sound device. Other work ran on the
-machine's remaining cores. No vector program was compiled or interpreted during the measurement.
+The game should be played at 60 Hz, which leaves 16.7 ms for a picture. Four such cores hold that up to 3x and two up to 2x. **4x is too much at 60 Hz**
+on this machine, also with eight cores.
+
+Limits: one scene, recorded at 50 Hz and run without a frame limit; the 60 Hz mode itself was not timed. The window was made tiny, because the test screen has
+no graphics card behind it; the last step to a 1920x1080 window took the card another 0.6 ms at 3x. No sound device. A slower card was not tried.
 
 **Black window at the first start.** The graphics driver has to compile the shaders once, and the window stays black meanwhile. Measured on
 25 December 2026 with the installed game, one copy at a time, on an NVIDIA RTX 4000 SFF Ada under Linux, while other work kept the
@@ -169,10 +174,13 @@ get. None of them has been set up with a disc on a real Windows PC or a Mac.
 The files of the 0.1.0 trial build (run 51643626600) were tested on Linux with a disc: the AppImage's setup from an empty data folder, a
 start with each setting, and the save files, all through the commands of the launcher profile.
 
-**Update from 0.1.0.** Checked on Linux with the released AppImage of 0.1.0 and the files of 0.1.1. 0.1.0 set the game up in an empty home
-folder, saved a career and made a quick save, and the resolution in `keys.ini` was changed. The setup of 0.1.1 over it built the game once more and
-removed the former build. Card, keys, quick saves and the remembered disc were unchanged. The career loads with the same four pictures as in
-0.1.0, and F8 loads the quick save in the window.
+**Release 0.1.1.** Published on 25 December 2026 from commit ef6fed0 (workflow run 51779683579). The Linux files of that run were tested with a disc:
+the setup in an empty home folder, a start with every launcher setting, and a start in a window on the graphics card.
+
+**Update from 0.1.0.** Checked on Linux with the released files of both versions. 0.1.0 set the game up in an empty home folder, which then got a
+memory card, quick saves and a changed resolution in `keys.ini`. The setup of 0.1.1 over it built the game once more and removed the former
+build. Card, keys, quick saves and the remembered disc were unchanged, and the changed resolution was used. A career that 0.1.0 saved loads in 0.1.1
+with the same five pictures. F8 loads two quick saves of 0.1.0 in the window and shows the same screens as in 0.1.0.
 
 **Release build.** A manual start of the workflow with a version builds the files without "-dev", collects them with their checksums, attests
 where they come from and verifies that. It publishes nothing. The version stands in `tools/package.py` only. Shared with my Racing Battle port.
