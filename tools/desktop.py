@@ -86,7 +86,7 @@ def environment(slot, compiler, api="auto"):
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith("PS2_")}
     env.update(PS2_EE_LIVE="0", PS2_VU_LIVE=str(slot / "vu"), PS2_VU_LIVE_DRAIN="1", PS2_VU_CXX=str(compiler),
                PS2_WHEEL_FFB="off", PS2_WINDOW_TITLE=TITLE, PS2_NO_LOG_COPY="1",
-               PS2_FIELD_LINES="1", PS2_FIELD_MOTION="1")  # every second picture is drawn half a line higher, and things move in each; see docs/STATUS.md
+               PS2_FIELD_LINES="1", PS2_FIELD_MOTION="2")  # every second picture is drawn half a line higher, and things move in each; see docs/STATUS.md
     if api == "software":
         env["PS2_GS"] = "cpu"
     elif api != "auto":

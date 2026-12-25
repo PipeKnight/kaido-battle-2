@@ -186,13 +186,15 @@ crosses the camera plane. The large ones are road and verge close to the car; wi
 
 The game shows 224 lines per picture and draws every second picture half a line higher, as interlaced PS2 games do. A TV puts the lines of
 one between those of the other. Up to 0.1.0 the window mixed both at the same height: thin lines, gauge marks and small digits looked
-frayed, and everything that moves was double. Three patches from my other ports change that, and the player setup switches them on:
+frayed, and everything that moves was double. Four patches from my other ports change that, and the player setup switches them on:
 
 - `patches/field-lines.patch` (`PS2_FIELD_LINES`, from Battle Gear 3) moves the picture that is drawn higher down by half a line.
 - `patches/field-motion.patch` (`PS2_FIELD_MOTION`, from Battle Gear 3) mixes two pictures only where nothing moves. Moving things come from
   the newest one.
 - `patches/field-motion-text.patch` (part of `PS2_FIELD_MOTION`, from Wangan Midnight) keeps fixed lettering over a moving picture complete.
   What has not changed for 44 pictures, about 0.9 seconds, counts as fixed.
+- `patches/field-motion-both.patch` (`PS2_FIELD_MOTION=2`, from Battle Gear 3) counts it as fixed only if both kinds of picture have stood
+  still that long. Without it the running time held parts of the digit before.
 
 Checked standing still: the two pictures lie 0.2 to 0.9 of a line apart, mostly 0.3 to 0.5 and always in the same direction, in 39 of 41
 saved situations (menus, shop, races by day and night) and at 15 points of the start. The other two are a screen wipe, where the pictures
@@ -205,11 +207,17 @@ lines alone and with both, with the software renderer and with the graphics card
 double without a setting and with field lines alone. With both they are single, but dial numbers in front of the moving road lost half
 their lines (160 looked like 1k0).
 
-With the third patch the dial numbers are complete, the needles and signs are single and the running time shows no trace of the digit
-before. This was compared on the way players normally get, straight through WebGPU at 3x: at 59 km/h by day in a 1280x960 window, at
-108 km/h at night in windows of 1280x960 and 1920x1440, and at 118 km/h at night in 1920x1440. With the software renderer it was compared at
-45 km/h by day and 115 km/h at night. All pictures were judged by eye; nobody has watched the change on a screen yet. The backend's own test
-of the rule (`ps2fieldmotiontest`) is part of the package check.
+The last two patches were counted over 123 pictures in a row of a night race at about 100 km/h, with the software renderer:
+
+| | `field-motion` alone | with `-text` | with `-text` and `-both` |
+| --- | --- | --- | --- |
+| Pictures in which the hundredths digit of the time is mixed with the one before | 0 of 119 | 119 of 119 | 0 of 119 |
+| Dial lettering shown from one picture only, so with half its lines | 15.9 % | 3.3 % | 5.5 % |
+
+The way players normally get, straight through WebGPU at 3x, was compared by eye at 67 and 59 km/h by day and at 108 and 118 km/h at night in
+a 1920x1440 window, and at 59 and 108 km/h in a 1280x960 window. With all four patches the needles, signs and times are single, also where
+two pictures had been dropped just before, and the dial numbers are complete apart from a few edges. Nobody has watched the change on a screen
+yet. The backend's own test of the rules (`ps2fieldmotiontest`) is part of the package check.
 
 Known limits: digits that change more often than about once a second have only half their lines while they run. Lettering can miss a line
 for moments when something bright appears behind it, and new lettering needs 0.9 seconds to become complete over a moving picture. A
