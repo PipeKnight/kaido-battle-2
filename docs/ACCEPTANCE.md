@@ -27,10 +27,12 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] Setup on Linux with only SteamOS's programs in reach, and a start in a window (not on a real SteamOS)
 - [ ] A real SteamOS and an AMD Radeon card
 - [x] Update from 0.1.1 to 0.1.2 on Linux: card, keys and quick saves stay, a career and a quick save of 0.1.1 load
+- [x] Update from 0.1.2 to 0.1.3 on Linux: card, keys and quick saves stay, a career and a quick save load
 - [x] Moving things shown once, lettering complete: window pictures by day and at night in Hakone
 - [ ] The same watched in motion on a screen
 - [x] The Windows files of 0.1.0 set up and started with a disc under Wine, without the EXE's own first steps
 - [x] The EXE itself under Wine: accepts the disc, refuses others, runs the whole setup with the build tools in place
+- [x] The finished EXE of 0.1.3 under Wine: accepts the disc, refuses others, begins the setup
 - [ ] The Windows and macOS packages set up and started with a disc on a real PC and a Mac
 - [ ] A test by hand; the list is in [HAND-TEST.md](HAND-TEST.md)
 - [ ] RecompLauncher runs the profile; card at 5 of 6 or better

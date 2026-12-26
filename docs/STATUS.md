@@ -241,6 +241,25 @@ CMake does not work from a folder with characters such as `:`, `,` or `[` in its
 The packages came from a copy on the server. The full download of the same set was tested in the Initial D port. Not tested: a real SteamOS, its Gaming
 Mode, a Radeon card. The setup now also writes a log into the folder `logs`.
 
+**Release 0.1.3.** Published on 26 December 2026 from commit 82966f6 (workflow run 51941158328). Tested before with the finished files of that run and
+a disc:
+
+- Windows, the EXE itself under Wine: it accepts the disc as `.iso`, with raw sectors and through its file dialog, refuses two other games and a file
+  without a disc, and begins the setup. I stopped it while it was compiling. The build tools were already in place.
+- Linux, the setup over a home folder of 0.1.2: card, keys, three quick saves and the remembered disc were unchanged, a saved career shows the same
+  five pictures, every launcher setting starts, and in a window on the graphics card F8 loads the old quick save.
+- Linux, the setup with only SteamOS's programs in reach, in a folder with a colon, brackets and a comma in its name: the same 31 pictures over 3,101
+  frames as the build with the server's own tools, and a start in a window. The first picture took 32 seconds there, with an empty shader cache.
+
+The macOS files were not set up with a disc.
+
+**Folders with other characters (for 0.1.4).** Up to 0.1.3 the setup stops on Linux if the path of the data folder has an apostrophe, a round bracket
+or an ampersand in it, because CMake hands such paths to the shell without protecting them. `patches/any-folder.patch`, from my Initial D: Special
+Stage port, changes that. I ran the setup from the sources in a folder with all of these in its name: 0.1.3 stopped after 43 seconds with a shell
+error, and with the patch the setup finished in 12 minutes and the game drew the same 31 pictures over 3,101 frames as the build in a plain folder.
+The finished packages have not been tried there yet. A `#` in the path still stops CMake 3.28; the downloaded build tools bring a newer CMake, which
+works there.
+
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
 preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in

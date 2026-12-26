@@ -21,7 +21,7 @@ Everything was tested with programs that press the buttons, on Linux and without
 | | |
 | --- | --- |
 | Seen working | Moving things shown once and small lettering complete, in window pictures by day and at night. Menus and career start at 50 and 60 Hz, a daytime event won, a part bought and fitted, a night battle in the rain won, save and full restart, partial pressure on accelerator and brake |
-| Setup | From the finished Linux package with a real disc, also over setups of 0.1.0 and 0.1.1 with their saves, and a start with each setting for RecompLauncher |
+| Setup | From the finished Linux package with a real disc, also over setups of 0.1.0, 0.1.1 and 0.1.2 with their saves, and a start with each setting for RecompLauncher |
 | Not tested by hand | Screen, sound and films, a real controller. Nobody has played it by hand |
 | Not tested with a disc | A real Windows PC and a Mac. Under Wine the Windows program sets the game up from a real disc, and the files of 0.1.0 played the first minutes like the Linux ones |
 | Not seen | Courses other than Hakone, languages other than English, slower graphics cards |
