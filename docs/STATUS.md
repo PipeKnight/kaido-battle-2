@@ -103,9 +103,13 @@ manager (openbox), and finds the fault when the guard is off.
 
 **Slow uploads (Linux, NVIDIA).** In some starts of my other ports the driver lets the upload to the graphics card fall to about 2 MB/s, and the
 game to 0.3 pictures a second until it is restarted. `patches/host-uploads.patch`, from my Racing Battle port, notices this and sends the data through
-ordinary memory instead. The form in 0.1.2 also notices smaller slow uploads: in Battle Gear 3 it noticed all 15 slow starts out of 100, whose menus then
-ran at 60 pictures a second. Races after such a start were slower there than in a healthy start, and the reason is still open.
-I have not seen the fault in this game. Its test (`ps2uploadtest`) is part of the package check.
+ordinary memory instead. The form for 0.1.2, extended in my Battle Gear 3 port, also notices smaller slow uploads, and the textures that the game image
+uploads change over as well: left behind, they held a race of Battle Gear 3 at 8 to 12 pictures a second.
+
+I have not seen the fault in this game, so I imitated it. Compared byte for byte with the build before: eight scenes at 1x and 2x, 110 of 110 pictures are
+the same. A day and a night race at 1x and 2x with uploads slowed on purpose: 48 of 48 the same. With all uploads slowed, all four runs changed over. With
+only the textures slowed, one of four did; the others are so short that they stayed below the limit. How fast this game runs after a changeover was
+not measured. The patch's own test (`ps2uploadtest`) is part of the package check.
 
 ## Speed
 
