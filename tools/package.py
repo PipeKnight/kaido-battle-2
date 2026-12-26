@@ -17,7 +17,7 @@ import backend
 from build import ROOT, run
 from desktop import ROUTES, TITLE, digest
 
-NEXT = "0.1.2"  # the only place that names the version
+NEXT = "0.1.3"  # the only place that names the version
 # A release build asks for this version by name (RELEASE_VERSION, set by a manual start of the workflow). Every other build says -dev.
 VERSION = NEXT if os.environ.get("RELEASE_VERSION") else NEXT + "-dev"
 if os.environ.get("RELEASE_VERSION") not in (None, "", NEXT):
@@ -27,7 +27,7 @@ APP_ID = "io.github.PipeKnight.KaidoRacer"
 PROFILE = ROOT / "recomplauncher.json"
 PACKAGING = ROOT / "packaging"
 FOLDERS = ("cmake", "runtime", "recomp", "host", "tests")  # of the runtime
-TOOLS = ("backend.py", "build.py", "desktop.py", "disc.py", "entries.txt")
+TOOLS = ("backend.py", "build.py", "desktop.py", "disc.py", "together.py", "entries.txt")
 
 
 def text(path):

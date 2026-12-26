@@ -24,6 +24,7 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [ ] The cover art as icon in all finished packages (Linux checked)
 - [x] Player setup from the Linux package with a disc, start with every launcher setting (no screen)
 - [x] Update from 0.1.0 to 0.1.1 on Linux: card, keys, settings and quick saves stay and work
+- [x] Update from 0.1.1 to 0.1.2 on Linux: card, keys and quick saves stay, a career and a quick save of 0.1.1 load
 - [x] Moving things shown once, lettering complete: window pictures by day and at night in Hakone
 - [ ] The same watched in motion on a screen
 - [x] The Windows files of 0.1.0 set up and started with a disc under Wine, without the EXE's own first steps

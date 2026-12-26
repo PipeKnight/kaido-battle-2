@@ -215,6 +215,21 @@ memory card, quick saves and a changed resolution in `keys.ini`. The setup of 0.
 build. Card, keys, quick saves and the remembered disc were unchanged, and the changed resolution was used. A career that 0.1.0 saved loads in 0.1.1
 with the same five pictures. F8 loads two quick saves of 0.1.0 in the window and shows the same screens as in 0.1.0.
 
+**Release 0.1.2.** Published on 26 December 2026 from commit 64f2c00 (workflow run 51886457416). The Linux files of that run were tested with a
+disc before: the setup in an empty home folder, a start with every launcher setting, and a start in a window on the graphics card with an
+empty shader cache, after the setup's graphics card step. The first picture came after 4.8 seconds. The Windows and macOS files were not set
+up with a disc.
+
+**Update from 0.1.1.** Checked on Linux with the released files of 0.1.1 and the finished files of 0.1.2. The setup of 0.1.2 over a home folder of
+0.1.1 built the game once more and removed the former build. Card, keys, three quick saves and the remembered disc were unchanged. A career
+that 0.1.1 saved shows the same five pictures in 0.1.2, and F8 loads a quick save of 0.1.1 in the window.
+
+**The parts of the setup end with it (for 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
+the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
+preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in
+`tests/test_tools.py` kills a made-up setup and waits until everything it started has ended. No full setup of this game has run with the change
+yet. A launcher that ends only the Windows EXE still leaves the setup below it running.
+
 **Release build.** A manual start of the workflow with a version builds the files without "-dev", collects them with their checksums, attests
 where they come from and verifies that. It publishes nothing. The version stands in `tools/package.py` only. Shared with my Racing Battle port.
 
