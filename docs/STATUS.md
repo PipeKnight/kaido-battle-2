@@ -260,6 +260,13 @@ error, and with the patch the setup finished in 12 minutes and the game drew the
 The finished packages have not been tried there yet. A `#` in the path still stops CMake 3.28; the downloaded build tools bring a newer CMake, which
 works there.
 
+**Memory card writes (for 0.1.4).** After a save the runner copied the whole card, 8 MB, within one picture, about a second later. The new form of
+`ps2-native-recomp-z-card-write.patch`, from my WRC: Rally Evolved port (`fb5f1d4`), copies it in 32 parts over the quiet pictures before. There I
+measured the longest of these pictures at 0.2 ms instead of 5 to 10; I did not measure it in this game. `tests/card_snapshot.py`, given the patched
+backend, tests interrupted saves, a slow disk, failed writes and ending the game. In the game: a career saved through END GAME gives the same 39
+pictures and the same card, byte for byte, with the runner before and after the change, also when the game ends 41, 91 or 191 pictures after the save
+is confirmed, and the saved career loads.
+
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
 preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in
