@@ -8,8 +8,8 @@ import tempfile
 import zipfile
 
 GAME = "kaido-battle-2"
-REV = "ddd3c2110cc079006f69af309e74f1ad96fc8ba4"
-SHA256 = "bd48ba177409e42512bb2dc41b41ab9ac8f57df2496eaf1f5bcd54b5572a80fe"
+REV = "6753caa7e348e86d3a47f1337602522bc476d17e"
+SHA256 = "47f38ec24eb38d39b0328611e3e36f7b510a5df12b5b1132e10a37f47ffe1604"
 ROOT = Path(__file__).resolve().parents[1]
 NAME = f"ps2-native-recomp-{REV}"
 
