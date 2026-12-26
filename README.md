@@ -1,5 +1,19 @@
 # Kaido Racer / Kaido Battle 2: Chain Reaction
 
+## Building with ps2nr
+
+This checkout uses [PipeKnight/ps2nr](https://github.com/PipeKnight/ps2nr)
+at `e5728d994ca47bf59c842d82a982723facb08b56`. Clone it beside this repository or set
+`PIPEKNIGHT_PS2_SOURCE` to the checkout. Setup exports the game profile and verifies its
+SHA-256 offline. `patches/` records the original changes; the ps2nr profile replaces
+that patch series. The migration is still undergoing gameplay and platform checks.
+The release information below describes the earlier public builds.
+The Packages workflow builds on relevant pushes to `main`. To prepare a release,
+run it on `main` with the version in `tools/package.py`. Select **publish** only
+to create the GitHub Release after verification. Credit to PipeKnight, Samir Nuri and exoteric33
+for the MIT runtime and adaptations (see `LICENSE` and `patches/LICENSE`).
+
+
 An independent port of Genki's 2004 mountain racer for PlayStation 2. It compiles the game on your computer from your own disc and runs
 it in a window. It works with the European disc `SLES-53191` (version 1.02) only.
 The original title is 街道バトル2 CHAIN REACTION (Kaidō Battle 2: Chain Reaction).
@@ -77,7 +91,7 @@ For the Windows package see [docs/WINDOWS-PACKAGE.md](docs/WINDOWS-PACKAGE.md). 
   each package keeps its own licence.
 - [Kaido-Decomp-Racer](https://github.com/ShawnDarr96/Kaido-Decomp-Racer) by ShawnDarr96, a decompilation of the same edition. It has no
   licence, so only findings were used and no code: the checksums of the disc and the fixed time step of the car update.
-- [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp) (MIT up to 17 December 2026): the backend, and from a later revision
+- The original ps2-native-recomp by exoteric33 (MIT up to 17 December 2026): the backend, and from a later revision
   the `XGKICK` fix ae0af58a by ripsnort (`patches/vu-xgkick-delay.patch`).
 - The packaging, the player setup and most of `patches/` are shared with my other PS2 ports.
 
