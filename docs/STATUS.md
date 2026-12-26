@@ -264,15 +264,15 @@ works there.
 `ps2-native-recomp-z-card-write.patch`, from my WRC: Rally Evolved port (`fb5f1d4`), copies it in 32 parts over the quiet pictures before. There I
 measured the longest of these pictures at 0.2 ms instead of 5 to 10; I did not measure it in this game. `tests/card_snapshot.py`, given the patched
 backend, tests interrupted saves, a slow disk, failed writes and ending the game. In the game: a career saved through END GAME gives the same 39
-pictures and the same card, byte for byte, with the runner before and after the change, also when the game ends 41, 91 or 191 pictures after the save
+pictures and the same card, byte for byte, with the runner before and after the change, also when the game ends 61, 111 or 211 pictures after the save
 is confirmed, and the saved career loads.
 
 **Controllers without a known layout (for 0.1.4).** The runner ignored controllers for which SDL has no layout, for example an 8BitDo pad in its
 D-input mode on Windows; a player of my Initial D: Special Stage port reported it. `patches/pad-layout.patch` from that port (`c4c85e4`) gives such a
-pad the usual layout for its shape and lets it join at its first button. The controller test plugs in six such shapes and passes in the classic,
-racing trigger and wheel layouts. In a race here, in a window on the graphics card, a virtual pad with 6 axes, 24 buttons and a hat shows both
-messages, its first press only lets it join, and then the same button accelerates the standing car. No real pad was tried; on some models buttons can
-be in other places.
+pad the usual layout for its shape and lets it join at its first button. The controller test plugs in six such shapes and passes in the classic and
+racing trigger layouts; the test of the wheel layout still passes. In a race here, in a window on the graphics card, a virtual pad with 6 axes, 24
+buttons and a hat shows both messages, its first press only lets it join, and then the same button accelerates the standing car. No real pad was
+tried; on some models buttons can be in other places.
 
 **What Play in RecompLauncher shows (for 0.1.4).** On Linux the finished AppImage of 0.1.3, started with the profile's arguments, opens one window,
 that of the game, and its first picture came after 4.5 seconds. On Windows the EXE is a console program, so an empty console stood beside the game as
