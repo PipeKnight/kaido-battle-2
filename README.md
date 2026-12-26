@@ -4,8 +4,8 @@ An independent port of Genki's 2004 mountain racer for PlayStation 2. It compile
 it in a window. It works with the European disc `SLES-53191` (version 1.02) only.
 The original title is 街道バトル2 CHAIN REACTION (Kaidō Battle 2: Chain Reaction).
 
-The current version is [0.1.2](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v0.1.2), which starts quicker the first time and on more
-computers. This is an early version: nobody has played it by hand yet.
+The current version is [0.1.3](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v0.1.3), which can also be installed on Linux systems
+without build tools, such as SteamOS. This is an early version: nobody has played it by hand yet.
 
 No game data is included. You need an image of your own disc. The only game art here is the icon.
 
@@ -23,7 +23,7 @@ Everything was tested with programs that press the buttons, on Linux and without
 | Seen working | Moving things shown once and small lettering complete, in window pictures by day and at night. Menus and career start at 50 and 60 Hz, a daytime event won, a part bought and fitted, a night battle in the rain won, save and full restart, partial pressure on accelerator and brake |
 | Setup | From the finished Linux package with a real disc, also over setups of 0.1.0 and 0.1.1 with their saves, and a start with each setting for RecompLauncher |
 | Not tested by hand | Screen, sound and films, a real controller. Nobody has played it by hand |
-| Not tested with a disc | A real Windows PC and a Mac. Under Wine the Windows files of 0.1.0 set the game up and played the first minutes like the Linux ones |
+| Not tested with a disc | A real Windows PC and a Mac. Under Wine the Windows program sets the game up from a real disc, and the files of 0.1.0 played the first minutes like the Linux ones |
 | Not seen | Courses other than Hakone, languages other than English, slower graphics cards |
 
 [Status](docs/STATUS.md) names the evidence, [acceptance](docs/ACCEPTANCE.md) what is open, and the [test by hand](docs/HAND-TEST.md) what a
@@ -42,7 +42,8 @@ builds the game, which took 11 minutes on four slow processor cores. Later start
 builds it once more and keeps your data.
 
 A Linux system without Clang, CMake, Ninja and the SDL2 development files, such as SteamOS, downloads 320 MB of build tools into the data
-folder. They take 1.5 GB there and change nothing in the system.
+folder. They take 1.5 GB there and change nothing in the system. If the path of the data folder has characters such as a colon in it, they lie
+in `~/.local/share/game-build-tools`.
 
 If something fails, the newest file in the folder `logs` says why. Memory card, keys, quick saves and logs are kept in the data folder:
 `%LOCALAPPDATA%\KaidoRacerRecomp`, `~/.local/share/KaidoRacerRecomp` or

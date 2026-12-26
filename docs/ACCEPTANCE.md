@@ -1,6 +1,6 @@
 # Acceptance
 
-The current version is 0.1.2. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
+The current version is 0.1.3. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
 
 Every item is open until STATUS.md names the evidence. Track Japan and Europe separately.
 A test by hand is welcome, but not needed for the first release.
@@ -24,10 +24,13 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [ ] The cover art as icon in all finished packages (Linux checked)
 - [x] Player setup from the Linux package with a disc, start with every launcher setting (no screen)
 - [x] Update from 0.1.0 to 0.1.1 on Linux: card, keys, settings and quick saves stay and work
+- [x] Setup on Linux with only SteamOS's programs in reach, and a start in a window (not on a real SteamOS)
+- [ ] A real SteamOS and an AMD Radeon card
 - [x] Update from 0.1.1 to 0.1.2 on Linux: card, keys and quick saves stay, a career and a quick save of 0.1.1 load
 - [x] Moving things shown once, lettering complete: window pictures by day and at night in Hakone
 - [ ] The same watched in motion on a screen
 - [x] The Windows files of 0.1.0 set up and started with a disc under Wine, without the EXE's own first steps
+- [x] The EXE itself under Wine: accepts the disc, refuses others, runs the whole setup with the build tools in place
 - [ ] The Windows and macOS packages set up and started with a disc on a real PC and a Mac
 - [ ] A test by hand; the list is in [HAND-TEST.md](HAND-TEST.md)
 - [ ] RecompLauncher runs the profile; card at 5 of 6 or better

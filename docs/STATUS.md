@@ -1,6 +1,6 @@
 # Status, 26 December 2026
 
-The current version is 0.1.2. It changes the start, the sound driver, full screen and slow transfers to the graphics card; the game code is that of 0.1.0. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only. Buying a part, saving
+The current version is 0.1.3. It changes only the setup: Linux systems without build tools get them, and a failed setup leaves a log. The game code is that of 0.1.0. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only. Buying a part, saving
 and reloading after a full restart work. **No person has played it.** Every result below comes from the headless Linux runner on
 SLES-53191.
 
@@ -224,7 +224,7 @@ up with a disc.
 0.1.1 built the game once more and removed the former build. Card, keys, three quick saves and the remembered disc were unchanged. A career
 that 0.1.1 saved shows the same five pictures in 0.1.2, and F8 loads a quick save of 0.1.1 in the window.
 
-**Linux without build tools (for 0.1.3).** Up to 0.1.2 the setup stopped at once on SteamOS and other systems without Clang, and left no log.
+**Linux without build tools (from 0.1.3).** Up to 0.1.2 the setup stopped at once on SteamOS and other systems without Clang, and left no log.
 `tools/linux_tools.py`, shared with my Initial D: Special Stage port, now fetches a locked set of packages from conda-forge when Clang, CMake,
 Ninja, `ar` or the SDL2 development files are missing. I ran the whole setup of this game on a Linux server with only the programs of a
 published SteamOS package list in reach, and beside it one with the server's own tools:
@@ -235,10 +235,13 @@ published SteamOS package list in reach, and beside it one with the server's own
 - The first build started in a window on an NVIDIA card, with SteamOS's programs only, once with the system's SDL2 and once with that of the set.
 - One compiler process took at most 334 MB. With little free memory the setup compiles fewer files at once.
 
+CMake does not work from a folder with characters such as `:`, `,` or `[` in its path, so for such data folders the tools lie in
+`~/.local/share/game-build-tools`. The Initial D port ran its whole setup that way.
+
 The packages came from a copy on the server. The full download of the same set was tested in the Initial D port. Not tested: a real SteamOS, its Gaming
 Mode, a Radeon card. The setup now also writes a log into the folder `logs`.
 
-**The parts of the setup end with it (for 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
+**The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
 preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in
 `tests/test_tools.py` kills a made-up setup and waits until everything it started has ended. Two full setups of this game have run with the change,
@@ -267,6 +270,8 @@ file without a disc.
 The EXE looks at the disc with code of its own. Up to 0.1.2 it searched the first 1,024 sectors for the serial; on this disc `SYSTEM.CNF` lies at
 sector 440. My Battle Gear 3 and WRC ports refused the right disc that way, so from 0.1.3 the EXE reads the disc's directory and names the disc it
 found. The package build on Windows tests this with made-up discs. The EXE of 0.1.2 fails that test, the new one passes it and accepts the real disc.
+I compiled the new one under Wine and ran the whole setup through it, with the build tools already in place: 16 minutes on four cores, 144 units,
+49 vector programs. The game was not started after it.
 
 Not covered: the download of the build tools through PowerShell, which Wine does not have, Windows graphics drivers, sound and speed, and a real
 Windows PC.
