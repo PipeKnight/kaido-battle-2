@@ -6,3 +6,4 @@ Draft. This version is not released.
 - Saving to the memory card no longer costs a small hitch about a second after the save, which weak computers could show.
 - Controllers the game does not know by their model are no longer ignored, for example 8BitDo pads in D-input mode. Press a button on the pad and it
   joins; a message says which player it is. Wrong buttons can be swapped under F1, Change keys.
+- Windows: no empty console window stands beside the game any more when RecompLauncher starts it.

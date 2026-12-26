@@ -57,7 +57,8 @@
       "{data}",
       "--setup-dir",
       "{data}/cache/setup"
-    ]
+    ],
+    "opens": "game"
   },
   "settings": [
     {

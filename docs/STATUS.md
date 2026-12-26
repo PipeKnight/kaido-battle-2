@@ -191,13 +191,13 @@ and starts the game. `tools/package.py` makes the packages; they hold no game da
 | Save Backups | yes: memory card and key settings, not quick saves |
 | Setup Step | yes |
 | Checks the Player's Copy | yes: serial SLES-53191 |
+| Straight to Game | yes from 0.1.4: Play shows the game and no window of ours |
 | Mods | no |
 
-That makes five of six. The evidence: `tools/check_profile.py` runs the profile's own commands with the Linux package. It gives a wrong file and
-expects a refusal, runs the setup step, starts the game with each of the seven setting choices, and finds the save files at the paths in the
-profile. The packaging workflow checks that the profile lies at the top of the Windows and macOS ZIPs, the
-AppImage and the tarball, where RecompLauncher reads it. RecompLauncher itself has not run it, and
-the score on its card is unknown until the project is submitted.
+`tools/check_profile.py` runs the profile's own commands with the Linux package. It gives a wrong file and expects a refusal, runs the setup step,
+starts the game with each of the seven setting choices, and finds the save files at the paths in the profile. The packaging workflow checks that the
+profile lies at the top of the Windows and macOS ZIPs, the AppImage and the tarball, where RecompLauncher reads it. RecompLauncher's page counted four
+features on 26 December 2026 and showed three of them for this game; the fourth is Straight to Game.
 
 The workflow
 builds all three packages: run 51638100418 on commit 8405e23 passed for Windows, Linux and macOS, with the runtime compiled and run from the
@@ -273,6 +273,13 @@ pad the usual layout for its shape and lets it join at its first button. The con
 racing trigger and wheel layouts. In a race here, in a window on the graphics card, a virtual pad with 6 axes, 24 buttons and a hat shows both
 messages, its first press only lets it join, and then the same button accelerates the standing car. No real pad was tried; on some models buttons can
 be in other places.
+
+**What Play in RecompLauncher shows (for 0.1.4).** On Linux the finished AppImage of 0.1.3, started with the profile's arguments, opens one window,
+that of the game, and its first picture came after 4.5 seconds. On Windows the EXE is a console program, so an empty console stood beside the game as
+long as it ran; my Wangan Midnight port showed that. The EXE now lets go of a console that nobody else uses when it is started with `--direct`, and
+passes messages and the exit code on. Tested under Wine with a starter without a console, the real EXE and its Python, and a made-up program as the
+game: with 0.1.3 the console stays beside the game, now it is seen for 0.2 seconds, gone before the game appears. The setup, a double-click and a
+start from a terminal keep their console. So the profile now says `"opens": "game"`. RecompLauncher itself was not used for this.
 
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
