@@ -260,8 +260,16 @@ unpacked by a script, with the package's own checksums. The setup from my disc f
   first 3,100 frames 151 are. The others differ in 8 to 24 pixels; the one I measured differs by one brightness level.
 - The game starts with every display, resolution and controller choice of the launcher profile. Card and key file are in their places.
 
-Not covered: the EXE's own first steps (file dialog, unpacking, tools through PowerShell), which need the real .NET Framework, and Windows
-graphics drivers, sound and speed.
+That test left out the EXE's own code. Later I ran the published EXE of 0.1.2 itself, with Wine Mono in place of .NET: it accepts the European disc as
+`.iso` and with raw sectors, also when chosen in its file dialog, unpacks its files and begins the setup, and it refuses two other games and a
+file without a disc.
+
+The EXE looks at the disc with code of its own. Up to 0.1.2 it searched the first 1,024 sectors for the serial; on this disc `SYSTEM.CNF` lies at
+sector 440. My Battle Gear 3 and WRC ports refused the right disc that way, so from 0.1.3 the EXE reads the disc's directory and names the disc it
+found. The package build on Windows tests this with made-up discs. The EXE of 0.1.2 fails that test, the new one passes it and accepts the real disc.
+
+Not covered: the download of the build tools through PowerShell, which Wine does not have, Windows graphics drivers, sound and speed, and a real
+Windows PC.
 
 ## Roadside objects need no guard
 
