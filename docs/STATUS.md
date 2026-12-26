@@ -224,11 +224,25 @@ up with a disc.
 0.1.1 built the game once more and removed the former build. Card, keys, three quick saves and the remembered disc were unchanged. A career
 that 0.1.1 saved shows the same five pictures in 0.1.2, and F8 loads a quick save of 0.1.1 in the window.
 
+**Linux without build tools (for 0.1.3).** Up to 0.1.2 the setup stopped at once on SteamOS and other systems without Clang, and left no log.
+`tools/linux_tools.py`, shared with my Initial D: Special Stage port, now fetches a locked set of packages from conda-forge when Clang, CMake,
+Ninja, `ar` or the SDL2 development files are missing. I ran the whole setup of this game on a Linux server with only the programs of a
+published SteamOS package list in reach, and beside it one with the server's own tools:
+
+- Both finished with 49 vector programs. In the first the compiler read no header of the server, and the tools take 1.5 GB.
+- Both builds ran the same number of cycles and gave the same 31 pictures over 3,101 frames from power-on.
+- The setup with the server's own tools fetched nothing.
+- The first build started in a window on an NVIDIA card, with SteamOS's programs only, once with the system's SDL2 and once with that of the set.
+- One compiler process took at most 334 MB. With little free memory the setup compiles fewer files at once.
+
+The packages came from a copy on the server. The full download of the same set was tested in the Initial D port. Not tested: a real SteamOS, its Gaming
+Mode, a Radeon card. The setup now also writes a log into the folder `logs`.
+
 **The parts of the setup end with it (for 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
 preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in
-`tests/test_tools.py` kills a made-up setup and waits until everything it started has ended. No full setup of this game has run with the change
-yet. A launcher that ends only the Windows EXE still leaves the setup below it running.
+`tests/test_tools.py` kills a made-up setup and waits until everything it started has ended. Two full setups of this game have run with the change,
+both to their end. A launcher that ends only the Windows EXE still leaves the setup below it running.
 
 **Release build.** A manual start of the workflow with a version builds the files without "-dev", collects them with their checksums, attests
 where they come from and verifies that. It publishes nothing. The version stands in `tools/package.py` only. Shared with my Racing Battle port.

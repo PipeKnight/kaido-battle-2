@@ -34,13 +34,18 @@ player with a disc could help to find out.
 | System | File | Needed first |
 | --- | --- | --- |
 | Windows x64 | `KaidoRacer-Windows-x64.exe`, or `KaidoRacer-Easy-Setup-Windows-x64.zip` for RecompLauncher | nothing; the first start downloads the build tools |
-| Linux x64 | `KaidoRacer-Linux-x64.AppImage` or `.tar.gz` | Python 3.10+, Clang, CMake, Ninja, curl, SDL2 development files |
-| macOS 15 or later, Apple Silicon | `KaidoRacer-macOS-arm64.dmg` | the same, for example `brew install cmake ninja sdl2` and Xcode's command line tools |
+| Linux x64 | `KaidoRacer-Linux-x64.AppImage` or `.tar.gz` | Python 3.10+ and curl; the first start downloads the build tools if the system lacks them |
+| macOS 15 or later, Apple Silicon | `KaidoRacer-macOS-arm64.dmg` | Python 3.10+, Clang, CMake, Ninja, SDL2, for example `brew install cmake ninja sdl2` and Xcode's command line tools |
 
 The [packaging workflow](.github/workflows/packages.yml) builds these files. Start the file and choose your disc image. The first start
 builds the game, which took 11 minutes on four slow processor cores. Later starts go straight to the game; the first start of a new version
-builds it once more and keeps your data. Memory card, keys, quick saves
-and logs are kept in the data folder: `%LOCALAPPDATA%\KaidoRacerRecomp`, `~/.local/share/KaidoRacerRecomp` or
+builds it once more and keeps your data.
+
+A Linux system without Clang, CMake, Ninja and the SDL2 development files, such as SteamOS, downloads 320 MB of build tools into the data
+folder. They take 1.5 GB there and change nothing in the system.
+
+If something fails, the newest file in the folder `logs` says why. Memory card, keys, quick saves and logs are kept in the data folder:
+`%LOCALAPPDATA%\KaidoRacerRecomp`, `~/.local/share/KaidoRacerRecomp` or
 `~/Library/Application Support/KaidoRacerRecomp`.
 
 - **Choose 60 Hz.** On the game's first menu take "Test NTSC(60Hz)" and press Start within ten seconds. At 50 Hz the game itself runs about
@@ -66,6 +71,9 @@ For the Windows package see [docs/WINDOWS-PACKAGE.md](docs/WINDOWS-PACKAGE.md). 
 
 ## Other people's work
 
+- The build tools for Linux systems without any come from [conda-forge](https://conda-forge.org) and are installed with
+  [micromamba](https://github.com/mamba-org/mamba). They are downloaded to the player's computer and are not part of this project's files;
+  each package keeps its own licence.
 - [Kaido-Decomp-Racer](https://github.com/ShawnDarr96/Kaido-Decomp-Racer) by ShawnDarr96, a decompilation of the same edition. It has no
   licence, so only findings were used and no code: the checksums of the disc and the fixed time step of the car update.
 - [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp) (MIT up to 17 December 2026): the backend, and from a later revision
