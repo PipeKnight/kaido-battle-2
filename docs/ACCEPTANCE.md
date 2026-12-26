@@ -1,6 +1,6 @@
 # Acceptance
 
-The current version is 0.1.1. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
+The current version is 0.1.2. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
 
 Every item is open until STATUS.md names the evidence. Track Japan and Europe separately.
 A test by hand is welcome, but not needed for the first release.
@@ -23,7 +23,7 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] Windows, Linux and macOS packages built and compared (workflow run 51643626600 on commit 2a65486)
 - [ ] The cover art as icon in all finished packages (Linux checked)
 - [x] Player setup from the Linux package with a disc, start with every launcher setting (no screen)
-- [x] Update from 0.1.0 on Linux: card, keys, settings and quick saves stay and work
+- [x] Update from 0.1.0 to 0.1.1 on Linux: card, keys, settings and quick saves stay and work
 - [x] Moving things shown once, lettering complete: window pictures by day and at night in Hakone
 - [ ] The same watched in motion on a screen
 - [x] The Windows files of 0.1.0 set up and started with a disc under Wine, without the EXE's own first steps

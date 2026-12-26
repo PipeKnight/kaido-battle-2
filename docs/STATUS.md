@@ -1,6 +1,6 @@
-# Status, 25 December 2026
+# Status, 26 December 2026
 
-The current version is 0.1.1. It changes how the window shows the picture; the game code is that of 0.1.0. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only. Buying a part, saving
+The current version is 0.1.2. It changes the start, the sound driver, full screen and slow transfers to the graphics card; the game code is that of 0.1.0. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only. Buying a part, saving
 and reloading after a full restart work. **No person has played it.** Every result below comes from the headless Linux runner on
 SLES-53191.
 
@@ -129,6 +129,11 @@ on this machine, also with eight cores.
 
 Limits: one scene, recorded at 50 Hz and run without a frame limit; the 60 Hz mode itself was not timed. The window was made tiny, because the test screen has
 no graphics card behind it; the last step to a 1920x1080 window took the card another 0.6 ms at 3x. No sound device. A slower card was not tried.
+
+**Drawing patches not taken.** Five patches that save work in the drawing thread give the same pictures in eight scenes at 1x, 2x and 3x (55 of 55 each).
+Measured in a night battle against the emulation thread of the same run, four runs each, the drawing thread needs about 6 % fewer processor
+cycles at 1x and 5 % at 2x, but all threads together only 2 %. That is too little to notice, so they wait for a later version. A sixth patch, which
+draws strips in blocks, saved nothing clear here.
 
 **Black window at the first start.** The graphics driver has to compile the shaders once, and the window stays black meanwhile. Measured on
 25 December 2026 with the installed game, one copy at a time, on an NVIDIA RTX 4000 SFF Ada under Linux, while other work kept the
