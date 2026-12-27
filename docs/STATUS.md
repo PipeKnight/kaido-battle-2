@@ -307,6 +307,13 @@ graphics thread needs 18.6 million instructions per picture instead of 21.2, eve
 hash of all shape data over 62 pictures in each of ten runs, and so are the pictures. `ps2drawsetuptest` compares 18 million triangles with the plain
 arithmetic; it is part of the package check now. `PS2_STRIP_BLOCKS=0` turns the blocks off.
 
+**Other versions of the disc (for 0.1.4).** Up to 0.1.3 the setup refused every SLES-53191 whose program is not that of version 1.02, only because my
+list of extra places where code begins is made for it. Now it names the version it found and goes on without the list; the runner translates the code
+that it then does not know when the game first needs it. The idea is from my WRC ports. I do not know whether another version was ever sold. Tested
+with a made-up one, my disc with one changed text in the program: the whole setup passes, the runner translated three pieces of code on the way in 1
+to 5 seconds each and keeps them, and 30 pictures of a recorded race over 9,000 frames are the same as with the real disc. A version whose code lies
+at other addresses was not available, so that is not shown. The checks for a wrong game are the same as before.
+
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
 preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in

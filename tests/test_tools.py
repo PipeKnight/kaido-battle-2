@@ -11,6 +11,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 import zipfile
 import zlib
 
@@ -73,6 +74,24 @@ class Discs(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "truncated"):
             disc.identify(short)
         short.file.close()
+
+
+class Program(unittest.TestCase):
+    def test_another_version_is_not_refused_and_gets_no_entries(self):
+        elf = b"\x7fELF" + bytes(100)
+        self.assertFalse(desktop.known(elf))
+        self.assertEqual(desktop.entries(elf), "")
+        digest = re.search(r"^# sha256 (\w{64})$", desktop.ENTRIES.read_text(), re.M)[1]
+        with mock.patch.object(desktop.hashlib, "sha256", return_value=mock.Mock(hexdigest=lambda: digest)):
+            self.assertTrue(desktop.known(elf))
+            self.assertRegex(desktop.entries(elf), r"\A([0-9a-f]+\n){200,}\Z")
+        with tempfile.TemporaryDirectory() as temp:  # only a build without the list translates code while the game runs
+            slot = Path(temp)
+            self.assertEqual(desktop.environment(slot, "clang++")["PS2_EE_LIVE"], "0")
+            (slot / "game").mkdir()
+            for text, live in (("11a6c0\n", "0"), ("", str(slot / "ee"))):
+                (slot / "game/entries.txt").write_text(text)
+                self.assertEqual(desktop.environment(slot, "clang++")["PS2_EE_LIVE"], live)
 
 
 class Player(unittest.TestCase):

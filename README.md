@@ -1,7 +1,7 @@
 # Kaido Racer / Kaido Battle 2: Chain Reaction
 
 An independent port of Genki's 2004 mountain racer for PlayStation 2. It compiles the game on your computer from your own disc and runs
-it in a window. It works with the European disc `SLES-53191` (version 1.02) only.
+it in a window. It works with the European disc `SLES-53191` only; version 1.02 is the one I tested.
 The original title is 街道バトル2 CHAIN REACTION (Kaidō Battle 2: Chain Reaction).
 
 The current version is [0.1.3](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v0.1.3), which can also be installed on Linux systems

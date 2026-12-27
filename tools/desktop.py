@@ -148,6 +148,9 @@ def environment(slot, compiler, api="auto"):
     env.update(PS2_EE_LIVE="0", PS2_VU_LIVE=str(slot / "vu"), PS2_VU_LIVE_DRAIN="1", PS2_VU_CXX=str(compiler),
                PS2_WHEEL_FFB="off", PS2_WINDOW_TITLE=TITLE, PS2_NO_LOG_COPY="1",
                PS2_FIELD_LINES="1", PS2_FIELD_MOTION="2")  # every second picture is drawn half a line higher, and things move in each; see docs/STATUS.md
+    listed = slot / "game/entries.txt"
+    if listed.is_file() and not listed.stat().st_size:  # another version of the disc, see entries()
+        env.update(PS2_EE_LIVE=str(slot / "ee"), PS2_EE_LIVE_QUICK="off", PS2_EE_LIVE_REPEATED_INTERPRET="1")
     if api == "software":
         env["PS2_GS"] = "cpu"
     elif api != "auto":
@@ -155,7 +158,7 @@ def environment(slot, compiler, api="auto"):
     return env
 
 
-def warm(slot, command, compiler):
+def warm(slot, command, compiler, complete=True):
     """Compile the vector programs. The software renderer draws only now and then, so no graphics card is needed."""
     (slot / "vu").mkdir(exist_ok=True)
     env = environment(slot, compiler, "software")
@@ -176,7 +179,7 @@ def warm(slot, command, compiler):
                               "--frames", str(frames), *presses], env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=3600)
             missed = (Path(temp) / "misses.txt").exists()
         text = log.read_text(errors="replace")
-        if missed or f"stopped after {frames} frames" not in text or "frame limit reached" not in text:
+        if missed and complete or f"stopped after {frames} frames" not in text or "frame limit reached" not in text:
             raise RuntimeError(f"The game stopped early while preparing; see {log}")
         if "did not finish compiling" in text or "building failed" in text:
             raise RuntimeError(f"A vector program could not be compiled; see {log}")
@@ -204,11 +207,13 @@ def warm_card(slot, command, compiler, api="auto"):
     print("Graphics card ready" if ready else f"The graphics card was not prepared, so the first start can take longer; see {log}", flush=True)
 
 
+def known(elf):
+    return f"# sha256 {hashlib.sha256(elf).hexdigest()}" in ENTRIES.read_text().splitlines()
+
+
 def entries(elf):
-    lines = ENTRIES.read_text().splitlines()
-    if f"# sha256 {hashlib.sha256(elf).hexdigest()}" not in lines:
-        raise WrongDisc("This disc has another version of the game's program than the one I know (SLES-53191, version 1.02)")
-    return "".join(f"{line}\n" for line in lines if not line.startswith("#"))
+    """Places in the program where code begins that the translator does not find. In another version they lie elsewhere; the runner translates that code when the game first needs it."""
+    return "".join(f"{line}\n" for line in ENTRIES.read_text().splitlines() if not line.startswith("#")) if known(elf) else ""
 
 
 def runner_command(slot, info, image):
@@ -232,7 +237,7 @@ def setup(args):
     base = args.setup_dir
     try:
         source = discs.Disc(args.disc)
-        serial, program, elf, _ = discs.identify(source)
+        serial, program, elf, fields = discs.identify(source)
     except ValueError as error:
         raise WrongDisc(error)
     if sys.platform == "linux":
@@ -253,6 +258,9 @@ def setup(args):
     elif missing := [name for name, tool in (("Clang (clang++)", compiler), ("CMake", shutil.which("cmake")), ("Ninja", shutil.which("ninja"))) if not tool]:
         raise RuntimeError(f"This system lacks {', '.join(missing)}. The setup needs them to compile the game; the README says how to install them")
     progress(0.03, f"Reading {TITLE} {serial}")
+    if not known(elf):
+        print(f"This disc is version {fields.get('VER', 'unknown')}, program {hashlib.sha256(elf).hexdigest()[:12]}. The port was tested with version 1.02 "
+              "(1338416f7535) only. The setup goes on; some code is only translated when the game first needs it, which can cause short stops", flush=True)
     discs.prepare(source, slot / "game", args.disc, image)
     (slot / "ready.json").unlink(missing_ok=True)
     (slot / "game/entries.txt").write_text(entries(elf))
@@ -271,9 +279,10 @@ def setup(args):
         build.wait()  # its output ends a moment before it does; leaving the block then would end it by force
     if build.returncode:
         raise RuntimeError("The game could not be built; the messages above say why")
-    if (slot / "vu").exists():
-        shutil.rmtree(slot / "vu")  # may hold a half-written library from an interrupted setup
-    warm(slot, runner_command(slot, info, image), compiler)
+    for folder in ("vu", "ee"):  # may hold a half-written library from an interrupted setup
+        if (slot / folder).exists():
+            shutil.rmtree(slot / folder)
+    warm(slot, runner_command(slot, info, image), compiler, known(elf))
     if args.api != "software":
         warm_card(slot, runner_command(slot, info, image), compiler, args.api)
     files = [slot / RUNNER, slot / "game" / program, *(slot / "build").glob("*.dll"), *(slot / "vu").glob("*" + LIB)]

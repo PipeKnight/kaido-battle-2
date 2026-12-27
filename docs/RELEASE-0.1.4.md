@@ -12,3 +12,4 @@ Draft. This version is not released.
 - A controller that was unplugged or ran out of battery gets its player back when it is connected again, and messages say so. The game does not
   pause by itself then: F1 on the keyboard stops it.
 - Drawing takes a little less processor time.
+- The setup no longer refuses a European disc with another version of the program. It says that this version was not tested and goes on.
