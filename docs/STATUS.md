@@ -301,6 +301,12 @@ pictures of the night battle in the rain at 2x, two runs each: the graphics thre
 together 113.1 to 109.8. The two busiest threads, game code and vector unit 1, are unchanged, so no higher picture rate is shown. 31 pictures from
 five race scenes are the same at 1x and at 2x.
 
+**Triangle strips in blocks (for 0.1.4).** `patches/strip-blocks.patch`, `draw-shortcuts.patch` and `setup-pixels.patch`, shared with my WRC 3 port,
+set up eight triangles of a strip at a time and leave out repeated work. In the race scenes above 69 to 90 % of the shapes go through the blocks. The
+graphics thread needs 18.6 million instructions per picture instead of 21.2, everything together 107.9. What the graphics card gets is the same, by a
+hash of all shape data over 62 pictures in each of ten runs, and so are the pictures. `ps2drawsetuptest` compares 18 million triangles with the plain
+arithmetic; it is part of the package check now. `PS2_STRIP_BLOCKS=0` turns the blocks off.
+
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
 preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in

@@ -11,3 +11,4 @@ Draft. This version is not released.
   does not know.
 - A controller that was unplugged or ran out of battery gets its player back when it is connected again, and messages say so. The game does not
   pause by itself then: F1 on the keyboard stops it.
+- Drawing takes a little less processor time.

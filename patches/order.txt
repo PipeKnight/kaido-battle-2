@@ -103,3 +103,6 @@ pad-ports.patch
 upstream-tile-spans.patch
 upstream-shape-append.patch
 upstream-packed-triplets.patch
+setup-pixels.patch
+draw-shortcuts.patch
+strip-blocks.patch
