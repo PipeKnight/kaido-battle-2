@@ -288,6 +288,13 @@ layout; one that is not in the list either gets the usual layout for its shape. 
 virtual controller whose cross button only a made-up list knows accelerates the car, two of that model connected in the same picture become players 1
 and 2, and with the list file missing an unknown controller joins as before. No real controller was tried.
 
+**A controller that gets lost and comes back (for 0.1.4).** `patches/pad-ports.patch`, from my Rumble Racing port with a switch from my Wangan
+Midnight port (`a9f7999`), gives it its old port again, and messages on the picture say that it is gone or back. The controller test passes with 180
+checks in the classic layout, 182 with racing triggers and 22 with the wheel. The patch can also show the game an empty port for a moment, so that a
+game that pauses by itself does so. This game does not pause, not in 30 empty pictures and not in 300: the car just rolls to a stop. With a controller
+that is back after 80 pictures and accelerates 20 pictures later, the car picks up speed about 0.2 seconds later than without the empty moment. So the
+start leaves it out (`PS2_PAD_EMPTY=0`). All with virtual controllers; no real one was tried.
+
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
 preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in

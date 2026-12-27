@@ -9,3 +9,5 @@ Draft. This version is not released.
 - Windows: no empty console window stands beside the game any more when RecompLauncher starts it.
 - The game now knows the button layouts of about 2,300 controllers from the community's list SDL_GameControllerDB, also those that its own library
   does not know.
+- A controller that was unplugged or ran out of battery gets its player back when it is connected again, and messages say so. The game does not
+  pause by itself then: F1 on the keyboard stops it.
