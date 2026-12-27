@@ -1,4 +1,4 @@
-# Status, 26 December 2026
+# Status, 27 December 2026
 
 The current version is 0.1.3. It changes only the setup: Linux systems without build tools get them, and a failed setup leaves a log. The game code is that of 0.1.0. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only. Buying a part, saving
 and reloading after a full restart work. **No person has played it.** Every result below comes from the headless Linux runner on
@@ -130,10 +130,8 @@ on this machine, also with eight cores.
 Limits: one scene, recorded at 50 Hz and run without a frame limit; the 60 Hz mode itself was not timed. The window was made tiny, because the test screen has
 no graphics card behind it; the last step to a 1920x1080 window took the card another 0.6 ms at 3x. No sound device. A slower card was not tried.
 
-**Drawing patches not taken.** Five patches that save work in the drawing thread give the same pictures in eight scenes at 1x, 2x and 3x (55 of 55 each).
-Measured in a night battle against the emulation thread of the same run, four runs each, the drawing thread needs about 6 % fewer processor
-cycles at 1x and 5 % at 2x, but all threads together only 2 %. That is too little to notice, so they wait for a later version. A sixth patch, which
-draws strips in blocks, saved nothing clear here.
+**Six drawing patches (from 0.1.4).** Left out of 0.1.3, because their gain was lost in the noise of a busy computer. Counted in instructions it is
+clear, but small; see "Less work for drawing" below.
 
 **Black window at the first start.** The graphics driver has to compile the shaders once, and the window stays black meanwhile. Measured on
 25 December 2026 with the installed game, one copy at a time, on an NVIDIA RTX 4000 SFF Ada under Linux, while other work kept the
@@ -420,6 +418,20 @@ as a loss: the bet is taken.
 Sound judged by a listener, other languages, other courses,
 Windows, macOS, and a window with live input. "Current Video Mode:" shows no value on the 50/60 Hz menu; whether the console
 prints one there is unknown.
+
+## What 0.1.4 still needs before a release
+
+Done on the sources of 0.1.4: the Linux package's own check, a whole setup from that package with the disc (26 minutes), a start with each of
+the nine launcher settings, and the packages of commit 555f7a6 on Windows and Linux in the workflow.
+
+- [ ] The three packages built by the workflow from the commit to be released, with their checksums
+- [ ] The finished Windows EXE under Wine: accepts the real disc and begins the setup, refuses another game
+- [ ] The finished Linux AppImage: update over an installed 0.1.3; card, keys and quick saves stay, a saved career and a quick save load
+- [ ] The finished Linux files in a folder with an apostrophe, brackets and an ampersand; so far only tried from the sources
+- [ ] A race at 16:9 in a window of the finished AppImage on the graphics card
+- [ ] After publishing: RecompLauncher's page shows 4 of 4 features
+
+Not needed for the release, and open for longer: see [ACCEPTANCE.md](ACCEPTANCE.md).
 
 ## Next
 

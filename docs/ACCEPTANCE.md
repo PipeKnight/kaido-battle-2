@@ -30,6 +30,8 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] Update from 0.1.2 to 0.1.3 on Linux: card, keys and quick saves stay, a career and a quick save load
 - [x] Moving things shown once, lettering complete: window pictures by day and at night in Hakone
 - [ ] The same watched in motion on a screen
+- [x] 16:9 view: nothing missing at the edges in one race by day and one at night (Hakone, two cameras)
+- [ ] 16:9 on other courses and in replays
 - [x] The Windows files of 0.1.0 set up and started with a disc under Wine, without the EXE's own first steps
 - [x] The EXE itself under Wine: accepts the disc, refuses others, runs the whole setup with the build tools in place
 - [x] The finished EXE of 0.1.3 under Wine: accepts the disc, refuses others, begins the setup
