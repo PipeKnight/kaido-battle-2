@@ -1,8 +1,8 @@
 # Status, 27 December 2026
 
-The current version is 0.1.3. It changes only the setup: Linux systems without build tools get them, and a failed setup leaves a log. The game code is that of 0.1.0. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only. Buying a part, saving
-and reloading after a full restart work. **No person has played it.** Every result below comes from the headless Linux runner on
-SLES-53191.
+The current version is 1.0.0. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only.
+Buying a part, saving and reloading after a full restart work. **No person has played it.** Every result below comes from Linux, most of them without
+a window, on SLES-53191.
 
 ## Disc
 
@@ -130,7 +130,7 @@ on this machine, also with eight cores.
 Limits: one scene, recorded at 50 Hz and run without a frame limit; the 60 Hz mode itself was not timed. The window was made tiny, because the test screen has
 no graphics card behind it; the last step to a 1920x1080 window took the card another 0.6 ms at 3x. No sound device. A slower card was not tried.
 
-**Six drawing patches (from 0.1.4).** Left out of 0.1.3, because their gain was lost in the noise of a busy computer. Counted in instructions it is
+**Six drawing patches (from 1.0.0).** Left out of 0.1.3, because their gain was lost in the noise of a busy computer. Counted in instructions it is
 clear, but small; see "Less work for drawing" below.
 
 **Black window at the first start.** The graphics driver has to compile the shaders once, and the window stays black meanwhile. Measured on
@@ -185,11 +185,11 @@ and starts the game. `tools/package.py` makes the packages; they hold no game da
 | RecompLauncher feature | Covered by `recomplauncher.json` |
 | --- | --- |
 | Easy Setup | yes |
-| Settings in the Launcher | yes: display, picture format (from 0.1.4), resolution, controller layout |
+| Settings in the Launcher | yes: display, picture format (from 1.0.0), resolution, controller layout |
 | Save Backups | yes: memory card and key settings, not quick saves |
 | Setup Step | yes |
 | Checks the Player's Copy | yes: serial SLES-53191 |
-| Straight to Game | yes from 0.1.4: Play shows the game and no window of ours |
+| Straight to Game | yes from 1.0.0: Play shows the game and no window of ours |
 | Mods | no |
 
 `tools/check_profile.py` runs the profile's own commands with the Linux package. It gives a wrong file and expects a refusal, runs the setup step,
@@ -251,68 +251,68 @@ a disc:
 
 The macOS files were not set up with a disc.
 
-**Folders with other characters (for 0.1.4).** Up to 0.1.3 the setup stops on Linux if the path of the data folder has an apostrophe, a round bracket
+**Folders with other characters (for 1.0.0).** Up to 0.1.3 the setup stops on Linux if the path of the data folder has an apostrophe, a round bracket
 or an ampersand in it, because CMake hands such paths to the shell without protecting them. `patches/any-folder.patch`, from my Initial D: Special
 Stage port, changes that. I ran the setup from the sources in a folder with all of these in its name: 0.1.3 stopped after 43 seconds with a shell
 error, and with the patch the setup finished in 12 minutes and the game drew the same 31 pictures over 3,101 frames as the build in a plain folder.
 The finished packages have not been tried there yet. A `#` in the path still stops CMake 3.28; the downloaded build tools bring a newer CMake, which
 works there.
 
-**Memory card writes (for 0.1.4).** After a save the runner copied the whole card, 8 MB, within one picture, about a second later. The new form of
+**Memory card writes (for 1.0.0).** After a save the runner copied the whole card, 8 MB, within one picture, about a second later. The new form of
 `ps2-native-recomp-z-card-write.patch`, from my WRC: Rally Evolved port (`fb5f1d4`), copies it in 32 parts over the quiet pictures before. There I
 measured the longest of these pictures at 0.2 ms instead of 5 to 10; I did not measure it in this game. `tests/card_snapshot.py`, given the patched
 backend, tests interrupted saves, a slow disk, failed writes and ending the game. In the game: a career saved through END GAME gives the same 39
 pictures and the same card, byte for byte, with the runner before and after the change, also when the game ends 61, 111 or 211 pictures after the save
 is confirmed, and the saved career loads.
 
-**Controllers without a known layout (for 0.1.4).** The runner ignored controllers for which SDL has no layout, for example an 8BitDo pad in its
+**Controllers without a known layout (for 1.0.0).** The runner ignored controllers for which SDL has no layout, for example an 8BitDo pad in its
 D-input mode on Windows; a player of my Initial D: Special Stage port reported it. `patches/pad-layout.patch` from that port (`c4c85e4`) gives such a
 pad the usual layout for its shape and lets it join at its first button. The controller test plugs in six such shapes and passes in the classic and
 racing trigger layouts; the test of the wheel layout still passes. In a race here, in a window on the graphics card, a virtual pad with 6 axes, 24
 buttons and a hat shows both messages, its first press only lets it join, and then the same button accelerates the standing car. No real pad was
 tried; on some models buttons can be in other places.
 
-**What Play in RecompLauncher shows (for 0.1.4).** On Linux the finished AppImage of 0.1.3, started with the profile's arguments, opens one window,
+**What Play in RecompLauncher shows (for 1.0.0).** On Linux the finished AppImage of 0.1.3, started with the profile's arguments, opens one window,
 that of the game, and its first picture came after 4.5 seconds. On Windows the EXE is a console program, so an empty console stood beside the game as
 long as it ran; my Wangan Midnight port showed that. The EXE now lets go of a console that nobody else uses when it is started with `--direct`, and
 passes messages and the exit code on. Tested under Wine with a starter without a console, the real EXE and its Python, and a made-up program as the
 game: with 0.1.3 the console stays beside the game, now it is seen for 0.2 seconds, gone before the game appears. The setup, a double-click and a
 start from a terminal keep their console. So the profile now says `"opens": "game"`. RecompLauncher itself was not used for this.
 
-**The community's list of controllers (for 0.1.4).** The packages carry `gamecontrollerdb.txt` of SDL_GameControllerDB, unchanged.
+**The community's list of controllers (for 1.0.0).** The packages carry `gamecontrollerdb.txt` of SDL_GameControllerDB, unchanged.
 `patches/pad-list.patch`, from my Initial D: Special Stage and Bomberman Kart ports (`eb7936a`), looks up only controllers for which SDL has no
 layout; one that is not in the list either gets the usual layout for its shape. The controller test tries every button, stick and trigger of the
 8BitDo entries for Windows and two controllers of one model together: 153 checks, 0 failed; the classic layout still passes with 155. In a race here a
 virtual controller whose cross button only a made-up list knows accelerates the car, two of that model connected in the same picture become players 1
 and 2, and with the list file missing an unknown controller joins as before. No real controller was tried.
 
-**A controller that gets lost and comes back (for 0.1.4).** `patches/pad-ports.patch`, from my Rumble Racing port with a switch from my Wangan
+**A controller that gets lost and comes back (for 1.0.0).** `patches/pad-ports.patch`, from my Rumble Racing port with a switch from my Wangan
 Midnight port (`a9f7999`), gives it its old port again, and messages on the picture say that it is gone or back. The controller test passes with 180
 checks in the classic layout, 182 with racing triggers and 22 with the wheel. The patch can also show the game an empty port for a moment, so that a
 game that pauses by itself does so. This game does not pause, not in 30 empty pictures and not in 300: the car just rolls to a stop. With a controller
 that is back after 80 pictures and accelerates 20 pictures later, the car picks up speed about 0.2 seconds later than without the empty moment. So the
 start leaves it out (`PS2_PAD_EMPTY=0`). All with virtual controllers; no real one was tried.
 
-**Less work for drawing (for 0.1.4).** Three speed-ups from the backend project by ripsnort (MIT; `patches/upstream-tile-spans.patch`,
+**Less work for drawing (for 1.0.0).** Three speed-ups from the backend project by ripsnort (MIT; `patches/upstream-tile-spans.patch`,
 `upstream-shape-append.patch`, `upstream-packed-triplets.patch`) do the same drawing with fewer steps. Counted in instructions per picture over 400
 pictures of the night battle in the rain at 2x, two runs each: the graphics thread 23.4 to 21.2 million, the tile threads 11.9 to 10.1, everything
 together 113.1 to 109.8. The two busiest threads, game code and vector unit 1, are unchanged, so no higher picture rate is shown. 31 pictures from
 five race scenes are the same at 1x and at 2x.
 
-**Triangle strips in blocks (for 0.1.4).** `patches/strip-blocks.patch`, `draw-shortcuts.patch` and `setup-pixels.patch`, shared with my WRC 3 port,
+**Triangle strips in blocks (for 1.0.0).** `patches/strip-blocks.patch`, `draw-shortcuts.patch` and `setup-pixels.patch`, shared with my WRC 3 port,
 set up eight triangles of a strip at a time and leave out repeated work. In the race scenes above 69 to 90 % of the shapes go through the blocks. The
 graphics thread needs 18.6 million instructions per picture instead of 21.2, everything together 107.9. What the graphics card gets is the same, by a
 hash of all shape data over 62 pictures in each of ten runs, and so are the pictures. `ps2drawsetuptest` compares 18 million triangles with the plain
 arithmetic; it is part of the package check now. `PS2_STRIP_BLOCKS=0` turns the blocks off.
 
-**Other versions of the disc (for 0.1.4).** Up to 0.1.3 the setup refused every SLES-53191 whose program is not that of version 1.02, only because my
+**Other versions of the disc (for 1.0.0).** Up to 0.1.3 the setup refused every SLES-53191 whose program is not that of version 1.02, only because my
 list of extra places where code begins is made for it. Now it names the version it found and goes on without the list; the runner translates the code
 that it then does not know when the game first needs it. The idea is from my WRC ports. I do not know whether another version was ever sold. Tested
 with a made-up one, my disc with one changed text in the program: the whole setup passes, the runner translated three pieces of code on the way in 1
 to 5 seconds each and keeps them, and 30 pictures of a recorded race over 9,000 frames are the same as with the real disc. A version whose code lies
 at other addresses was not available, so that is not shown. The checks for a wrong game are the same as before.
 
-**16:9 (for 0.1.4).** The game has no such option: its Game Config lists view, vibration, course pictures, course guide, ghost and gears.
+**16:9 (for 1.0.0).** The game has no such option: its Game Config lists view, vibration, course pictures, course guide, ghost and gears.
 `--widescreen` used to stretch the picture only. Now it also writes 0.75 instead of 1.0 to four values that say how much the view, reflections, the
 mirror and the weather are squeezed sideways (`tools/view.py`), so a third more is seen to the sides. The four places come from the 16:9 patch by val
 in [pcsx2_patches](https://github.com/PCSX2/pcsx2_patches); the form is that of my Enthusia port. The race display and the menus are stretched. The
@@ -324,7 +324,7 @@ left out too early would still be there. Turbo Festa by day and the night battle
 and from behind it (53 and 140); I looked at the eight of each that differ most. Both races end the same at every width. Other courses, replays and
 other cameras were not looked at.
 
-**A computer without a usable graphics card (for 0.1.4).** `patches/no-software-card.patch`, from my Enthusia Professional Racing port in the form
+**A computer without a usable graphics card (for 1.0.0).** `patches/no-software-card.patch`, from my Enthusia Professional Racing port in the form
 corrected in my Wangan Midnight port. A player of Enthusia with an Intel HD Graphics of 2013 saw the runner crash in Microsoft's software imitation of
 a card. The runner now passes over such drivers, draws with the processor and says so over the picture for 12 seconds. The crash itself was not
 reproduced, and nobody reported it for this game.
@@ -338,7 +338,7 @@ work there. Not seen on such a Windows computer or on a Mac.
 In the night battle the processor alone needs about 900 million cycles for a picture (E-cores of an i5-13500, over 200 pictures). Two cores at 1.7 GHz
 have 3,400 million a second in all, so at best 4 pictures a second instead of 50. This is counted in cycles, not measured on such a computer.
 
-**A line in the log for each slow second (for 0.1.4).** `patches/slow-seconds.patch`, from my Enthusia Professional Racing port, without its part for
+**A line in the log for each slow second (for 1.0.0).** `patches/slow-seconds.patch`, from my Enthusia Professional Racing port, without its part for
 a patch that this game does not use. A second below 95 % of the speed writes the load of the processor, and how often and how long the program waited
 for values that the game reads back from the card. At most 600 lines.
 
@@ -361,6 +361,11 @@ handbrake on Space, the view on C and looking back on B. A key file that still h
 stays as it is, byte for byte. This game accelerates and chooses with the same button, so the up arrow, which moves in the menus, cannot accelerate.
 Tested in a race in a window with keys pressed by a program: each of these keys did its work, Escape paused, and in the pause menu the arrows moved
 and W and Enter chose. Q and E are L1 and R1; I did not try them with manual gears. Nobody has tried the keys by hand.
+
+**What the graphics card needs at each resolution (for 1.0.0).** In 0.1.3 a night battle at 4x was too slow. The drawing time of the card alone, for
+one picture of that battle on an NVIDIA RTX 4000 SFF Ada that other programs were using too: 12 to 15 ms at 1x, 15 to 16 at 2x, 19 to 23 at 3x and 22
+to 26 at 4x. At 60 Hz a picture has 16.7 ms. On the quiet computer 4x took 13.6 ms. No single setting explains the time at 4x: what the settings add
+is at most half a millisecond. So nothing was changed, and the release text recommends 2x or 3x.
 
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
@@ -457,15 +462,17 @@ Sound judged by a listener, other languages, other courses,
 Windows, macOS, and a window with live input. "Current Video Mode:" shows no value on the 50/60 Hz menu; whether the console
 prints one there is unknown.
 
-## What 0.1.4 still needs before a release
+## The check of the finished files of 1.0.0
 
-Done on the sources of 0.1.4: the Linux package's own check, a whole setup from that package with the disc (26 minutes), a start with each of
-the nine launcher settings, and the packages of commit 555f7a6 on Windows, Linux and macOS in the workflow (run 52072832695).
+Passed with the finished files of commit b028623, which has everything of 1.0.0 except the hint, the keys and options without a disc: the EXE
+under Wine takes the real disc and refuses three others, the update over 0.1.3 keeps card, keys and quick saves, each launcher setting starts,
+and the game sets up and starts in a folder with an apostrophe, brackets and an ampersand. The files of 1.0.0 go through the same before they are
+published:
 
-- [ ] The three packages built by the workflow from the commit to be released, with their checksums
+- [ ] The three packages built by the workflow from the released commit, with their checksums
 - [ ] The finished Windows EXE under Wine: accepts the real disc and begins the setup, refuses another game
-- [ ] The finished Linux AppImage: update over an installed 0.1.3; card, keys and quick saves stay, a saved career and a quick save load
-- [ ] The finished Linux files in a folder with an apostrophe, brackets and an ampersand; so far only tried from the sources
+- [ ] The finished Linux AppImage: update over an installed 0.1.3; card and quick saves stay, untouched keys become the new ones
+- [ ] The finished Linux files in a folder with an apostrophe, brackets and an ampersand
 - [ ] A race at 16:9 in a window of the finished AppImage on the graphics card
 - [ ] After publishing: RecompLauncher's page shows 4 of 4 features
 

@@ -1,6 +1,6 @@
 # Acceptance
 
-The current version is 0.1.3. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
+The current version is 1.0.0. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
 
 Every item is open until STATUS.md names the evidence. Track Japan and Europe separately.
 A test by hand is welcome, but not needed for the first release.
@@ -38,4 +38,4 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [ ] The Windows and macOS packages set up and started with a disc on a real PC and a Mac
 - [ ] A test by hand; the list is in [HAND-TEST.md](HAND-TEST.md)
 - [x] Play starts straight into the game: one window on Linux, no console beside it on Windows (Wine, a made-up game)
-- [ ] RecompLauncher's page shows 4 of 4 features (3 of 4 on 2026-12-26; Straight to Game is in the profile from 0.1.4)
+- [ ] RecompLauncher's page shows 4 of 4 features (3 of 4 on 2026-12-26; Straight to Game is in the profile from 1.0.0)
