@@ -346,6 +346,10 @@ Seen in the camera sweep before the day race, where the game reads such values i
 seconds (159 and 187 ms) and none in the 34 others. At 1x no second was slow and no line was written. The game uses these values at once, so the wait
 cannot be moved to a later place as in Enthusia.
 
+**Options without a disc (for 1.0.0).** Up to 0.1.3 the AppImage and the Windows EXE stopped when they were started with options but without `--disc`,
+although a start without options remembers the image. Now they take that one, and say what to do when there is none. RecompLauncher always names the
+disc and was not affected. Tested with made-up discs, the EXE under Wine; `tools/package.py` repeats the test on Windows.
+
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
 preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in

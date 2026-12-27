@@ -19,3 +19,4 @@ Draft. This version is not released.
   Now the processor draws, and a note over the picture says what is missing. Without such a card the game is too slow to play.
 - A second that runs too slowly leaves a line in the log that says how busy the processor was and how often the program waited for the graphics
   card. If the game slows down for you, please send the log.
+- Options such as `--widescreen` work without `--disc`: the game takes the disc image of the last start without options.
