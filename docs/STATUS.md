@@ -464,17 +464,17 @@ prints one there is unknown.
 
 ## The check of the finished files of 1.0.0
 
-Passed with the finished files of commit b028623, which has everything of 1.0.0 except the hint, the keys and options without a disc: the EXE
-under Wine takes the real disc and refuses three others, the update over 0.1.3 keeps card, keys and quick saves, each launcher setting starts,
-and the game sets up and starts in a folder with an apostrophe, brackets and an ampersand. The files of 1.0.0 go through the same before they are
-published:
+Version 1.0.0 was published on 27 December 2026 (UTC) from commit c56d278, workflow run 52169928203. The published files have the checksums of the
+files checked here.
 
-- [ ] The three packages built by the workflow from the released commit, with their checksums
-- [ ] The finished Windows EXE under Wine: accepts the real disc and begins the setup, refuses another game
-- [ ] The finished Linux AppImage: update over an installed 0.1.3; card and quick saves stay, untouched keys become the new ones
-- [ ] The finished Linux files in a folder with an apostrophe, brackets and an ampersand
-- [ ] A race at 16:9 in a window of the finished AppImage on the graphics card
-- [ ] After publishing: RecompLauncher's page shows 4 of 4 features
+- [x] The three packages built by the workflow from the released commit, with their checksums
+- [x] The finished Windows EXE under Wine: accepts the real disc and begins the setup (stopped while it compiled), refuses two other games and
+  a file of zeros
+- [x] The finished Linux AppImage: update over an installed 0.1.3 in 21 minutes; card and quick saves stay, untouched keys become the new ones,
+  the saved career shows the same five pictures, each launcher setting starts
+- [x] The finished Linux files in a folder with an apostrophe, brackets and an ampersand: the same 31 pictures, and a start in a window
+- [x] A race at 16:9 in a window of the finished AppImage on the graphics card, started with `--widescreen` and no disc named
+- [ ] RecompLauncher's page shows 4 of 4 features
 
 Not needed for the release, and open for longer: see [ACCEPTANCE.md](ACCEPTANCE.md).
 

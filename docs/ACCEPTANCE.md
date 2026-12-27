@@ -28,6 +28,8 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [ ] A real SteamOS and an AMD Radeon card
 - [x] Update from 0.1.1 to 0.1.2 on Linux: card, keys and quick saves stay, a career and a quick save of 0.1.1 load
 - [x] Update from 0.1.2 to 0.1.3 on Linux: card, keys and quick saves stay, a career and a quick save load
+- [x] Update from 0.1.3 to 1.0.0 on Linux: card and quick saves stay, a career and a quick save load, untouched keys become the new ones
+- [x] The finished EXE of 1.0.0 under Wine: accepts the disc, refuses others, begins the setup
 - [x] Moving things shown once, lettering complete: window pictures by day and at night in Hakone
 - [ ] The same watched in motion on a screen
 - [x] 16:9 view: nothing missing at the edges in one race by day and one at night (Hakone, two cameras)
