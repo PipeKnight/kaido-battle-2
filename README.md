@@ -55,6 +55,9 @@ If something fails, the newest file in the folder `logs` says why. Memory card, 
 - **Choose 60 Hz.** On the game's first menu take "Test NTSC(60Hz)" and press Start within ten seconds. At 50 Hz the game itself runs about
   17% slow.
 - **F1**, or Select and Start together, opens the menu: quick saves, picture, resolution, keys, quit.
+- **Keys:** W accelerates, S brakes, A and D or the left and right arrow steer, Space is the handbrake, C changes the view, B looks back, Escape
+  pauses. In the menus the arrows move, Enter or W chooses, Backspace goes back. F1, Change keys changes them. If you changed a key in an
+  earlier version, all your keys stay as they were.
 - Most controllers are known by their model, also through the community's list. Any other joins when you press a button on it; if its buttons
   are in the wrong places, F1, Change keys swaps them.
 - **Widescreen:** `--widescreen`, or Picture format in RecompLauncher (from 0.1.4), shows 16:9 with a third more to see at the sides. The race

@@ -355,6 +355,13 @@ of the window for five seconds, beginning after the first 50 pictures, once per 
 picture before the choice of language and is gone before that screen is bright, so it covers no text. The controller test checks when it appears;
 `PS2_START_HINT=0` leaves it out.
 
+**Keys for driving (from 1.0.0).** Up to 0.1.3 Space accelerated and B or the left mouse button braked. `patches/driving-keys.patch`, whose general
+part is from my WRC: Rally Evolved port (`e4bf165`), puts accelerating on W, braking on S, steering on A, D and the left and right arrow, the
+handbrake on Space, the view on C and looking back on B. A key file that still has exactly the old defaults gets the new ones; a file with any change
+stays as it is, byte for byte. This game accelerates and chooses with the same button, so the up arrow, which moves in the menus, cannot accelerate.
+Tested in a race in a window with keys pressed by a program: each of these keys did its work, Escape paused, and in the pause menu the arrows moved
+and W and Enter chose. Q and E are L1 and R1; I did not try them with manual gears. Nobody has tried the keys by hand.
+
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
 preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in
