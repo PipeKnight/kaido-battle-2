@@ -80,7 +80,8 @@ For the Windows package see [docs/WINDOWS-PACKAGE.md](docs/WINDOWS-PACKAGE.md). 
 - [Kaido-Decomp-Racer](https://github.com/ShawnDarr96/Kaido-Decomp-Racer) by ShawnDarr96, a decompilation of the same edition. It has no
   licence, so only findings were used and no code: the checksums of the disc and the fixed time step of the car update.
 - [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp) (MIT up to 17 December 2026): the backend, and from a later revision
-  the `XGKICK` fix ae0af58a by ripsnort (`patches/vu-xgkick-delay.patch`).
+  the `XGKICK` fix ae0af58a (`patches/vu-xgkick-delay.patch`) and three speed-ups, 99c285a, 30b9aaf and 89ac149 (`patches/upstream-*.patch`),
+  all by ripsnort.
 - [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) at commit `70f82c2`, unchanged, under the
   [zlib licence](third_party/gamecontrollerdb/LICENSE): the button layouts of controllers that SDL does not know.
 - The packaging, the player setup and most of `patches/` are shared with my other PS2 ports.

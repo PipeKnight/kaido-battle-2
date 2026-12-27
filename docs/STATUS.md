@@ -295,6 +295,12 @@ game that pauses by itself does so. This game does not pause, not in 30 empty pi
 that is back after 80 pictures and accelerates 20 pictures later, the car picks up speed about 0.2 seconds later than without the empty moment. So the
 start leaves it out (`PS2_PAD_EMPTY=0`). All with virtual controllers; no real one was tried.
 
+**Less work for drawing (for 0.1.4).** Three speed-ups from the backend project by ripsnort (MIT; `patches/upstream-tile-spans.patch`,
+`upstream-shape-append.patch`, `upstream-packed-triplets.patch`) do the same drawing with fewer steps. Counted in instructions per picture over 400
+pictures of the night battle in the rain at 2x, two runs each: the graphics thread 23.4 to 21.2 million, the tile threads 11.9 to 10.1, everything
+together 113.1 to 109.8. The two busiest threads, game code and vector unit 1, are unchanged, so no higher picture rate is shown. 31 pictures from
+five race scenes are the same at 1x and at 2x.
+
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
 preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in
