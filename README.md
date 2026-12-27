@@ -54,6 +54,8 @@ If something fails, the newest file in the folder `logs` says why. Memory card, 
 - **F1**, or Select and Start together, opens the menu: quick saves, picture, resolution, keys, quit.
 - Most controllers are known by their model, also through the community's list. Any other joins when you press a button on it; if its buttons
   are in the wrong places, F1, Change keys swaps them.
+- **Widescreen:** `--widescreen`, or Picture format in RecompLauncher (from 0.1.4), shows 16:9 with a third more to see at the sides. The race
+  display and the menus are stretched, because the game has them for 4:3 only. The default stays 4:3 as on the PS2.
 - `--controls racing-triggers` puts accelerator and brake on the triggers and leaves the buttons free.
 - `--help` lists every option.
 
@@ -82,6 +84,8 @@ For the Windows package see [docs/WINDOWS-PACKAGE.md](docs/WINDOWS-PACKAGE.md). 
 - [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp) (MIT up to 17 December 2026): the backend, and from a later revision
   the `XGKICK` fix ae0af58a (`patches/vu-xgkick-delay.patch`) and three speed-ups, 99c285a, 30b9aaf and 89ac149 (`patches/upstream-*.patch`),
   all by ripsnort.
+- The places in memory for the 16:9 view come from the patch by val in [pcsx2_patches](https://github.com/PCSX2/pcsx2_patches) (commit
+  `57e7089511430020ad9a8b22c6d27a593057d50a`, taken on 27 December 2026). That project had no licence file on that day.
 - [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) at commit `70f82c2`, unchanged, under the
   [zlib licence](third_party/gamecontrollerdb/LICENSE): the button layouts of controllers that SDL does not know.
 - The packaging, the player setup and most of `patches/` are shared with my other PS2 ports.

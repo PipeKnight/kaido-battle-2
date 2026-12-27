@@ -13,3 +13,5 @@ Draft. This version is not released.
   pause by itself then: F1 on the keyboard stops it.
 - Drawing takes a little less processor time.
 - The setup no longer refuses a European disc with another version of the program. It says that this version was not tested and goes on.
+- New: a wider 16:9 view that shows a third more at the sides, as Picture format in RecompLauncher or with `--widescreen`. The race display and the
+  menus are stretched, because the game has them for 4:3 only. The default stays 4:3.

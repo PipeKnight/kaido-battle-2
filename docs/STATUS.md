@@ -187,7 +187,7 @@ and starts the game. `tools/package.py` makes the packages; they hold no game da
 | RecompLauncher feature | Covered by `recomplauncher.json` |
 | --- | --- |
 | Easy Setup | yes |
-| Settings in the Launcher | yes: display, resolution, controller layout |
+| Settings in the Launcher | yes: display, picture format (from 0.1.4), resolution, controller layout |
 | Save Backups | yes: memory card and key settings, not quick saves |
 | Setup Step | yes |
 | Checks the Player's Copy | yes: serial SLES-53191 |
@@ -313,6 +313,18 @@ that it then does not know when the game first needs it. The idea is from my WRC
 with a made-up one, my disc with one changed text in the program: the whole setup passes, the runner translated three pieces of code on the way in 1
 to 5 seconds each and keeps them, and 30 pictures of a recorded race over 9,000 frames are the same as with the real disc. A version whose code lies
 at other addresses was not available, so that is not shown. The checks for a wrong game are the same as before.
+
+**16:9 (for 0.1.4).** The game has no such option: its Game Config lists view, vibration, course pictures, course guide, ghost and gears.
+`--widescreen` used to stretch the picture only. Now it also writes 0.75 instead of 1.0 to four values that say how much the view, reflections, the
+mirror and the weather are squeezed sideways (`tools/view.py`), so a third more is seen to the sides. The four places come from the 16:9 patch by val
+in [pcsx2_patches](https://github.com/PCSX2/pcsx2_patches); the form is that of my Enthusia port. The race display and the menus are stretched. The
+values were 1.0 in twelve saved states from menus to races, and writing 1.0 changes none of 101 race pictures; the program does that without the
+option, so that a quick save made in one format takes on the other. With another version of the disc nothing is written.
+
+Nothing is missing at the edges: `tools/check_wide.py` compares the 16:9 picture with the middle of a view that is half as wide again, where anything
+left out too early would still be there. Turbo Festa by day and the night battle in the rain, both in Hakone, seen from the car (28 and 71 pictures)
+and from behind it (53 and 140); I looked at the eight of each that differ most. Both races end the same at every width. Other courses, replays and
+other cameras were not looked at.
 
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the

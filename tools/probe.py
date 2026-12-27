@@ -13,6 +13,9 @@ import shutil
 import subprocess
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import view
+
 CLOCK = "1700000000"
 
 
@@ -61,6 +64,7 @@ def main():
     parser.add_argument("--allow-misses", action="store_true")
     parser.add_argument("--renderer", default="soft", choices=("soft", "gpu"))
     parser.add_argument("--timeout", type=int, default=1500, help="seconds")
+    parser.add_argument("--squeeze", type=float, help="width of the 3D view, see tools/view.py: 0.75 is what --widescreen of the program sets")
     parser.add_argument("--set", action="append", default=[], metavar="PS2_NAME=VALUE")
     args = parser.parse_args()
     out = args.out.resolve()
@@ -83,6 +87,9 @@ def main():
         from hook import plain_inputs
         for item in plain_inputs(args.replay, args.frames):
             command += ["--press" if item.count(":") == 2 else "--axis", item]
+    if args.squeeze:
+        (out / "view.txt").write_text(view.values(args.squeeze))
+        command += ["--patches", out / "view.txt", *(["--widescreen"] if args.squeeze != view.ORIGINAL else [])]
     if args.load_state:
         command += ["--load-state", args.load_state.resolve()]
     if args.save_state:
