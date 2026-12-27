@@ -281,6 +281,13 @@ passes messages and the exit code on. Tested under Wine with a starter without a
 game: with 0.1.3 the console stays beside the game, now it is seen for 0.2 seconds, gone before the game appears. The setup, a double-click and a
 start from a terminal keep their console. So the profile now says `"opens": "game"`. RecompLauncher itself was not used for this.
 
+**The community's list of controllers (for 0.1.4).** The packages carry `gamecontrollerdb.txt` of SDL_GameControllerDB, unchanged.
+`patches/pad-list.patch`, from my Initial D: Special Stage and Bomberman Kart ports (`eb7936a`), looks up only controllers for which SDL has no
+layout; one that is not in the list either gets the usual layout for its shape. The controller test tries every button, stick and trigger of the
+8BitDo entries for Windows and two controllers of one model together: 153 checks, 0 failed; the classic layout still passes with 155. In a race here a
+virtual controller whose cross button only a made-up list knows accelerates the car, two of that model connected in the same picture become players 1
+and 2, and with the list file missing an unknown controller joins as before. No real controller was tried.
+
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
 preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in

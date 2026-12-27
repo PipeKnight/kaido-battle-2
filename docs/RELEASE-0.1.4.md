@@ -7,3 +7,5 @@ Draft. This version is not released.
 - Controllers the game does not know by their model are no longer ignored, for example 8BitDo pads in D-input mode. Press a button on the pad and it
   joins; a message says which player it is. Wrong buttons can be swapped under F1, Change keys.
 - Windows: no empty console window stands beside the game any more when RecompLauncher starts it.
+- The game now knows the button layouts of about 2,300 controllers from the community's list SDL_GameControllerDB, also those that its own library
+  does not know.

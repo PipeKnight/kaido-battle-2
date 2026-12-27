@@ -28,6 +28,7 @@ PROFILE = ROOT / "recomplauncher.json"
 PACKAGING = ROOT / "packaging"
 FOLDERS = ("cmake", "runtime", "recomp", "host", "tests")  # of the runtime
 TOOLS = ("backend.py", "build.py", "desktop.py", "disc.py", "linux_tools.py", "linux-sdk.explicit", "together.py", "entries.txt")
+LISTS = tuple(f"third_party/gamecontrollerdb/{name}" for name in ("gamecontrollerdb.txt", "LICENSE", "COMMIT"))
 
 
 def text(path):
@@ -90,8 +91,8 @@ def support(dest, work):
                 archive.writestr(zipfile.ZipInfo(file.relative_to(source).as_posix()), text(file), compress_type=zipfile.ZIP_STORED)
         if os.name == "nt":
             (dest / "portable.ps1").write_text(portable_installer(source), encoding="utf-8-sig")
-    for name in ("LICENSE", "patches/LICENSE", *(f"tools/{t}" for t in TOOLS), *(f"tests/{r}-pal.route" for r in ROUTES)):
-        (dest / name).parent.mkdir(exist_ok=True)
+    for name in ("LICENSE", "patches/LICENSE", *(f"tools/{t}" for t in TOOLS), *LISTS, *(f"tests/{r}-pal.route" for r in ROUTES)):
+        (dest / name).parent.mkdir(parents=True, exist_ok=True)
         (dest / name).write_bytes(text(ROOT / name))
     (dest / "VERSION").write_text(VERSION + "\n", newline="\n")
 

@@ -52,8 +52,8 @@ If something fails, the newest file in the folder `logs` says why. Memory card, 
 - **Choose 60 Hz.** On the game's first menu take "Test NTSC(60Hz)" and press Start within ten seconds. At 50 Hz the game itself runs about
   17% slow.
 - **F1**, or Select and Start together, opens the menu: quick saves, picture, resolution, keys, quit.
-- A controller that is not known by its model joins when you press a button on it. If its buttons are in the wrong places, F1, Change keys
-  swaps them.
+- Most controllers are known by their model, also through the community's list. Any other joins when you press a button on it; if its buttons
+  are in the wrong places, F1, Change keys swaps them.
 - `--controls racing-triggers` puts accelerator and brake on the triggers and leaves the buttons free.
 - `--help` lists every option.
 
@@ -81,6 +81,8 @@ For the Windows package see [docs/WINDOWS-PACKAGE.md](docs/WINDOWS-PACKAGE.md). 
   licence, so only findings were used and no code: the checksums of the disc and the fixed time step of the car update.
 - [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp) (MIT up to 17 December 2026): the backend, and from a later revision
   the `XGKICK` fix ae0af58a by ripsnort (`patches/vu-xgkick-delay.patch`).
+- [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) at commit `70f82c2`, unchanged, under the
+  [zlib licence](third_party/gamecontrollerdb/LICENSE): the button layouts of controllers that SDL does not know.
 - The packaging, the player setup and most of `patches/` are shared with my other PS2 ports.
 
 The icon is the game's official cover art. It belongs to its owners, Genki and Konami, and is
