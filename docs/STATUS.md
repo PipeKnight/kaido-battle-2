@@ -350,6 +350,11 @@ cannot be moved to a later place as in Enthusia.
 although a start without options remembers the image. Now they take that one, and say what to do when there is none. RecompLauncher always names the
 disc and was not affected. Tested with made-up discs, the EXE under Wine; `tools/package.py` repeats the test on Windows.
 
+**A hint at the start (from 1.0.0).** `patches/start-hint.patch`, from my WRC: Rally Evolved port (`19a9c44`): "F1: menu and quit" stands at the top
+of the window for five seconds, beginning after the first 50 pictures, once per start. Looked at in a window at 4:3 and 16:9: it lies over the black
+picture before the choice of language and is gone before that screen is bright, so it covers no text. The controller test checks when it appears;
+`PS2_START_HINT=0` leaves it out.
+
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
 preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in
