@@ -17,3 +17,5 @@ Draft. This version is not released.
   menus are stretched, because the game has them for 4:3 only. The default stays 4:3.
 - On a Windows computer whose graphics chip has neither Direct3D 12 nor Vulkan, such as the Intel HD Graphics 4400 of 2013, the start could crash.
   Now the processor draws, and a note over the picture says what is missing. Without such a card the game is too slow to play.
+- A second that runs too slowly leaves a line in the log that says how busy the processor was and how often the program waited for the graphics
+  card. If the game slows down for you, please send the log.

@@ -338,6 +338,14 @@ work there. Not seen on such a Windows computer or on a Mac.
 In the night battle the processor alone needs about 900 million cycles for a picture (E-cores of an i5-13500, over 200 pictures). Two cores at 1.7 GHz
 have 3,400 million a second in all, so at best 4 pictures a second instead of 50. This is counted in cycles, not measured on such a computer.
 
+**A line in the log for each slow second (for 0.1.4).** `patches/slow-seconds.patch`, from my Enthusia Professional Racing port, without its part for
+a patch that this game does not use. A second below 95 % of the speed writes the load of the processor, and how often and how long the program waited
+for values that the game reads back from the card. At most 600 lines.
+
+Seen in the camera sweep before the day race, where the game reads such values in 12 pictures: at 4x the lines count 6 and 6 waits in those two
+seconds (159 and 187 ms) and none in the 34 others. At 1x no second was slow and no line was written. The game uses these values at once, so the wait
+cannot be moved to a later place as in Enthusia.
+
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
 preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in
