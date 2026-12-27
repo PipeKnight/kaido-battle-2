@@ -422,7 +422,7 @@ prints one there is unknown.
 ## What 0.1.4 still needs before a release
 
 Done on the sources of 0.1.4: the Linux package's own check, a whole setup from that package with the disc (26 minutes), a start with each of
-the nine launcher settings, and the packages of commit 555f7a6 on Windows and Linux in the workflow.
+the nine launcher settings, and the packages of commit 555f7a6 on Windows, Linux and macOS in the workflow (run 52072832695).
 
 - [ ] The three packages built by the workflow from the commit to be released, with their checksums
 - [ ] The finished Windows EXE under Wine: accepts the real disc and begins the setup, refuses another game
