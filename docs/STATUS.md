@@ -324,6 +324,20 @@ left out too early would still be there. Turbo Festa by day and the night battle
 and from behind it (53 and 140); I looked at the eight of each that differ most. Both races end the same at every width. Other courses, replays and
 other cameras were not looked at.
 
+**A computer without a usable graphics card (for 0.1.4).** `patches/no-software-card.patch`, from my Enthusia Professional Racing port in the form
+corrected in my Wangan Midnight port. A player of Enthusia with an Intel HD Graphics of 2013 saw the runner crash in Microsoft's software imitation of
+a card. The runner now passes over such drivers, draws with the processor and says so over the picture for 12 seconds. The crash itself was not
+reproduced, and nobody reported it for this game.
+
+Checked on Linux in a window, in the day race: no driver at all, a software driver, the same asked for by name (the processor draws each time), and
+the same allowed with `PS2_GPU_SOFTWARE_ADAPTER=1` (it draws). Watched for 39 seconds without a driver, the note was there at 11.6 s and gone from
+17.8 s on. On the graphics card 62 of 62 pictures are the same as before. `tools/check_package.py` now also starts the runner without choosing how to
+draw, as a player does. The setup says when no card can be used, and on a Mac it now prepares the card without a window; before, that step could not
+work there. Not seen on such a Windows computer or on a Mac.
+
+In the night battle the processor alone needs about 900 million cycles for a picture (E-cores of an i5-13500, over 200 pictures). Two cores at 1.7 GHz
+have 3,400 million a second in all, so at best 4 pictures a second instead of 50. This is counted in cycles, not measured on such a computer.
+
 **The parts of the setup end with it (from 0.1.3).** I found in my WRC 3 port that a program without a terminal that ends only the first process of
 the setup leaves the unseen game of the preparation running until its last frame. `tools/together.py` from that port ties the compiler, the
 preparation and the graphics card step to the setup: a small watcher on Linux and macOS, a job object on Windows. A test in

@@ -37,6 +37,9 @@ player with a disc could help to find out.
 | Linux x64 | `KaidoRacer-Linux-x64.AppImage` or `.tar.gz` | Python 3.10+ and curl; the first start downloads the build tools if the system lacks them |
 | macOS 15 or later, Apple Silicon | `KaidoRacer-macOS-arm64.dmg` | Python 3.10+, Clang, CMake, Ninja, SDL2, for example `brew install cmake ninja sdl2` and Xcode's command line tools |
 
+The game needs a graphics card with Direct3D 12 or Vulkan, on a Mac with Metal. On Windows, Intel graphics of the 4th Core generation (2013, such as
+HD Graphics 4400) and older have neither. There the processor has to draw the picture, and that is too slow to play.
+
 The [packaging workflow](.github/workflows/packages.yml) builds these files. Start the file and choose your disc image. The first start
 builds the game, which took 11 minutes on four slow processor cores. Later starts go straight to the game; the first start of a new version
 builds it once more and keeps your data.

@@ -191,6 +191,11 @@ class Player(unittest.TestCase):
                 with contextlib.redirect_stdout(io.StringIO()) as out:
                     desktop.warm_card(Path(temp), command, "clang++")
                 self.assertIn("was not prepared", out.getvalue())
+            for text, answer in (("[gpu] using the software renderer", "The processor will draw"), ("[gpu] a card on Vulkan\nstopped after 2 frames", "card ready"),
+                                 ("[gpu] a card on Vulkan\n[gpu] program FAILED\nstopped after 2 frames", "was not prepared")):
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    desktop.warm_card(Path(temp), [sys.executable, "-c", f"print({text!r})"], "clang++")
+                self.assertIn(answer, out.getvalue())
 
     def test_no_part_of_the_setup_outlives_it(self):
         part = "import subprocess,sys,time;subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);print('up',flush=True);time.sleep(60)"

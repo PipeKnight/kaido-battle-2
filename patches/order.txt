@@ -106,3 +106,4 @@ upstream-packed-triplets.patch
 setup-pixels.patch
 draw-shortcuts.patch
 strip-blocks.patch
+no-software-card.patch
