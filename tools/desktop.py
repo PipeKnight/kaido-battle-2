@@ -3,6 +3,7 @@
 The first start (or --prepare) translates and compiles the game, then plays the start of a race unseen so that every vector program is
 compiled before the player needs it. Later starts verify the files and go straight to the game."""
 import argparse
+import contextlib
 from contextlib import contextmanager
 import hashlib
 import json
@@ -22,6 +23,7 @@ from build import EXE, ROOT
 import disc as discs
 import linux_tools
 import together
+import view
 
 TITLE = "Kaido Racer"
 DATA = "KAIDO_RACER_DATA"
@@ -34,6 +36,7 @@ ENTRIES = ROOT / "tools/entries.txt"
 # Pressures from the first that moves or slows the car to the first with full effect, measured with tools/pedals.py: accelerator, brake.
 PEDALS = "8-52,8-52"
 RUNNER = "build/ps2run" + EXE
+PAD_LIST = ROOT / "third_party/gamecontrollerdb/gamecontrollerdb.txt"  # button layouts of controllers that SDL does not know
 CLOCK = "1700000000"  # any fixed time, so that the setup always plays the same
 
 
@@ -147,6 +150,9 @@ def environment(slot, compiler, api="auto"):
     env.update(PS2_EE_LIVE="0", PS2_VU_LIVE=str(slot / "vu"), PS2_VU_LIVE_DRAIN="1", PS2_VU_CXX=str(compiler),
                PS2_WHEEL_FFB="off", PS2_WINDOW_TITLE=TITLE, PS2_NO_LOG_COPY="1",
                PS2_FIELD_LINES="1", PS2_FIELD_MOTION="2")  # every second picture is drawn half a line higher, and things move in each; see docs/STATUS.md
+    listed = slot / "game/entries.txt"
+    if listed.is_file() and not listed.stat().st_size:  # another version of the disc, see entries()
+        env.update(PS2_EE_LIVE=str(slot / "ee"), PS2_EE_LIVE_QUICK="off", PS2_EE_LIVE_REPEATED_INTERPRET="1")
     if api == "software":
         env["PS2_GS"] = "cpu"
     elif api != "auto":
@@ -154,7 +160,7 @@ def environment(slot, compiler, api="auto"):
     return env
 
 
-def warm(slot, command, compiler):
+def warm(slot, command, compiler, complete=True):
     """Compile the vector programs. The software renderer draws only now and then, so no graphics card is needed."""
     (slot / "vu").mkdir(exist_ok=True)
     env = environment(slot, compiler, "software")
@@ -175,7 +181,7 @@ def warm(slot, command, compiler):
                               "--frames", str(frames), *presses], env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=3600)
             missed = (Path(temp) / "misses.txt").exists()
         text = log.read_text(errors="replace")
-        if missed or f"stopped after {frames} frames" not in text or "frame limit reached" not in text:
+        if missed and complete or f"stopped after {frames} frames" not in text or "frame limit reached" not in text:
             raise RuntimeError(f"The game stopped early while preparing; see {log}")
         if "did not finish compiling" in text or "building failed" in text:
             raise RuntimeError(f"A vector program could not be compiled; see {log}")
@@ -192,22 +198,30 @@ def warm_card(slot, command, compiler, api="auto"):
     progress(0.99, "Preparing the graphics card")
     env = environment(slot, compiler, api)
     env.update(SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy", PS2_NO_SDL_PICTURE="1")  # no window, but the card draws
+    if sys.platform == "darwin":
+        env["PS2_SDL_RENDERER"] = "1"  # SDL has no Metal window without a screen; the card's programs are made all the same
     log = slot / "warm-card.log"
     try:
         with tempfile.TemporaryDirectory(dir=slot, ignore_cleanup_errors=True) as temp, log.open("wb") as stream:
             together.run([*command, "--game-dir", temp, "--quick-dir", temp, "--no-record", "--misses", Path(temp) / "misses.txt", "--window",
                           "--frames", "2"], env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=180)
-        ready = " on " in "".join(re.findall(r"^\[gpu\] .*", log.read_text(errors="replace"), re.M))
+        text = log.read_text(errors="replace")
+        if "using the software renderer" in text:
+            print(f"No graphics card with {'Metal' if sys.platform == 'darwin' else 'Direct3D 12 or Vulkan' if os.name == 'nt' else 'Vulkan'} could be used. The processor will draw the picture, which is too slow to play", flush=True)
+            return
+        ready = "stopped after 2 frames" in text and re.search(r"^\[gpu\] .* on (Vulkan|Direct3D 12|Metal)$", text, re.M) and "FAILED" not in text
     except (OSError, subprocess.SubprocessError):
         ready = False
     print("Graphics card ready" if ready else f"The graphics card was not prepared, so the first start can take longer; see {log}", flush=True)
 
 
+def known(elf):
+    return f"# sha256 {hashlib.sha256(elf).hexdigest()}" in ENTRIES.read_text().splitlines()
+
+
 def entries(elf):
-    lines = ENTRIES.read_text().splitlines()
-    if f"# sha256 {hashlib.sha256(elf).hexdigest()}" not in lines:
-        raise WrongDisc("This disc has another version of the game's program than the one I know (SLES-53191, version 1.02)")
-    return "".join(f"{line}\n" for line in lines if not line.startswith("#"))
+    """Places in the program where code begins that the translator does not find. In another version they lie elsewhere; the runner translates that code when the game first needs it."""
+    return "".join(f"{line}\n" for line in ENTRIES.read_text().splitlines() if not line.startswith("#")) if known(elf) else ""
 
 
 def runner_command(slot, info, image):
@@ -231,7 +245,7 @@ def setup(args):
     base = args.setup_dir
     try:
         source = discs.Disc(args.disc)
-        serial, program, elf, _ = discs.identify(source)
+        serial, program, elf, fields = discs.identify(source)
     except ValueError as error:
         raise WrongDisc(error)
     if sys.platform == "linux":
@@ -252,6 +266,9 @@ def setup(args):
     elif missing := [name for name, tool in (("Clang (clang++)", compiler), ("CMake", shutil.which("cmake")), ("Ninja", shutil.which("ninja"))) if not tool]:
         raise RuntimeError(f"This system lacks {', '.join(missing)}. The setup needs them to compile the game; the README says how to install them")
     progress(0.03, f"Reading {TITLE} {serial}")
+    if not known(elf):
+        print(f"This disc is version {fields.get('VER', 'unknown')}, program {hashlib.sha256(elf).hexdigest()[:12]}. The port was tested with version 1.02 "
+              "(1338416f7535) only. The setup goes on; some code is only translated when the game first needs it, which can cause short stops", flush=True)
     discs.prepare(source, slot / "game", args.disc, image)
     (slot / "ready.json").unlink(missing_ok=True)
     (slot / "game/entries.txt").write_text(entries(elf))
@@ -270,9 +287,10 @@ def setup(args):
         build.wait()  # its output ends a moment before it does; leaving the block then would end it by force
     if build.returncode:
         raise RuntimeError("The game could not be built; the messages above say why")
-    if (slot / "vu").exists():
-        shutil.rmtree(slot / "vu")  # may hold a half-written library from an interrupted setup
-    warm(slot, runner_command(slot, info, image), compiler)
+    for folder in ("vu", "ee"):  # may hold a half-written library from an interrupted setup
+        if (slot / folder).exists():
+            shutil.rmtree(slot / folder)
+    warm(slot, runner_command(slot, info, image), compiler, known(elf))
     if args.api != "software":
         warm_card(slot, runner_command(slot, info, image), compiler, args.api)
     files = [slot / RUNNER, slot / "game" / program, *(slot / "build").glob("*.dll"), *(slot / "vu").glob("*" + LIB)]
@@ -289,7 +307,8 @@ def play(args, slot, info, image, compiler):
     data = args.data_dir
     (data / "logs").mkdir(parents=True, exist_ok=True)
     env = environment(slot, compiler, args.api)
-    env.update(PS2_KEYS=str(data / "keys.ini"), PS2_PAD_PROFILE=args.controls, PS2_PAD_PEDAL_RANGE=PEDALS)
+    env.update(PS2_KEYS=str(data / "keys.ini"), PS2_PAD_PROFILE=args.controls, PS2_PAD_PEDAL_RANGE=PEDALS, PS2_PAD_LIST=str(PAD_LIST),
+               PS2_PAD_EMPTY="0")  # the game does not pause when its controller is gone, so an empty port would only cost time
     if args.size:
         env["PS2_WINDOW_SIZE"] = args.size
     if args.presentation == "sdl":
@@ -304,6 +323,10 @@ def play(args, slot, info, image, compiler):
                "--fullscreen" if args.fullscreen else "--window"]
     if args.widescreen:
         command.append("--widescreen")
+    if known((slot / "game" / info["program"]).read_bytes()):  # in another version the values lie elsewhere; 16:9 only stretches the picture then
+        view_file = slot / "view.txt"
+        view_file.write_text(view.values(view.WIDE if args.widescreen else view.ORIGINAL))
+        command += ["--patches", str(view_file)]
     if not args.no_card:
         command += ["--memcard", str(data / CARD)]
     if args.frames:
@@ -318,7 +341,7 @@ def play(args, slot, info, image, compiler):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--disc", type=Path, required=True, help="your disc image: .iso, or .bin with raw CD sectors")
+    p.add_argument("--disc", type=Path, help="your disc image: .iso, or .bin with raw CD sectors; default: the one of the last start without options")
     p.add_argument("--data-dir", type=Path, default=Path(os.environ.get(DATA, ROOT / "local/player")), help="memory card, keys, quick saves, logs")
     p.add_argument("--setup-dir", type=Path, help="the compiled game; default: cache/setup in the data folder")
     mode = p.add_mutually_exclusive_group()
@@ -333,7 +356,8 @@ def main():
     p.add_argument("--scale", choices=("auto", "1", "2", "3", "4", "low-spec"), help="default: the choice in the F1 menu")
     p.add_argument("--size", metavar="WIDTHxHEIGHT")
     p.add_argument("--fullscreen", action="store_true")
-    p.add_argument("--widescreen", action="store_true")
+    p.add_argument("--widescreen", action="store_true",
+                   help="16:9 with more to see at both sides; the race display and the menus are stretched, since the game has them for 4:3 only")
     p.add_argument("--vsync", choices=("on", "off"))
     p.add_argument("--no-card", action="store_true")
     p.add_argument("--frames", type=int, help="stop after this many frames")
@@ -343,6 +367,12 @@ def main():
         p.error("--size takes a window size such as 1280x960")
     if args.jobs < 1 or (args.frames is not None and args.frames < 1):
         p.error("--jobs and --frames take positive numbers")
+    if not args.disc and not args.inspect_disc:  # AppRun and the Windows program write down the image that the player chose
+        with contextlib.suppress(OSError, ValueError):
+            remembered = Path((args.data_dir / "disc.txt").read_text(encoding="utf-8").strip())
+            args.disc = remembered if remembered.is_file() else None
+    if not args.disc:
+        p.error("no disc image known yet: add --disc IMAGE, or start once without options and choose it")
     args.disc = args.disc.resolve(strict=True)
     if args.inspect_disc:
         print(discs.identify(discs.Disc(args.disc))[0])

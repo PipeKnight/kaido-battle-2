@@ -11,6 +11,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 import zipfile
 import zlib
 
@@ -73,6 +74,24 @@ class Discs(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "truncated"):
             disc.identify(short)
         short.file.close()
+
+
+class Program(unittest.TestCase):
+    def test_another_version_is_not_refused_and_gets_no_entries(self):
+        elf = b"\x7fELF" + bytes(100)
+        self.assertFalse(desktop.known(elf))
+        self.assertEqual(desktop.entries(elf), "")
+        digest = re.search(r"^# sha256 (\w{64})$", desktop.ENTRIES.read_text(), re.M)[1]
+        with mock.patch.object(desktop.hashlib, "sha256", return_value=mock.Mock(hexdigest=lambda: digest)):
+            self.assertTrue(desktop.known(elf))
+            self.assertRegex(desktop.entries(elf), r"\A([0-9a-f]+\n){200,}\Z")
+        with tempfile.TemporaryDirectory() as temp:  # only a build without the list translates code while the game runs
+            slot = Path(temp)
+            self.assertEqual(desktop.environment(slot, "clang++")["PS2_EE_LIVE"], "0")
+            (slot / "game").mkdir()
+            for text, live in (("11a6c0\n", "0"), ("", str(slot / "ee"))):
+                (slot / "game/entries.txt").write_text(text)
+                self.assertEqual(desktop.environment(slot, "clang++")["PS2_EE_LIVE"], live)
 
 
 class Player(unittest.TestCase):
@@ -172,6 +191,23 @@ class Player(unittest.TestCase):
                 with contextlib.redirect_stdout(io.StringIO()) as out:
                     desktop.warm_card(Path(temp), command, "clang++")
                 self.assertIn("was not prepared", out.getvalue())
+            for text, answer in (("[gpu] using the software renderer", "The processor will draw"), ("[gpu] a card on Vulkan\nstopped after 2 frames", "card ready"),
+                                 ("[gpu] a card on Vulkan\n[gpu] program FAILED\nstopped after 2 frames", "was not prepared")):
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    desktop.warm_card(Path(temp), [sys.executable, "-c", f"print({text!r})"], "clang++")
+                self.assertIn(answer, out.getvalue())
+
+    def test_options_alone_take_the_disc_of_the_last_time(self):
+        with tempfile.TemporaryDirectory(prefix="data [test] ") as temp:
+            data, image = Path(temp), Path(temp) / "other game.iso"
+            image.write_bytes(b"".join(sectors(b"SLES_000.01")))
+            start = lambda *more: subprocess.run([sys.executable, "-B", ROOT / "tools/desktop.py", "--data-dir", data, "--widescreen", *more], capture_output=True, text=True)
+            self.assertIn("no disc image known yet", start("--prepare").stderr)
+            (data / "disc.txt").write_text(f"{image}\n")
+            self.assertIn("found SLES-00001", start("--prepare").stderr)
+            self.assertIn("no disc image known yet", start("--inspect-disc").stderr)
+            image.unlink()
+            self.assertIn("no disc image known yet", start("--prepare").stderr)
 
     def test_no_part_of_the_setup_outlives_it(self):
         part = "import subprocess,sys,time;subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);print('up',flush=True);time.sleep(60)"

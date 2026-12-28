@@ -1,6 +1,6 @@
 # Acceptance
 
-The current version is 0.1.3. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
+The current version is 1.0.0. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
 
 Every item is open until STATUS.md names the evidence. Track Japan and Europe separately.
 A test by hand is welcome, but not needed for the first release.
@@ -28,11 +28,16 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [ ] A real SteamOS and an AMD Radeon card
 - [x] Update from 0.1.1 to 0.1.2 on Linux: card, keys and quick saves stay, a career and a quick save of 0.1.1 load
 - [x] Update from 0.1.2 to 0.1.3 on Linux: card, keys and quick saves stay, a career and a quick save load
+- [x] Update from 0.1.3 to 1.0.0 on Linux: card and quick saves stay, a career and a quick save load, untouched keys become the new ones
+- [x] The finished EXE of 1.0.0 under Wine: accepts the disc, refuses others, begins the setup
 - [x] Moving things shown once, lettering complete: window pictures by day and at night in Hakone
 - [ ] The same watched in motion on a screen
+- [x] 16:9 view: nothing missing at the edges in one race by day and one at night (Hakone, two cameras)
+- [ ] 16:9 on other courses and in replays
 - [x] The Windows files of 0.1.0 set up and started with a disc under Wine, without the EXE's own first steps
 - [x] The EXE itself under Wine: accepts the disc, refuses others, runs the whole setup with the build tools in place
 - [x] The finished EXE of 0.1.3 under Wine: accepts the disc, refuses others, begins the setup
 - [ ] The Windows and macOS packages set up and started with a disc on a real PC and a Mac
 - [ ] A test by hand; the list is in [HAND-TEST.md](HAND-TEST.md)
-- [ ] RecompLauncher runs the profile; card at 5 of 6 or better
+- [x] Play starts straight into the game: one window on Linux, no console beside it on Windows (Wine, a made-up game)
+- [ ] RecompLauncher's page shows 4 of 4 features (3 of 4 on 2026-12-26; Straight to Game is in the profile from 1.0.0)

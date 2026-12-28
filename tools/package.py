@@ -17,7 +17,7 @@ import backend
 from build import ROOT, run
 from desktop import ROUTES, TITLE, digest
 
-NEXT = "0.1.4"  # the only place that names the version
+NEXT = "1.0.0"  # the only place that names the version
 # A release build asks for this version by name (RELEASE_VERSION, set by a manual start of the workflow). Every other build says -dev.
 VERSION = NEXT if os.environ.get("RELEASE_VERSION") else NEXT + "-dev"
 if os.environ.get("RELEASE_VERSION") not in (None, "", NEXT):
@@ -27,7 +27,8 @@ APP_ID = "io.github.PipeKnight.KaidoRacer"
 PROFILE = ROOT / "recomplauncher.json"
 PACKAGING = ROOT / "packaging"
 FOLDERS = ("cmake", "runtime", "recomp", "host", "tests")  # of the runtime
-TOOLS = ("backend.py", "build.py", "desktop.py", "disc.py", "linux_tools.py", "linux-sdk.explicit", "together.py", "entries.txt")
+TOOLS = ("backend.py", "build.py", "desktop.py", "disc.py", "linux_tools.py", "linux-sdk.explicit", "together.py", "view.py", "entries.txt")
+LISTS = tuple(f"third_party/gamecontrollerdb/{name}" for name in ("gamecontrollerdb.txt", "LICENSE", "COMMIT"))
 
 
 def text(path):
@@ -90,8 +91,8 @@ def support(dest, work):
                 archive.writestr(zipfile.ZipInfo(file.relative_to(source).as_posix()), text(file), compress_type=zipfile.ZIP_STORED)
         if os.name == "nt":
             (dest / "portable.ps1").write_text(portable_installer(source), encoding="utf-8-sig")
-    for name in ("LICENSE", "patches/LICENSE", *(f"tools/{t}" for t in TOOLS), *(f"tests/{r}-pal.route" for r in ROUTES)):
-        (dest / name).parent.mkdir(exist_ok=True)
+    for name in ("LICENSE", "patches/LICENSE", *(f"tools/{t}" for t in TOOLS), *LISTS, *(f"tests/{r}-pal.route" for r in ROUTES)):
+        (dest / name).parent.mkdir(parents=True, exist_ok=True)
         (dest / name).write_bytes(text(ROOT / name))
     (dest / "VERSION").write_text(VERSION + "\n", newline="\n")
 
@@ -126,6 +127,14 @@ def recognises(program, folder):
     check = subprocess.run([*program, "--inspect-disc", "--disc", disc], capture_output=True, text=True)
     if not check.returncode or "SLUS_207.21;1, version 1.01. Expected" not in check.stderr:
         raise RuntimeError(f"The Windows program did not say which disc it found: {check}")
+    data = folder / "made up data"  # with options but without --disc it takes the image of the last time, here the wrong one
+    data.mkdir()
+    for known in (False, True):
+        if known:
+            (data / "disc.txt").write_text(str(disc) + "\n", encoding="utf-8")
+        check = subprocess.run([*program, "--prepare", "--widescreen", "--data-dir", data], capture_output=True, text=True)
+        if not check.returncode or ("SLUS_207.21" if known else "No disc image known yet") not in check.stderr:
+            raise RuntimeError(f"The Windows program did not look for the disc of the last time: {check}")
     print("The Windows program recognises the game wherever SYSTEM.CNF lies, and names another disc", flush=True)
 
 

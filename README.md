@@ -15,11 +15,11 @@ for the MIT runtime and adaptations (see `LICENSE` and `patches/LICENSE`).
 
 
 An independent port of Genki's 2004 mountain racer for PlayStation 2. It compiles the game on your computer from your own disc and runs
-it in a window. It works with the European disc `SLES-53191` (version 1.02) only.
+it in a window. It works with the European disc `SLES-53191` only; version 1.02 is the one I tested.
 The original title is 街道バトル2 CHAIN REACTION (Kaidō Battle 2: Chain Reaction).
 
-The current version is [0.1.3](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v0.1.3), which can also be installed on Linux systems
-without build tools, such as SteamOS. This is an early version: nobody has played it by hand yet.
+The current version is [1.0.0](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v1.0.0), with keys made for driving and a 16:9 view.
+The number is no promise: nobody has played it by hand yet.
 
 No game data is included. You need an image of your own disc. The only game art here is the icon.
 
@@ -35,7 +35,7 @@ Everything was tested with programs that press the buttons, on Linux and without
 | | |
 | --- | --- |
 | Seen working | Moving things shown once and small lettering complete, in window pictures by day and at night. Menus and career start at 50 and 60 Hz, a daytime event won, a part bought and fitted, a night battle in the rain won, save and full restart, partial pressure on accelerator and brake |
-| Setup | From the finished Linux package with a real disc, also over setups of 0.1.0, 0.1.1 and 0.1.2 with their saves, and a start with each setting for RecompLauncher |
+| Setup | From the finished Linux package with a real disc, also over setups of 0.1.0 to 0.1.3 with their saves, and a start with each setting for RecompLauncher |
 | Not tested by hand | Screen, sound and films, a real controller. Nobody has played it by hand |
 | Not tested with a disc | A real Windows PC and a Mac. Under Wine the Windows program sets the game up from a real disc, and the files of 0.1.0 played the first minutes like the Linux ones |
 | Not seen | Courses other than Hakone, languages other than English, slower graphics cards |
@@ -50,6 +50,9 @@ player with a disc could help to find out.
 | Windows x64 | `KaidoRacer-Windows-x64.exe`, or `KaidoRacer-Easy-Setup-Windows-x64.zip` for RecompLauncher | nothing; the first start downloads the build tools |
 | Linux x64 | `KaidoRacer-Linux-x64.AppImage` or `.tar.gz` | Python 3.10+ and curl; the first start downloads the build tools if the system lacks them |
 | macOS 15 or later, Apple Silicon | `KaidoRacer-macOS-arm64.dmg` | Python 3.10+, Clang, CMake, Ninja, SDL2, for example `brew install cmake ninja sdl2` and Xcode's command line tools |
+
+The game needs a graphics card with Direct3D 12 or Vulkan, on a Mac with Metal. On Windows, Intel graphics of the 4th Core generation (2013, such as
+HD Graphics 4400) and older have neither. There the processor has to draw the picture, and that is too slow to play.
 
 The [packaging workflow](.github/workflows/packages.yml) builds these files. Start the file and choose your disc image. The first start
 builds the game, which took 11 minutes on four slow processor cores. Later starts go straight to the game; the first start of a new version
@@ -66,7 +69,15 @@ If something fails, the newest file in the folder `logs` says why. Memory card, 
 - **Choose 60 Hz.** On the game's first menu take "Test NTSC(60Hz)" and press Start within ten seconds. At 50 Hz the game itself runs about
   17% slow.
 - **F1**, or Select and Start together, opens the menu: quick saves, picture, resolution, keys, quit.
+- **Keys:** W accelerates, S brakes, A and D or the left and right arrow steer, Space is the handbrake, C changes the view, B looks back, Escape
+  pauses. In the menus the arrows move, Enter or W chooses, Backspace goes back. F1, Change keys changes them. If you changed a key in an
+  earlier version, all your keys stay as they were.
+- Most controllers are known by their model, also through the community's list. Any other joins when you press a button on it; if its buttons
+  are in the wrong places, F1, Change keys swaps them.
+- **Widescreen:** `--widescreen`, or Picture format in RecompLauncher (from 1.0.0), shows 16:9 with a third more to see at the sides. The race
+  display and the menus are stretched, because the game has them for 4:3 only. The default stays 4:3 as on the PS2.
 - `--controls racing-triggers` puts accelerator and brake on the triggers and leaves the buttons free.
+- **Resolution:** 2x or 3x under F1. 4x needs a strong graphics card.
 - `--help` lists every option.
 
 ## Developing (Linux x64)
@@ -92,7 +103,12 @@ For the Windows package see [docs/WINDOWS-PACKAGE.md](docs/WINDOWS-PACKAGE.md). 
 - [Kaido-Decomp-Racer](https://github.com/ShawnDarr96/Kaido-Decomp-Racer) by ShawnDarr96, a decompilation of the same edition. It has no
   licence, so only findings were used and no code: the checksums of the disc and the fixed time step of the car update.
 - The original ps2-native-recomp by exoteric33 (MIT up to 17 December 2026): the backend, and from a later revision
-  the `XGKICK` fix ae0af58a by ripsnort (`patches/vu-xgkick-delay.patch`).
+  the `XGKICK` fix ae0af58a (`patches/vu-xgkick-delay.patch`) and three speed-ups, 99c285a, 30b9aaf and 89ac149 (`patches/upstream-*.patch`),
+  all by ripsnort.
+- The places in memory for the 16:9 view come from the patch by val in [pcsx2_patches](https://github.com/PCSX2/pcsx2_patches) (commit
+  `57e7089511430020ad9a8b22c6d27a593057d50a`, taken on 27 December 2026). That project had no licence file on that day.
+- [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) at commit `70f82c2`, unchanged, under the
+  [zlib licence](third_party/gamecontrollerdb/LICENSE): the button layouts of controllers that SDL does not know.
 - The packaging, the player setup and most of `patches/` are shared with my other PS2 ports.
 
 The icon is the game's official cover art. It belongs to its owners, Genki and Konami, and is
