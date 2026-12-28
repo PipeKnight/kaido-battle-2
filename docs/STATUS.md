@@ -162,6 +162,22 @@ Its test needs no game data (`ninja ps2alarmtest`): 10,000 alarms set and cancel
 0.16 ms; with the patch 140 bytes and 0.0001 ms. This game gains nothing visible: a quick save after 9,000 pictures is as large as before, and all 194 pictures compared
 are identical (start of a race at 50 and 60 Hz, and from power-on into the race).
 
+**The sound comes back after its device was lost (after 1.0.1).** Up to 1.0.1 the game stays silent until its next start when the sound server is restarted, or when there is
+none at the start. `patches/sound-device-back.patch`, after a report and a correction by João Alano in moesuito/gt4-staticrecomp (commit 32001af, MIT; no code
+taken, that program does not use SDL for its sound). The game goes on by its clock, and a thread of its own opens the sound again. Its test needs no game data and no
+device (`ninja ps2sounddevicetest`). Seen in a race on Linux with a sound server of its own, whose streams were counted every second:
+
+| What happens to the sound server | Without the patch | With the patch |
+| --- | --- | --- |
+| Killed, a new one 5 s later | silent to the end (SDL2 on SDL3) | sound 1 to 2 s after the new one is there |
+| None at the start, one appears later | silent to the end (SDL2 on SDL3) | sound within 2 s |
+| Frozen for 5 s | not run here | goes on by itself |
+| Its device is removed, another is there | not run here | moves over at once |
+
+The runs with the patch were made with SDL 2.30 and with SDL 2.32 on SDL3 (sdl2-compat), which the setup installs where the system has none. SDL3 does not say that the default
+device is lost, so the first version of the patch did nothing there; the R: Racing Evolution port found that. The game itself ran the same in all runs: 8,600 pictures, the same
+number of cycles. Not tested: Windows, macOS, and real headphones that are switched off or unplugged.
+
 ## Speed
 
 A night battle in the rain on the version that became 0.1.1, measured on 25 December 2026 while nothing else ran on the server: 569 pictures a run, a

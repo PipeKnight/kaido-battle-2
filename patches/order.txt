@@ -113,3 +113,4 @@ driving-keys.patch
 vu1-prepare-programs.patch
 rate-after-load.patch
 alarm-cancel.patch
+sound-device-back.patch
