@@ -3,7 +3,7 @@
 ## Building with ps2nr
 
 This checkout uses [PipeKnight/ps2nr](https://github.com/PipeKnight/ps2nr)
-at `66b45270e204a3ab83f134ead6c286b1915c12f9`. Clone it beside this repository or set
+at `6bb7e2ad0ee9d89d39b0b1fae4d6713a93f8e8b1`. Clone it beside this repository or set
 `PIPEKNIGHT_PS2_SOURCE` to the checkout. Setup exports the game profile and verifies its
 SHA-256 offline. `patches/` records the original changes; the ps2nr profile replaces
 that patch series. The migration is still undergoing gameplay and platform checks.
