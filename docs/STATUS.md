@@ -1,4 +1,4 @@
-# Status, 27 December 2026
+# Status, 28 December 2026
 
 The current version is 1.0.0. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only.
 Buying a part, saving and reloading after a full restart work. **No person has played it.** Every result below comes from Linux, most of them without
@@ -172,13 +172,24 @@ covers partial, full and released triggers together with buttons. Nobody has dri
 
 ## Packages and player setup
 
-`tools/desktop.py` is what players start: it checks the disc, compiles the game, plays the first race unseen to prepare the vector programs,
+`tools/desktop.py` is what players start: it checks the disc, compiles the game, compiles the vector programs that it finds in the
+boot program, plays the first race unseen,
 and starts the game. `tools/package.py` makes the packages; they hold no game data. On Linux, with the unpacked package and my disc:
 
 - The package's own test passes: a made-up program runs at 50 Hz and in a window (SDL's dummy screen), and the controller test passes for
   the classic, racing trigger and wheel layouts.
-- The setup finishes in 11 minutes on four slow shared cores, uses 310 MB and prepares 49 vector programs.
-- A career up to the night battle needs 14 more programs. The game compiles those while playing, which can cost short stutters.
+- The setup finishes in 12 to 16 minutes on four slow shared cores, uses 310 MB and prepares 157 vector programs.
+- **No vector program is compiled while playing (after 1.0.0).** Up to 1.0.0 the setup prepared only the 49 programs of the first race. In a career
+  from a fresh setup the game then compiled 14 more: 1 in the day race, none in garage and shops, 1 on entering the parking area, 12 between the
+  challenge and the first seconds of the night battle. That can cost stutters on slow processors. The vector code lies unpacked in the boot program,
+  so `tools/vectors.py` now lists all 157 places where a program can start (all 62 recorded ones are among them) and the setup compiles them during
+  its unseen race. The same career then compiled none; its 57 pictures (every 500th) and its cycle count are the same as before. The step takes 171
+  seconds instead of 154 with four compile jobs, two runs of each in turns. Other courses and events were not driven; their programs come from the
+  same six modules. How much smoother it feels on a slow computer was not measured.
+- Checked against the interpreter in 500 pictures each of the day race and the night battle (34,600 and 58,800 sampled calls): registers and memory
+  the same in every compared call; in 184 and 957 calls the arithmetic flags differ that are left when a program has ended. The programs of 1.0.0 do
+  the same: with all of them compiled the night battle gives the same 957. A call that goes on into another program is not compared by this check.
+- If the vector programs cannot all be prepared, for example on a very slow computer, the setup now says so and goes on. Up to 1.0.0 it failed.
 - `tools/check_profile.py` plays the launcher's part: a wrong file is refused, the game starts with each of the seven setting choices, and
   the memory card and `keys.ini` are where the profile says.
 

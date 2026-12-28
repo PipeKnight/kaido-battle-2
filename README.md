@@ -95,7 +95,7 @@ For the Windows package see [docs/WINDOWS-PACKAGE.md](docs/WINDOWS-PACKAGE.md). 
   `57e7089511430020ad9a8b22c6d27a593057d50a`, taken on 27 December 2026). That project had no licence file on that day.
 - [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) at commit `70f82c2`, unchanged, under the
   [zlib licence](third_party/gamecontrollerdb/LICENSE): the button layouts of controllers that SDL does not know.
-- The packaging, the player setup and most of `patches/` are shared with my other PS2 ports.
+- The packaging, the player setup, `tools/vectors.py` and most of `patches/` are shared with my other PS2 ports.
 
 The icon is the game's official cover art. It belongs to its owners, Genki and Konami, and is
 [not covered by the MIT licence](packaging/ICON.md).
