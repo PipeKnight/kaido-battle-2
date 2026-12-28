@@ -75,6 +75,20 @@ class Discs(unittest.TestCase):
             disc.identify(short)
         short.file.close()
 
+    def test_a_cut_image_is_refused_and_a_trimmed_one_is_not(self):
+        whole = sectors()
+        whole[18] = (whole[18].rstrip(b"\0") + record(b"FILM.DAT;1", 21, 5000)).ljust(2048, b"\0")
+        whole += [b"\x01" * 2048] * 3
+        for name, data, before, after in (("whole.iso", whole, 0, 0), ("whole.bin", whole, 24, 280), ("padded.iso", whole + [bytes(2048)] * 9, 0, 0)):
+            source = disc.Disc(self.image(name, data, before, after))
+            self.assertEqual(disc.identify(source)[0], "SLES-53191")
+            source.file.close()
+        for name, data, before, after in (("cut.iso", whole[:-1], 0, 0), ("cut.bin", whole[:-1], 24, 280)):
+            source = disc.Disc(self.image(name, data, before, after))
+            with self.assertRaisesRegex(ValueError, "incomplete.*FILM.DAT"):
+                disc.identify(source)
+            source.file.close()
+
 
 class Program(unittest.TestCase):
     def test_another_version_is_not_refused_and_gets_no_entries(self):

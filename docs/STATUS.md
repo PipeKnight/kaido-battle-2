@@ -17,6 +17,9 @@ The image matches the CRC in its archive. Image and boot program also match the 
 [Kaido-Decomp-Racer](https://github.com/ShawnDarr96/Kaido-Decomp-Racer) publishes for this edition.
 The packaged disc check accepts this image. It refuses seven other PS2 games (SLES-51302, SLPM-65268, SLPM-65897, PBPX-95201, SLUS-21449,
 SLPS-20185, SCES-51684) and names the serial it found; a file of zeros is refused because it holds no disc file system.
+An image that ends before the last of the game's files is refused with a clear message (after a finding by João Alano in moesuito/gt4-staticrecomp,
+commit 516e58a; no code taken). Without that the game starts and then waits for ever for the first film or course behind the cut. My disc and its
+padded and raw forms are accepted, copies of it that lack the last 256 MB or more than 1 GB are refused.
 **Japan (SLPM-65514): untested, no disc.** `inspect_disc.py` accepts its ID by design only.
 
 ## Translation

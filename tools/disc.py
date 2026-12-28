@@ -79,7 +79,17 @@ def identify(disc):
     if elf[:4] != b"\x7fELF":
         raise ValueError(f"{program} is not an ELF program")
     fields = {k.upper(): v for k, v in re.findall(r"^\s*(\w+)\s*=\s*(\S+)", cnf, re.M)}
+    complete(disc)
     return serial, program, elf, fields
+
+
+def complete(disc):
+    """A copy that was cut off still starts, and the game waits for ever for the first film or course behind its end. The size that the disc states is
+    no measure: a good copy may leave out the empty sectors at its end."""
+    here, needed, name = disc.size // disc.stride, *max(((start + (size + 2047) // 2048), name) for name, (start, size) in disc.files.items() if size)
+    if needed > here:
+        raise ValueError(f"This disc image is incomplete: it ends after {here * 2048 / 1e6:.0f} MB, but {name} reaches to {needed * 2048 / 1e6:.0f} MB. "
+                         "Copy the disc or the image again")
 
 
 def prepare(disc, game, path, image=None):
