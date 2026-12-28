@@ -257,7 +257,8 @@ def entries(elf):
 
 
 def runner_command(slot, info, image):
-    return [str(slot / RUNNER), str(slot / "game" / info["program"]), "--disc", str(image), info["video"]]
+    """Without --pal or --ntsc, which would hold the speed whatever the player chooses on the 50/60 Hz menu: the game sets its own video mode."""
+    return [str(slot / RUNNER), str(slot / "game" / info["program"]), "--disc", str(image)]
 
 
 def slot_for(base, elf):
@@ -283,7 +284,7 @@ def setup(args):
     if sys.platform == "linux":
         linux_tools.use(base)
     slot, compiler = slot_for(base, elf)
-    info = {"program": program, "video": discs.EDITIONS[serial]}
+    info = {"program": program}
     image = args.disc
     if source.stride != 2048:  # raw CD sectors: kept once as a plain image, whatever the build
         image = base / f"{serial}-{hashlib.sha256(source.volume + elf).hexdigest()[:12]}.iso"

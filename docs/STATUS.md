@@ -55,6 +55,18 @@ the mode through the career start into Turbo Festa, and the car drives (software
 runs 4.91 million cycles per frame there against 5.90 million in 50 Hz mode, which is 60 frames a second. With the fixed step of 1/60 s the
 game therefore plays at its intended speed only in this mode. The night battle has not been tried in it.
 
+**60 Hz had no effect in the packages up to 1.0.0.** The measurement above used the runner without its option `--pal`. The setup and the start of
+the packages passed that option, and it holds the runner at 50 pictures a second whatever video mode the game sets. So the game took the choice,
+showed the 60 Hz picture and went on 17% slow. Now neither `--pal` nor `--ntsc` is passed, and the game's own video mode sets the rate. With the
+players' command: 60 Hz chosen, 4.915 million cycles for every picture from the choice into the race
+(1.0.0: 5.898); 50 Hz chosen, 5.898 million as before. The game asks for 60 Hz twice at the start, then for 50 Hz, whatever the player does, so only
+its last request counts. These are all requests from power-on into the first race, by picture: 60 Hz chosen, 0: 60, 17: 60, 21: 50, 263: 60;
+"Start Game" without a choice, 0: 60, 17: 60, 21: 50. The same without any button, and with a choice of the language only. "Test NTSC(60Hz)" that
+nobody confirms goes back to 50 Hz after ten seconds.
+A quick save holds the rate too, and those of 1.0.0 hold 50 in both modes. `patches/rate-after-load.patch` takes the rate from the video mode that
+the save also holds: a save made with 60 Hz chosen ran at 5.898 million cycles
+before the patch and runs at 4.915 million with it, one made at 50 Hz stays at 5.898. Its test needs no game data: `ninja ps2stateratetest`.
+
 ## Fixed: trees stretched over the road
 
 The vector programs write the last vertex of a strip in the instruction after `XGKICK`. The backend read the packet too early and

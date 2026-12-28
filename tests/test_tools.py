@@ -93,6 +93,11 @@ class Program(unittest.TestCase):
                 (slot / "game/entries.txt").write_text(text)
                 self.assertEqual(desktop.environment(slot, "clang++")["PS2_EE_LIVE"], live)
 
+    def test_the_game_chooses_between_50_and_60_hz(self):
+        """--pal held 50 pictures a second after "Test NTSC(60Hz)" too."""
+        command = desktop.runner_command(Path("slot"), {"program": "SLES_531.91"}, "disc.iso")
+        self.assertFalse({"--pal", "--ntsc"} & set(command))
+
 
 class Player(unittest.TestCase):
     def test_every_packaged_script_starts_with_an_isolated_python(self):

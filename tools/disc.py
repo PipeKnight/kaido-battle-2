@@ -9,8 +9,7 @@ from pathlib import Path
 import re
 import struct
 
-# Serial of each known edition -> video option for the runner.
-EDITIONS = {"SLES-53191": "--pal"}
+EDITIONS = ("SLES-53191",)
 # (stride, user data offset) in the order they are tried.
 LAYOUTS = ((2048, 0), (2352, 24), (2352, 16), (2336, 8), (2448, 24))
 
@@ -100,7 +99,7 @@ def prepare(disc, game, path, image=None):
                     raise ValueError(f"Image truncated at sector {lba} of {disc.blocks}")
                 out.write(data)
         part.replace(image)
-    info = {"serial": serial, "program": program, "video": EDITIONS[serial],
+    info = {"serial": serial, "program": program,
             "system_cnf": fields, "elf_sha256": hashlib.sha256(elf).hexdigest(), "elf_size": len(elf),
             "sector_layout": [disc.stride, disc.offset], "volume_sectors": disc.blocks,
             "image_sectors": disc.size / disc.stride, "files": len(disc.files), "image": str(image)}
