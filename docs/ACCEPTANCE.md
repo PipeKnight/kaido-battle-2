@@ -15,7 +15,8 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] Save, full restart and reload: upgrade, money and result preserved
 - [ ] Movies, music, engine and effects in sync
 - [x] Speed above 50 frames a second in one night battle (limits in STATUS.md)
-- [ ] Speed in the 60 Hz mode and in a real window
+- [x] 60 Hz mode: the race aims at 60 pictures a second, and the pacing holds 60 and 50 against the system clock within 1% (a made-up program, STATUS.md)
+- [ ] A race in a window timed at full speed
 - [x] 60 Hz mode from a cold boot into the first race
 - [x] Analog pressure: partial and full accelerator and brake measured in the game
 - [ ] Classic pad, racing triggers and wheel with real devices
@@ -29,8 +30,9 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] Update from 0.1.1 to 0.1.2 on Linux: card, keys and quick saves stay, a career and a quick save of 0.1.1 load
 - [x] Update from 0.1.2 to 0.1.3 on Linux: card, keys and quick saves stay, a career and a quick save load
 - [x] Update from 0.1.3 to 1.0.0 on Linux: card and quick saves stay, a career and a quick save load, untouched keys become the new ones
-- [x] Update from 1.0.0 to a package built for 1.0.1 on Linux: card, keys and quick saves stay; the career and quick saves load at 50 and 60 Hz
+- [x] Update from 1.0.0 to 1.0.1 on Linux, finished files: card, keys and quick saves stay, the career loads; quick saves of 1.0.0 run at 50 and 60 Hz
 - [x] The finished EXE of 1.0.0 under Wine: accepts the disc, refuses others, begins the setup
+- [x] The finished EXE of 1.0.1 under Wine: accepts the disc, refuses others and a cut copy, begins the setup
 - [x] Moving things shown once, lettering complete: window pictures by day and at night in Hakone
 - [ ] The same watched in motion on a screen
 - [x] 16:9 view: nothing missing at the edges in one race by day and one at night (Hakone, two cameras)

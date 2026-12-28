@@ -73,6 +73,12 @@ accelerates, Square brakes. For analog triggers, launch with `--controls racing-
 
 - **50 and 60 Hz,** with the new version's own start command and my disc, from power-on into the first race. At 60 Hz the game makes 60 pictures in a
   second of its own time, at 50 Hz 50. That holds too if you choose nothing, or if you try 60 Hz and don't confirm it: then it stays at 50.
+- **The finished files of this version:** the update and the disc check below ran again with them.
+- **The clock,** in three parts, because my server is too busy to hold full speed in a race. In the pictures, one second of the start countdown takes
+  60 pictures in both modes, so at 50 Hz it lasts 1.2 real seconds; that is the game's own doing. In the race this version aims at 60 pictures a second
+  with 60 Hz chosen, where 1.0.0 aimed at 50, and at 50 with 50 Hz. And measured over 28 real seconds, it made 60.6 and 50.5 pictures a second. That was
+  a tiny test program in place of the game, without sound; the speed may differ by up to 1% to follow the sound. **Nobody has timed a race in a window
+  at full speed.**
 - **An update over 1.0.0:** memory card, keys, remembered disc and quick saves stayed as they were. A career saved with 1.0.0 loads with either
   choice, and so do quick saves that 1.0.0 made before a race, each at its own speed.
 - **The disc check:** it accepts my disc and refuses copies of it that end too early.

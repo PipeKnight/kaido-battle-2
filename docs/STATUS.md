@@ -72,8 +72,33 @@ before the patch and runs at 4.915 million with it, one made at 50 Hz stays at 5
 
 In the window of a package built for 1.0.1, updated over a home of 1.0.0, quick saves that the program of 1.0.0 had made shortly before a race loaded
 with F8: 4.91 million cycles a picture for the one with 60 Hz chosen, 5.89 million for the one at 50 Hz. The start countdown shows thousandths of a
-second and goes down by 1/60 s with every picture. The computer was busy and reached only 20 to 30 pictures a second, so this says nothing about
-real time. The game asks for the mode at every start, also with a memory card.
+second and goes down by 1/60 s with every picture.
+The game asks for the mode at every start, also with a memory card.
+
+**The clock of 1.0.1, in three parts,** because the test computer (load 55 to 80 on 20 threads) never held full speed in a race: 22 to 33 pictures a second in a
+window, 10 to 20 without drawing.
+
+| Part | Result |
+| --- | --- |
+| Start countdown against pictures, runner built from the finished files, both quick saves of 1.0.0 | 60 pictures for a counted second in both modes. 60 Hz: 2.900 in picture 8,500, 1.900 in 8,560. 50 Hz: 2.950 in 7,110, 1.950 in 7,170. So a counted second lasts 1.2 real seconds at 50 Hz, as the fixed step says |
+| Target in the race, from the window title of the packages | Save made with 60 Hz chosen: 60 in 1.0.1, 50 in 1.0.0. Save made at 50 Hz: 50 in 1.0.1 |
+| Pacing against the system clock, same runner, 27.7 s each without a slow second | 60.59 and 50.50 pictures a second. Control: the runner of 1.0.0 with its `--pal` made 50.40 at 60 Hz |
+
+In the last part a made-up program stood in for the game. It sets the video mode, shows black and sleeps. The game and this program take the same way: their
+video mode request sets the rate (`runtime/src/hw.cpp`), and the one pacing routine (`pace()` in `host/window.cpp`) reads it. That routine may run up to 1%
+faster or slower to follow the sound; without any sound it runs 1% fast, and that is what the figures show. Nobody has timed a race in a window at full speed.
+
+## The finished files of 1.0.1
+
+Built from commit 2cd9de9 (workflow run 52350857562), checked on Linux with the disc:
+
+- Checksums, tarball and launcher profile agree; patches and tools are those of the commit.
+- Update over a home of 1.0.0: 17 minutes on a busy computer, 157 vector programs prepared, the old build removed. Memory card, keys, remembered disc and three
+  quick saves unchanged; the saved career shows the same five pictures. Every launcher setting starts.
+- A first setup in a folder with spaces and special characters: 31 of 31 pictures identical. In the window only its language menu was looked at.
+- In a window on an NVIDIA card: a race by day at 4:3 and 16:9.
+- The EXE under Wine accepts the disc, also with raw sectors, refuses two other games, a file of zeros and a copy cut to 1,258 MB, and begins the setup.
+- Not run: the macOS files, and the choice of 50 or 60 Hz from power-on, which was tested before with the same code.
 
 ## Fixed: trees stretched over the road
 
