@@ -1,6 +1,6 @@
 # Status, 28 December 2026
 
-The current version is 1.0.0. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only.
+The current version is 1.0.1. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only.
 Buying a part, saving and reloading after a full restart work. **No person has played it.** Every result below comes from Linux, most of them without
 a window, on SLES-53191.
 
@@ -69,6 +69,11 @@ nobody confirms goes back to 50 Hz after ten seconds.
 A quick save holds the rate too, and those of 1.0.0 hold 50 in both modes. `patches/rate-after-load.patch` takes the rate from the video mode that
 the save also holds: a save made with 60 Hz chosen ran at 5.898 million cycles
 before the patch and runs at 4.915 million with it, one made at 50 Hz stays at 5.898. Its test needs no game data: `ninja ps2stateratetest`.
+
+In the window of a package built for 1.0.1, updated over a home of 1.0.0, quick saves that the program of 1.0.0 had made shortly before a race loaded
+with F8: 4.91 million cycles a picture for the one with 60 Hz chosen, 5.89 million for the one at 50 Hz. The start countdown shows thousandths of a
+second and goes down by 1/60 s with every picture. The computer was busy and reached only 20 to 30 pictures a second, so this says nothing about
+real time. The game asks for the mode at every start, also with a memory card.
 
 ## Fixed: trees stretched over the road
 

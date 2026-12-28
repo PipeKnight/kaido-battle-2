@@ -1,6 +1,6 @@
 # Acceptance
 
-The current version is 1.0.0. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
+The current version is 1.0.1. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
 
 Every item is open until STATUS.md names the evidence. Track Japan and Europe separately.
 A test by hand is welcome, but not needed for the first release.
@@ -29,6 +29,7 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] Update from 0.1.1 to 0.1.2 on Linux: card, keys and quick saves stay, a career and a quick save of 0.1.1 load
 - [x] Update from 0.1.2 to 0.1.3 on Linux: card, keys and quick saves stay, a career and a quick save load
 - [x] Update from 0.1.3 to 1.0.0 on Linux: card and quick saves stay, a career and a quick save load, untouched keys become the new ones
+- [x] Update from 1.0.0 to a package built for 1.0.1 on Linux: card, keys and quick saves stay; the career and quick saves load at 50 and 60 Hz
 - [x] The finished EXE of 1.0.0 under Wine: accepts the disc, refuses others, begins the setup
 - [x] Moving things shown once, lettering complete: window pictures by day and at night in Hakone
 - [ ] The same watched in motion on a screen
