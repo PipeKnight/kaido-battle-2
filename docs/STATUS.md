@@ -224,6 +224,9 @@ and starts the game. `tools/package.py` makes the packages; they hold no game da
 - The package's own test passes: a made-up program runs at 50 Hz and in a window (SDL's dummy screen), and the controller test passes for
   the classic, racing trigger and wheel layouts.
 - The setup finishes in 12 to 16 minutes on four slow shared cores, uses 310 MB and prepares 157 vector programs.
+- The check of the vector programs at the end of the setup compares the programs made with those the next start loads (after 1.0.1, from my Battle Gear 3 port,
+  62633fa). It used to count the places asked for, and would have reported a failure where the generator makes no program at one of them. This game has no
+  such place: 157 asked, 157 made.
 - **No vector program is compiled while playing (after 1.0.0).** Up to 1.0.0 the setup prepared only the 49 programs of the first race. In a career
   from a fresh setup the game then compiled 14 more: 1 in the day race, none in garage and shops, 1 on entering the parking area, 12 between the
   challenge and the first seconds of the night battle. That can cost stutters on slow processors. The vector code lies unpacked in the boot program,
