@@ -186,7 +186,11 @@ pictures are identical, the guest runs 83 cycles shorter over 8,801 frames. The 
 - A second start while the game runs ends at once with "The game is already running" and code 3, also with `--prepare`; before, it waited for the lock of the setup, on
   Windows up to 30 minutes. A second start during a setup still waits, and says so. The refusal comes from the TOCA Race Driver projects (8f30352).
 - When the setup is ended by force, its compilers end too on Linux and macOS (`tools/together.py`, from the WRC project, e7a758f). On Windows, ending only the EXE is not covered.
-- Here only the tests with small programs ran, on Linux. Battle Gear 3 tried all three with its real game on Linux, and the locks on Windows 11.
+- With the real game on Linux: a second start ends after about two seconds with code 3 (also with `--prepare`), where 1.0.2 waits without a word; the first game goes on. The setup
+  was never silent for more than 16 seconds. Closing the setup by force ran only with small programs here. Battle Gear 3 tried it with its real game, and the locks on Windows 11.
+- The line with which the translator ends has to leave `tools/build.py` at once. Held back until the end, it left the display at "Building the translator" and 4 % while the game
+  compiled; the check of the finished files showed that before the release.
+- `tools/probe.py` names the prepared program since then. Without a name the runner takes the program from the disc, whose empty words mean "start in 60 Hz".
 
 **No sound driver.** 0.1.1 does not start when SDL finds no usable sound driver, for example with an `SDL_AUDIODRIVER` setting it does not know. With
 `patches/sound-driver.patch`, from my Battle Gear 3 port, it starts without sound and says so in the log.

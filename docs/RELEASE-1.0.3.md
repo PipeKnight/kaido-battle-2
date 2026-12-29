@@ -70,17 +70,20 @@ accelerates, Square brakes. For analog triggers, launch with `--controls racing-
 
 **Nobody has played it by hand yet.** I tested with programs that press the buttons, on Linux.
 
-- **Start in 60 Hz:** switched on, the game goes from power-on through the career start into its first event at 60 Hz. Switched off, the first menu offers both as
-  before. The line in the F1 menu keeps its choice for the next start.
+- **Start in 60 Hz:** switched on, the game goes from power-on through the career start into its first event at 60 Hz, and a recorded drive wins it with 6,370 points, as
+  it does with 60 Hz chosen in the game's own menu. Switched off, the first menu offers both as before. The line in the F1 menu keeps its choice for the next start.
 - **50 against 60 Hz:** a recorded drive wins the first event with the same 6,370 points in both, and a night battle takes the same time on the race
   clock. Careers saved in one mode load in the other. In the first 87 seconds the sound has the same
   pitch and length, and the opening film stays within a third of a second of its sound.
 - **The vector programs:** a night battle and a daytime event from power-on to the result, with the same timing and sound as before.
 - **The returning sound:** on Linux, with sound servers that were ended, frozen or started late during a race. Not with real headphones, and not on Windows or macOS.
-- **A second start** and the new setup lines: with small programs in place of the game, on Linux. With the real game both were tried in my Battle Gear 3 port.
+- **A second start** while the game runs is refused in about two seconds, with the real game on Linux. The first game goes on, and the next start after it works.
+- **An update over 1.0.2:** memory card, keys, remembered disc and quick saves stayed as they were. A quick save and a career of 1.0.2 load.
+- **All launcher settings:** the game starts with each of them.
+- **Part of a night battle against a rival:** the same timing and sound as with 1.0.2; at most 518 of 286,720 pixels in a picture look clearly different.
 - **The start on Windows,** with 1.0.2, on two versions of Windows Server and with a made-up program in place of the game: usable however it is started. I have not started
   the game itself from RecompLauncher on a Windows PC.
-- **A night battle against a rival** with 1.0.2, a career saved and loaded, and the update from 1.0.1, which kept memory card, keys, remembered disc and quick saves.
+- **A whole night battle against a rival** and a new save in the game's own menu, with 1.0.2.
 - **50 and 60 Hz,** with 1.0.1: from power-on into the first race the game makes 60 pictures in a second of its own time at 60 Hz and 50 at 50 Hz. **Nobody has timed a race in a
   window at full speed.**
 - **The disc check:** it accepts my disc and refuses copies of it that end too early.
