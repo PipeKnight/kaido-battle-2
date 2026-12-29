@@ -161,6 +161,7 @@ class Launcher {
             Console.WriteLine("  [--data-dir DIR] [--setup-dir DIR] [--jobs N] [--cpu auto|avx2|sse4.1|sse2] [--frames N] [--no-card]");
             Console.WriteLine("  [--controls classic|racing-triggers|wheel]");
             Console.WriteLine("  [--fullscreen] [--size WIDTHxHEIGHT] [--widescreen] [--scale auto|1|2|3|4|low-spec] [--vsync on|off]");
+            Console.WriteLine("  [--start-60hz on|off]");
             Console.WriteLine("  [--api auto|dx12|vulkan|software] [--presentation standard|sdl]");
             return 0;
         }
@@ -228,7 +229,8 @@ class Launcher {
             Environment.SetEnvironmentVariable("CXX", "clang++");
             args.InsertRange(0, new[] {"-I", "-B", Path.Combine(tmp, @"tools\desktop.py")});
             int code = Run(python, args, quiet);
-            if (code != 0 && interactive) MessageBox.Show("Kaido Racer stopped with an error. The console window and the logs folder in\n" +
+            if (code == 3 && interactive) MessageBox.Show("The game is already running. Close it before you start it again.", Title);
+            else if (code != 0 && interactive) MessageBox.Show("Kaido Racer stopped with an error. The console window and the logs folder in\n" +
                 data + "\nsay why.", Title);
             return code;
         } catch (Exception e) {

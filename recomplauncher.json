@@ -97,6 +97,17 @@
         {"label": "Classic", "args": ["--controls", "classic"]},
         {"label": "Racing triggers", "args": ["--controls", "racing-triggers"]}
       ]
+    },
+    {
+      "id": "start-60hz",
+      "label": "Start in 60 Hz",
+      "help": "The European version runs 17 % slower than intended at 50 Hz. On starts it in 60 Hz and skips the choice in the game's first menu. 60 Hz means a fifth more pictures a second; if the game gets slow, choose a lower internal resolution.",
+      "in": "args",
+      "choices": [
+        {"label": "As set in the game's F1 menu (off at first)", "args": []},
+        {"label": "Off, choose in the game's first menu", "args": ["--start-60hz", "off"]},
+        {"label": "On", "args": ["--start-60hz", "on"]}
+      ]
     }
   ],
   "saves": [

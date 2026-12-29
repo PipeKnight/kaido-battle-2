@@ -27,7 +27,7 @@ APP_ID = "io.github.PipeKnight.KaidoRacer"
 PROFILE = ROOT / "recomplauncher.json"
 PACKAGING = ROOT / "packaging"
 FOLDERS = ("cmake", "runtime", "recomp", "host", "tests")  # of the runtime
-TOOLS = ("backend.py", "build.py", "desktop.py", "disc.py", "linux_tools.py", "linux-sdk.explicit", "together.py", "vectors.py", "view.py", "entries.txt")
+TOOLS = ("backend.py", "build.py", "desktop.py", "disc.py", "linux_tools.py", "linux-sdk.explicit", "sixty.py", "together.py", "vectors.py", "view.py", "entries.txt")
 LISTS = tuple(f"third_party/gamecontrollerdb/{name}" for name in ("gamecontrollerdb.txt", "LICENSE", "COMMIT"))
 
 
@@ -102,7 +102,7 @@ def smoke(program, temp):
     if version != f"{TITLE} Recomp {VERSION}":
         raise RuntimeError(f"Unexpected version: {version}")
     options = subprocess.check_output([program, "--help"])
-    for flag in (b"--prepare", b"--direct", b"--controls", b"--scale", b"--vsync", b"--widescreen"):
+    for flag in (b"--prepare", b"--direct", b"--controls", b"--scale", b"--vsync", b"--widescreen", b"--start-60hz"):
         if flag not in options:
             raise RuntimeError(f"{flag.decode()} is missing from the help of {program.name}")
     wrong = temp / "not a disc [test].iso"
