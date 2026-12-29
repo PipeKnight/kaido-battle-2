@@ -196,10 +196,20 @@ result are gone. Three are later changes of ps2-native-recomp by exoteric33 and 
 - Against the exact interpreter, 40 pictures of four races: a third fewer pixels differ than before, and 2,334 instead of 4,146 differ clearly.
 - After the update the setup compiles all vector programs again. The package check runs the two tests of the new arithmetic; so far they ran on Linux only.
 
-**Start from a launcher on Windows (after 1.0.1).** A launcher without a console can hand on a number that is no usable input. Python copies the input for every program
-whose output it redirects, and Windows answers "[WinError 50] The request is not supported": the setup is complete, but the game does not start. A player reported it for two of my
-other ports. Now every such start names an empty input. The test gives the real start function such a number. It runs on Windows only; another test checks the
-source of all packaged tools for starts that forget it.
+**The game did not start on Windows: "[WinError 50] The request is not supported" (after 1.0.1).** RecompLauncher starts the finished game with `--direct`. The EXE then
+closes its own empty console, but the number of that console's input stayed behind and went on to Python. Python copies the input for every program whose output it
+redirects, and Windows refuses a number that no longer belongs to an input. A player reported it for two of my other ports; the setup had finished there. Now the EXE hands on an empty input, and every
+start in the tools names one as well. On GitHub's Windows Server 2022 and 2025, without game data:
+
+| How the EXE is started | Input that Python gets from the EXE of 1.0.1 | Now |
+| --- | --- | --- |
+| Start of the game, nothing redirected, a console of its own | cannot be copied, error 50 | usable |
+| Setup, nothing redirected, a console of its own | usable | usable |
+| Start of the game or setup, with an input number that belongs to nothing | cannot be copied, error 6 | usable |
+
+The four kinds of start in the tools (version of the compiler, choice of the processor, parts of the setup, the game) all fail with error 50 in the old tools and all work in the new ones when the
+input is such a number. Both tests run with every build of the packages. A double-click does not close the console and was not affected by the first case. The real launcher
+was not run on Windows.
 
 ## Speed
 
