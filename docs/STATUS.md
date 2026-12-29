@@ -88,6 +88,22 @@ In the last part a made-up program stood in for the game. It sets the video mode
 video mode request sets the rate (`runtime/src/hw.cpp`), and the one pacing routine (`pace()` in `host/window.cpp`) reads it. That routine may run up to 1%
 faster or slower to follow the sound; without any sound it runs 1% fast, and that is what the figures show. Nobody has timed a race in a window at full speed.
 
+## The finished files of 1.0.2
+
+Built from commit 2620eb3 (workflow run 52467896015), checked on Linux with the disc:
+
+- Checksums, tarball and launcher profile agree; patches and tools are those of the commit.
+- On GitHub's Windows the program of the package hands on a usable input in all four kinds of start.
+- The night battle against Compact Giant from a cold boot to the result, 28,501 pictures long, side by side with 1.0.1: won in 50.562 s, 114 of 114 pictures, the
+  sound and the number of cycles are identical.
+- A career saved through END GAME and loaded after a new start: 39 and 57 pictures identical with 1.0.1, and both wrote the same card. The saved car, money and day are there.
+- Update over a home of 1.0.1: 23 minutes on a busy computer, 157 vector programs prepared, the old build removed. Memory card, keys, remembered disc and three quick saves
+  unchanged; the saved career shows the same five pictures. Every launcher setting starts.
+- A first setup in a folder with spaces and special characters: 31 of 31 pictures identical.
+- In a window on an NVIDIA card: F8 loads an older quick save, and a race by day at 4:3 and 16:9. The computer was too busy for full speed.
+- The EXE under Wine accepts the disc, also with raw sectors, refuses two other games, a file of zeros and a cut copy, and begins the setup.
+- Not run: the macOS files, and the game itself started from RecompLauncher on a Windows PC.
+
 ## The finished files of 1.0.1
 
 Built from commit 2cd9de9 (workflow run 52350857562), checked on Linux with the disc:
