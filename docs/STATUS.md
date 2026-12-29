@@ -196,6 +196,11 @@ result are gone. Three are later changes of ps2-native-recomp by exoteric33 and 
 - Against the exact interpreter, 40 pictures of four races: a third fewer pixels differ than before, and 2,334 instead of 4,146 differ clearly.
 - After the update the setup compiles all vector programs again. The package check runs the two tests of the new arithmetic; so far they ran on Linux only.
 
+**Start from a launcher on Windows (after 1.0.1).** A launcher without a console can hand on a number that is no usable input. Python copies the input for every program
+whose output it redirects, and Windows answers "[WinError 50] The request is not supported": the setup is complete, but the game does not start. A player reported it for two of my
+other ports. Now every such start names an empty input. The test gives the real start function such a number. It runs on Windows only; another test checks the
+source of all packaged tools for starts that forget it.
+
 ## Speed
 
 A night battle in the rain on the version that became 0.1.1, measured on 25 December 2026 while nothing else ran on the server: 569 pictures a run, a
