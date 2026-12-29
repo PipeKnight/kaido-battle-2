@@ -4,7 +4,7 @@ An independent port of Genki's 2004 mountain racer for PlayStation 2. It compile
 it in a window. It works with the European disc `SLES-53191` only; version 1.02 is the one I tested.
 The original title is 街道バトル2 CHAIN REACTION (Kaidō Battle 2: Chain Reaction).
 
-The current version is [1.0.1](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v1.0.1). From this version on the 60 Hz choice has an effect.
+The current version is [1.0.2](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v1.0.2). It fixes an error at the start on Windows.
 The number is no promise: nobody has played it by hand yet.
 
 No game data is included. You need an image of your own disc. The only game art here is the icon.

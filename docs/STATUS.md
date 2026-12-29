@@ -1,6 +1,6 @@
-# Status, 28 December 2026
+# Status, 29 December 2026
 
-The current version is 1.0.1. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only.
+The current version is 1.0.2. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only.
 Buying a part, saving and reloading after a full restart work. **No person has played it.** Every result below comes from Linux, most of them without
 a window, on SLES-53191.
 
@@ -156,13 +156,13 @@ the same. A day and a night race at 1x and 2x with uploads slowed on purpose: 48
 only the textures slowed, one of four did; the others are so short that they stayed below the limit. How fast this game runs after a changeover was
 not measured. The patch's own test (`ps2uploadtest`) is part of the package check.
 
-**Cancelled alarms (after 1.0.1).** `patches/alarm-cancel.patch`, in the common form of my R: Racing Evolution port (`8d5850f`), after a finding by João Alano in
+**Cancelled alarms (from 1.0.2).** `patches/alarm-cancel.patch`, in the common form of my R: Racing Evolution port (`8d5850f`), after a finding by João Alano in
 moesuito/gt4-staticrecomp (commit 3254ddb, MIT; the correction there is his too). The runtime kept every cancelled alarm of the PS2's I/O processor for ever.
 Its test needs no game data (`ninja ps2alarmtest`): 10,000 alarms set and cancelled left 202,160 bytes in a quick save and made the call slower from 0.012 to
 0.16 ms; with the patch 140 bytes and 0.0001 ms. This game gains nothing visible: a quick save after 9,000 pictures is as large as before, and all 194 pictures compared
 are identical (start of a race at 50 and 60 Hz, and from power-on into the race).
 
-**The sound comes back after its device was lost (after 1.0.1).** Up to 1.0.1 the game stays silent until its next start when the sound server is restarted, or when there is
+**The sound comes back after its device was lost (from 1.0.2).** Up to 1.0.1 the game stays silent until its next start when the sound server is restarted, or when there is
 none at the start. `patches/sound-device-back.patch`, after a report and a correction by João Alano in moesuito/gt4-staticrecomp (commit 32001af, MIT; no code
 taken, that program does not use SDL for its sound). The game goes on by its clock, and a thread of its own opens the sound again. Its test needs no game data and no
 device (`ninja ps2sounddevicetest`). Seen in a race on Linux with a sound server of its own, whose streams were counted every second:
@@ -178,7 +178,7 @@ The runs with the patch were made with SDL 2.30 and with SDL 2.32 on SDL3 (sdl2-
 device is lost, so the first version of the patch did nothing there; the R: Racing Evolution port found that. The game itself ran the same in all runs: 8,600 pictures, the same
 number of cycles. Not tested: Windows, macOS, and real headphones that are switched off or unplugged.
 
-**The game did not start on Windows: "[WinError 50] The request is not supported" (after 1.0.1).** RecompLauncher starts the finished game with `--direct`. The EXE then
+**The game did not start on Windows: "[WinError 50] The request is not supported" (from 1.0.2).** RecompLauncher starts the finished game with `--direct`. The EXE then
 closes its own empty console, but the number of that console's input stayed behind and went on to Python. Python copies the input for every program whose output it
 redirects, and Windows refuses a number that no longer belongs to an input. A player reported it for two of my other ports; the setup had finished there. Now the EXE hands on an empty input, and every
 start in the tools names one as well. On GitHub's Windows Server 2022 and 2025, without game data:
@@ -261,7 +261,7 @@ and starts the game. `tools/package.py` makes the packages; they hold no game da
 - The package's own test passes: a made-up program runs at 50 Hz and in a window (SDL's dummy screen), and the controller test passes for
   the classic, racing trigger and wheel layouts.
 - The setup finishes in 12 to 16 minutes on four slow shared cores, uses 310 MB and prepares 157 vector programs.
-- The check of the vector programs at the end of the setup compares the programs made with those the next start loads (after 1.0.1, from my Battle Gear 3 port,
+- The check of the vector programs at the end of the setup compares the programs made with those the next start loads (from 1.0.2, from my Battle Gear 3 port,
   62633fa). It used to count the places asked for, and would have reported a failure where the generator makes no program at one of them. This game has no
   such place: 157 asked, 157 made.
 - **No vector program is compiled while playing (after 1.0.0).** Up to 1.0.0 the setup prepared only the 49 programs of the first race. In a career

@@ -1,6 +1,6 @@
 # Acceptance
 
-The current version is 1.0.1. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
+The current version is 1.0.2. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
 
 Every item is open until STATUS.md names the evidence. Track Japan and Europe separately.
 A test by hand is welcome, but not needed for the first release.
