@@ -89,6 +89,21 @@ The game asks for the mode at every start, also with a memory card.
 Fades and sparks also go by pictures, so at 50 Hz they are slow like the rest. Not tried at 60 Hz: ghosts and replays made in the other mode, rumble, the ending, other courses.
 Engine and music overlap in a race, so its sound was compared only roughly: the music keeps its tempo.
 
+**Start in 60 Hz (for 1.0.3).** Off by default. A line in the F1 menu, `start_60hz` in `keys.ini`, `--start-60hz on|off` and a setting in RecompLauncher; the last two win
+over the menu's choice. How it works: two places of the program read a word from unused bytes before they are translated ([tools/sixty.py](../tools/sixty.py)), the video mode
+at the start and the first menu. The words say "as on the disc" until the runner writes others (`patches/start-sixty.patch`). Only for version 1.02; with another version the
+line in the menu says that it is not for this disc. A quick save keeps the mode it was made in. Seen with the software renderer:
+
+| Check | Result |
+| --- | --- |
+| Off, "Test NTSC(60Hz)" on the first menu, 2,600 pictures from power-on | All 52 pictures and the clock cycles are the same as with the program without the switch |
+| Off, "Start Game" on the first menu | The menu comes, the game goes on at 50 Hz |
+| On, from power-on through the career start into Turbo Festa, 9,670 pictures | The language menu comes, the menu with the video modes does not. 4.915 million cycles a picture, which is 60 a second, and the car drives. The recorded drive did not fit here, because this start is nine pictures off from what I had reckoned; with 60 Hz chosen on the game's menu it does |
+| The F1 menu, in a window without a graphics card | "off", then "on, at the next start"; the next start comes up with a target of 60 and says "on". With the choice of a launcher the line says "set at the start" and cannot be changed |
+| On, a quick save made at 50 Hz with an older version | Loads and goes on at 50 Hz |
+
+The disc's program is changed in ten words, checked one by one first. Not seen: this setting in the finished files, on Windows and on macOS.
+
 **The clock of 1.0.1, in three parts,** because the test computer (load 55 to 80 on 20 threads) never held full speed in a race: 22 to 33 pictures a second in a
 window, 10 to 20 without drawing.
 
@@ -164,6 +179,14 @@ Second round: packets unpacked in place, the notice for old quick loads and the 
 set-ups, 0 differences). Software renderer, 8,801 frames from a cold boot and the showroom: 29 of 29 pictures and the machine state are
 identical. Path 3 order, palette history, the IOP loader's stack, a quiet exit without a window and calls in delay slots: the same 29
 pictures are identical, the guest runs 83 cycles shorter over 8,801 frames. The game was not seen to need any of these.
+
+**A setup that keeps talking, second start, closed setup (for 1.0.3).** All three from my Battle Gear 3 port (`018888b`, `85302f4`).
+
+- The setup counts the finished vector programs and the pictures of its unseen race, and reports every finished step of the compiler after five seconds without news.
+- A second start while the game runs ends at once with "The game is already running" and code 3, also with `--prepare`; before, it waited for the lock of the setup, on
+  Windows up to 30 minutes. A second start during a setup still waits, and says so. The refusal comes from the TOCA Race Driver projects (8f30352).
+- When the setup is ended by force, its compilers end too on Linux and macOS (`tools/together.py`, from the WRC project, e7a758f). On Windows, ending only the EXE is not covered.
+- Here only the tests with small programs ran, on Linux. Battle Gear 3 tried all three with its real game on Linux, and the locks on Windows 11.
 
 **No sound driver.** 0.1.1 does not start when SDL finds no usable sound driver, for example with an `SDL_AUDIODRIVER` setting it does not know. With
 `patches/sound-driver.patch`, from my Battle Gear 3 port, it starts without sound and says so in the log.

@@ -1,3 +1,119 @@
-On Windows, if Direct3D 12 falls back to the older FXC shader compiler, startup now skips shaders for unused resolutions. The first manual switch to a different scale can take longer. Auto keeps its fast return to 1×. DXC, Vulkan and Metal keep their existing behavior.
+This version can **start in 60 Hz by itself**. The European version of Kaido Racer runs 17 % slower than intended at 50 Hz, and until now you had to choose 60 Hz on
+the game's first menu at every start.
 
-This update also handles an unavailable standard input handle when starting on Windows (WinError 50).
+### Changes since 1.0.2
+
+- **Start in 60 Hz:** a new setting in RecompLauncher and in the F1 menu. It starts the game at its proper speed and skips the 50/60 Hz choice on the first menu. It is
+  **off by default**; the game's own menu works as before. 60 Hz means a fifth more pictures in the same time, so if the game gets slow, choose a lower resolution.
+- **The sound comes back** after its device was lost, for example when headphones are pulled out or the sound server restarts. Before, the game stayed silent until its next
+  start.
+- **Setup:** it now shows how far it is in its long steps. Before, one line could stand still for minutes and look like a hang.
+- **Second start:** if the game is already running, the port now says so. Before, the second start waited without a word.
+- **Interrupted setup:** on Linux and macOS no compiler stays behind when the setup is closed by force.
+- **Less work for the processor:** the game's vector programs need 1.5 to 2 % fewer instructions for the whole game. They also round as the console does, so single pixels
+  differ from 1.0.2.
+- **Windows:** if Direct3D 12 falls back to the older FXC shader compiler, the start skips the shaders of resolutions that are not in use. The first switch to each other
+  resolution then takes longer. DXC, Vulkan and Metal work as before.
+
+**After the update the first start sets the game up once more,** which takes as long as the first time. Keep the disc image at hand. Your memory card, keys, settings and
+quick saves stay.
+
+### Your disc
+
+The port needs your own **European PS2 disc image of Kaido Racer (SLES-53191)**, as `.iso` or as `.bin` with raw sectors. Version 1.02 is the one I
+tested. The Japanese disc (Kaido Battle 2: Chain Reaction, SLPM-65514) is not accepted, because I have none to test with. No game files or BIOS are
+included.
+
+### Start here
+
+- **Windows x64:** [Download the portable EXE](https://github.com/PipeKnight/kaido-battle-2/releases/download/v1.0.3/KaidoRacer-Windows-x64.exe),
+  run it and select the disc image. The
+  [Easy Setup ZIP](https://github.com/PipeKnight/kaido-battle-2/releases/download/v1.0.3/KaidoRacer-Easy-Setup-Windows-x64.zip) contains that same
+  EXE and the RecompLauncher profile.
+- **Linux x64:** run the
+  [AppImage](https://github.com/PipeKnight/kaido-battle-2/releases/download/v1.0.3/KaidoRacer-Linux-x64.AppImage), or extract the
+  [tarball](https://github.com/PipeKnight/kaido-battle-2/releases/download/v1.0.3/KaidoRacer-Linux-x64.tar.gz) and run `KaidoRacer/AppRun`.
+- **Apple Silicon, macOS 15+:** open the [DMG](https://github.com/PipeKnight/kaido-battle-2/releases/download/v1.0.3/KaidoRacer-macOS-arm64.dmg)
+  and copy KaidoRacer to Applications. The app is ad-hoc signed. The
+  [macOS ZIP](https://github.com/PipeKnight/kaido-battle-2/releases/download/v1.0.3/KaidoRacer-macOS-arm64.zip) contains the same app for
+  RecompLauncher.
+
+You need a graphics card with Direct3D 12 or Vulkan, on a Mac with Metal. Windows downloads its build tools on first use, more than 260 MB, and so
+does Linux if the system lacks them, 320 MB; Linux needs Python 3.10+ and curl. macOS needs
+[build tools](https://github.com/PipeKnight/kaido-battle-2/blob/v1.0.3/README.md#download-and-play). Setup compiles the game on your computer and
+prepares the first race. That took 12 to 16 minutes on four slow processor cores. Keep the disc image available for play.
+
+**Choose 60 Hz.** Switch on "Start in 60 Hz" in RecompLauncher or under F1; it counts from the next start. Or take "Test NTSC(60Hz)" on the game's first menu and press
+Start (Escape) within ten seconds. At 50 Hz the game runs 17 % slow. That comes from the game, not from this port.
+
+**Choose 2x or 3x as the resolution** under F1. 4x needs a strong graphics card.
+
+### Driving
+
+| Key | In a race | In the menus |
+| --- | --- | --- |
+| W / S | accelerate / brake | choose / back |
+| A, D or left and right arrow | steer | move |
+| Up and down arrow | | move |
+| Space | handbrake | |
+| C | change the view | back |
+| B | look back | |
+| Escape | pause | Start |
+| Enter / Backspace | | choose / back |
+| F1 | quick saves, picture, resolution, keys, quit | the same |
+
+The game accelerates and chooses with the same button, so the up arrow cannot accelerate. A controller has the layout of the PS2: Cross
+accelerates, Square brakes. For analog triggers, launch with `--controls racing-triggers`; for a wheel, with `--controls wheel` and F6 to calibrate.
+`--help` lists every option.
+
+### What I tested
+
+**Nobody has played it by hand yet.** I tested with programs that press the buttons, on Linux.
+
+- **Start in 60 Hz:** switched on, the game goes from power-on through the career start into its first event at 60 Hz. Switched off, the first menu offers both as
+  before. The line in the F1 menu keeps its choice for the next start.
+- **50 against 60 Hz:** a recorded drive wins the first event with the same 6,370 points in both, and a night battle takes the same time on the race
+  clock. Careers saved in one mode load in the other. In the first 87 seconds the sound has the same
+  pitch and length, and the opening film stays within a third of a second of its sound.
+- **The vector programs:** a night battle and a daytime event from power-on to the result, with the same timing and sound as before.
+- **The returning sound:** on Linux, with sound servers that were ended, frozen or started late during a race. Not with real headphones, and not on Windows or macOS.
+- **A second start** and the new setup lines: with small programs in place of the game, on Linux. With the real game both were tried in my Battle Gear 3 port.
+- **The start on Windows,** with 1.0.2, on two versions of Windows Server and with a made-up program in place of the game: usable however it is started. I have not started
+  the game itself from RecompLauncher on a Windows PC.
+- **A night battle against a rival** with 1.0.2, a career saved and loaded, and the update from 1.0.1, which kept memory card, keys, remembered disc and quick saves.
+- **50 and 60 Hz,** with 1.0.1: from power-on into the first race the game makes 60 pictures in a second of its own time at 60 Hz and 50 at 50 Hz. **Nobody has timed a race in a
+  window at full speed.**
+- **The disc check:** it accepts my disc and refuses copies of it that end too early.
+- **A race at 4:3 and at 16:9** with 1.0.2, in a window on an NVIDIA card. Nothing is missing at the sides in a race by day, and with 1.0.0 in one at night.
+- **SteamOS:** with version 0.1.3 I ran the whole setup with only the programs of a published SteamOS package list in reach.
+- **The Windows program** of 1.0.2, under Wine on Linux: it accepts my disc as `.iso` and as `.bin`, refuses two other games and a file without a disc, and
+  the setup begins. The whole setup ran through it with an earlier version. The build tools were already in place, because Wine cannot run their
+  download.
+- **The game**, with scripted controllers on Linux and mostly with earlier versions: from power-on through the career start into Hakone at 50
+  and 60 Hz, a daytime event and a night battle won, an engine part bought and fitted, and money, car, part and results found again after saving
+  and restarting. Partial pressure on accelerator and brake works in the game.
+
+### Known limits
+
+- **A real SteamOS or Steam Deck, AMD and Intel graphics cards are untested.** If it does not work for you there, please send me the newest file from the
+  `logs` folder.
+- Not tested by hand: a real keyboard, controller or wheel, the picture in full screen, and whether sound and films are clean and in step. Nobody has
+  watched the game in motion on a screen yet.
+- Not tested with a disc: a real Windows PC and a Mac. The packages are tested with a made-up program there. Under Wine, the Windows files of
+  0.1.0 played the first minutes like the Linux ones.
+- Not seen: courses other than Hakone, languages other than English, slower graphics cards.
+- After an update of the graphics driver, the window can stay black for longer once more at the next start.
+- Speed is measured in one night race on one computer, with slow processor cores and an NVIDIA RTX 4000 SFF Ada: 3x was just quick enough for
+  60 Hz with four cores, 2x with two, and 4x was too much. A weaker graphics card was not tried. Try 1x if the game is slow.
+- Digits that change faster than about once a second have only half their lines while they run. Dial numbers can miss a line for moments.
+- After a lost battle the result screen says "YOU WIN" for one picture before "YOU LOSE". It counts as a loss.
+
+The icon is the game's official cover art. It belongs to its owners, Genki and Konami, and is not covered by the MIT licence.
+
+For reports, your system, your graphics card and the newest file from the `logs` folder help. Please do not post disc data.
+
+I use AI coding tools to help implement and test the port.
+
+[Setup and controls](https://github.com/PipeKnight/kaido-battle-2/blob/v1.0.3/README.md) ·
+[Tested routes](https://github.com/PipeKnight/kaido-battle-2/blob/v1.0.3/docs/STATUS.md) ·
+[Checks and limitations](https://github.com/PipeKnight/kaido-battle-2/blob/v1.0.3/docs/ACCEPTANCE.md)

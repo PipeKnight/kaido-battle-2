@@ -1,6 +1,6 @@
 # Acceptance
 
-The current version is 1.0.2. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
+The current version is 1.0.3. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
 
 Every item is open until STATUS.md names the evidence. Track Japan and Europe separately.
 A test by hand is welcome, but not needed for the first release.
@@ -18,6 +18,8 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] 60 Hz mode: the race aims at 60 pictures a second, and the pacing holds 60 and 50 against the system clock within 1% (a made-up program, STATUS.md)
 - [ ] A race in a window timed at full speed
 - [x] 60 Hz mode from a cold boot into the first race
+- [x] Start in 60 Hz: from a cold boot into the first race, the line in the F1 menu, and the first menu as before when it is off (runner, software renderer)
+- [ ] Start in 60 Hz in the finished files, with RecompLauncher's setting
 - [x] Analog pressure: partial and full accelerator and brake measured in the game
 - [ ] Classic pad, racing triggers and wheel with real devices
 - [x] Roadside foliage and rails: no triangle crosses the camera plane, no draw guard needed (Hakone by day and night)

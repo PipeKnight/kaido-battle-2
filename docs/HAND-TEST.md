@@ -14,6 +14,8 @@ What only a person with a screen, speakers and a controller can judge. About 40 
 
 4. On the video menu choose **Test NTSC(60Hz)** and press Start within ten seconds. The picture stays. Is a mode shown
    after "Current Video Mode:"? In my tests that line stays empty.
+   Then switch on "Start in 60 Hz" under F1, quit and start again: the menu with the video modes does not come, and the race runs at the same speed as after the
+   choice by hand.
 5. The opening film plays with picture and sound in step.
 6. Title, menus, showroom and the tour of Hakone are clean, windowed and in full screen.
 

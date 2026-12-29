@@ -4,7 +4,7 @@ An independent port of Genki's 2004 mountain racer for PlayStation 2. It compile
 it in a window. It works with the European disc `SLES-53191` only; version 1.02 is the one I tested.
 The original title is 街道バトル2 CHAIN REACTION (Kaidō Battle 2: Chain Reaction).
 
-The current version is [1.0.2](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v1.0.2). It fixes an error at the start on Windows.
+The current version is [1.0.3](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v1.0.3). It can start the game in 60 Hz by itself.
 The number is no promise: nobody has played it by hand yet.
 
 No game data is included. You need an image of your own disc. The only game art here is the icon.
@@ -52,8 +52,9 @@ If something fails, the newest file in the folder `logs` says why. Memory card, 
 `%LOCALAPPDATA%\KaidoRacerRecomp`, `~/.local/share/KaidoRacerRecomp` or
 `~/Library/Application Support/KaidoRacerRecomp`.
 
-- **Choose 60 Hz.** On the game's first menu take "Test NTSC(60Hz)" and press Start within ten seconds. At 50 Hz the game itself runs about
-  17% slow.
+- **Choose 60 Hz.** At 50 Hz the European version runs 17 % slower than intended. Switch on "Start in 60 Hz" under F1 or in RecompLauncher (from
+  1.0.3, off by default), or start with `--start-60hz on`: from the next start the game comes up in 60 Hz and skips the choice on its first menu.
+  Without it, take "Test NTSC(60Hz)" on that menu and press Start within ten seconds.
 - **F1**, or Select and Start together, opens the menu: quick saves, picture, resolution, keys, quit.
 - **Keys:** W accelerates, S brakes, A and D or the left and right arrow steer, Space is the handbrake, C changes the view, B looks back, Escape
   pauses. In the menus the arrows move, Enter or W chooses, Backspace goes back. F1, Change keys changes them. If you changed a key in an
@@ -92,7 +93,9 @@ For the Windows package see [docs/WINDOWS-PACKAGE.md](docs/WINDOWS-PACKAGE.md). 
   the `XGKICK` fix ae0af58a (`patches/vu-xgkick-delay.patch`) and three speed-ups, 99c285a, 30b9aaf and 89ac149 (`patches/upstream-*.patch`),
   all by ripsnort. Three more `upstream-*.patch` files make the vector programs faster, by exoteric33 and ripsnort; each names its commits.
 - The places in memory for the 16:9 view come from the patch by val in [pcsx2_patches](https://github.com/PCSX2/pcsx2_patches) (commit
-  `57e7089511430020ad9a8b22c6d27a593057d50a`, taken on 27 December 2026). That project had no licence file on that day.
+  `57e7089511430020ad9a8b22c6d27a593057d50a`, taken on 27 December 2026). What the start in 60 Hz changes (`tools/sixty.py`) comes from
+  "Autoboot in PAL60" by Silent in the same file (last changed in commit 835dc05, taken on 28 December 2026). That project had no licence file
+  on either day.
 - [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) at commit `70f82c2`, unchanged, under the
   [zlib licence](third_party/gamecontrollerdb/LICENSE): the button layouts of controllers that SDL does not know.
 - [gt4-staticrecomp](https://github.com/moesuito/gt4-staticrecomp) by João Alano (own code MIT): the findings behind the check for incomplete disc images
