@@ -1,6 +1,6 @@
-# Status, 28 December 2026
+# Status, 29 December 2026
 
-The current version is 1.0.1. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only.
+The current version is 1.0.2. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only.
 Buying a part, saving and reloading after a full restart work. **No person has played it.** Every result below comes from Linux, most of them without
 a window, on SLES-53191.
 
@@ -156,45 +156,26 @@ the same. A day and a night race at 1x and 2x with uploads slowed on purpose: 48
 only the textures slowed, one of four did; the others are so short that they stayed below the limit. How fast this game runs after a changeover was
 not measured. The patch's own test (`ps2uploadtest`) is part of the package check.
 
-**Cancelled alarms (after 1.0.1).** `patches/alarm-cancel.patch`, in the common form of my R: Racing Evolution port (`8d5850f`), after a finding by João Alano in
+**Cancelled alarms (from 1.0.2).** `patches/alarm-cancel.patch`, in the common form of my R: Racing Evolution port (`8d5850f`), after a finding by João Alano in
 moesuito/gt4-staticrecomp (commit 3254ddb, MIT; the correction there is his too). The runtime kept every cancelled alarm of the PS2's I/O processor for ever.
 Its test needs no game data (`ninja ps2alarmtest`): 10,000 alarms set and cancelled left 202,160 bytes in a quick save and made the call slower from 0.012 to
 0.16 ms; with the patch 140 bytes and 0.0001 ms. This game gains nothing visible: a quick save after 9,000 pictures is as large as before, and all 194 pictures compared
 are identical (start of a race at 50 and 60 Hz, and from power-on into the race).
 
-**The sound comes back after its device was lost (after 1.0.1).** Up to 1.0.1 the game stays silent until its next start when the sound server is restarted, or when there is
-none at the start. `patches/sound-device-back.patch`, after a report and a correction by João Alano in moesuito/gt4-staticrecomp (commit 32001af, MIT; no code
-taken, that program does not use SDL for its sound). The game goes on by its clock, and a thread of its own opens the sound again. Its test needs no game data and no
-device (`ninja ps2sounddevicetest`). Seen in a race on Linux with a sound server of its own, whose streams were counted every second:
+**The game did not start on Windows: "[WinError 50] The request is not supported" (from 1.0.2).** RecompLauncher starts the finished game with `--direct`. The EXE then
+closes its own empty console, but the number of that console's input stayed behind and went on to Python. Python copies the input for every program whose output it
+redirects, and Windows refuses a number that no longer belongs to an input. A player reported it for two of my other ports; the setup had finished there. Now the EXE hands on an empty input, and every
+start in the tools names one as well. On GitHub's Windows Server 2022 and 2025, without game data:
 
-| What happens to the sound server | Without the patch | With the patch |
+| How the EXE is started | Input that Python gets from the EXE of 1.0.1 | Now |
 | --- | --- | --- |
-| Killed, a new one 5 s later | silent to the end (SDL2 on SDL3) | sound 1 to 2 s after the new one is there |
-| None at the start, one appears later | silent to the end (SDL2 on SDL3) | sound within 2 s |
-| Frozen for 5 s | not run here | goes on by itself |
-| Its device is removed, another is there | not run here | moves over at once |
+| Start of the game, nothing redirected, a console of its own | cannot be copied, error 50 | usable |
+| Setup, nothing redirected, a console of its own | usable | usable |
+| Start of the game or setup, with an input number that belongs to nothing | cannot be copied, error 6 | usable |
 
-The runs with the patch were made with SDL 2.30 and with SDL 2.32 on SDL3 (sdl2-compat), which the setup installs where the system has none. SDL3 does not say that the default
-device is lost, so the first version of the patch did nothing there; the R: Racing Evolution port found that. The game itself ran the same in all runs: 8,600 pictures, the same
-number of cycles. Not tested: Windows, macOS, and real headphones that are switched off or unplugged.
-
-**Less work for the vector unit (after 1.0.1).** Five patches at the end of `patches/order.txt`, collected by my Racing Battle port (`80c466e`) and fitted to this
-runtime by my Initial D port. The vector programs now round toward zero, as the console does, and the processor itself cleans up tiny numbers, so most checks around each
-result are gone. Three are later changes of ps2-native-recomp by exoteric33 and ripsnort (MIT), two come from my ports of The Fast and the Furious and WRC 3.
-
-| Million instructions a picture, two runs each | Before | With the patches |
-| --- | --- | --- |
-| Turbo Festa by day, the vector unit's thread | 12.0 and 12.3 | 11.3 and 11.4 |
-| Night battle in the rain, the vector unit's thread | 21.1 and 21.4 | 19.1 and 19.2 |
-| Turbo Festa by day, the whole game | 55.3 and 55.9 | 55.0 and 55.2 |
-| Night battle in the rain, the whole game | 87.4 and 89.1 | 85.7 and 88.3 |
-
-- That is 7 to 10 % less for this thread and about 1 % less for the whole game. Counted instructions on efficiency cores; no speed was measured.
-- The number of cycles stays the same in seven scenes, also from power-on into the race. All 157 vector programs are ready after the setup; none was compiled later.
-- 66 of 290 pictures are identical. In the others single pixels differ, mostly in leaves and fences; at worst 1,494 of 286,720 differ clearly. I looked at three of the
-  most different ones and at twelve pictures in a row by day and at night: nothing is missing, moved or flickering.
-- Against the exact interpreter, 40 pictures of four races: a third fewer pixels differ than before, and 2,334 instead of 4,146 differ clearly.
-- After the update the setup compiles all vector programs again. The package check runs the two tests of the new arithmetic; so far they ran on Linux only.
+The four kinds of start in the tools (version of the compiler, choice of the processor, parts of the setup, the game) all fail with error 50 in the old tools and all work in the new ones when the
+input is such a number. Both tests run with every build of the packages. A double-click does not close the console and was not affected by the first case. The real launcher
+was not run on Windows.
 
 ## Speed
 
@@ -264,7 +245,7 @@ and starts the game. `tools/package.py` makes the packages; they hold no game da
 - The package's own test passes: a made-up program runs at 50 Hz and in a window (SDL's dummy screen), and the controller test passes for
   the classic, racing trigger and wheel layouts.
 - The setup finishes in 12 to 16 minutes on four slow shared cores, uses 310 MB and prepares 157 vector programs.
-- The check of the vector programs at the end of the setup compares the programs made with those the next start loads (after 1.0.1, from my Battle Gear 3 port,
+- The check of the vector programs at the end of the setup compares the programs made with those the next start loads (from 1.0.2, from my Battle Gear 3 port,
   62633fa). It used to count the places asked for, and would have reported a failure where the generator makes no program at one of them. This game has no
   such place: 157 asked, 157 made.
 - **No vector program is compiled while playing (after 1.0.0).** Up to 1.0.0 the setup prepared only the 49 programs of the first race. In a career
