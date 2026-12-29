@@ -5,8 +5,6 @@ play Kaido Racer on Windows, please take it.
 
 - **Windows:** the game starts from RecompLauncher again, also when it said "[WinError 50] The request is not supported" or "[WinError 6] The handle is invalid" after a finished
   setup. The mistake was in my own start program. I'm sorry about that.
-- **Sound that comes back:** if your system's sound service restarts, or only starts after the game, the sound returns after one or two seconds. Until now the
-  game stayed silent until its next start. I tested this on Linux only.
 
 **After the update the first start sets the game up once more,** which takes as long as the first time. Keep the disc image at hand. Your memory card, keys, settings and
 quick saves stay.
@@ -68,8 +66,6 @@ accelerates, Square brakes. For analog triggers, launch with `--controls racing-
 
 - **The start on Windows,** on two versions of Windows Server, with a made-up program in place of the game: 1.0.1 hands on an input that Windows refuses, this
   version does not. I have not started the game itself from RecompLauncher on a Windows PC.
-- **The sound,** in a race on Linux: its sound service killed and restarted, frozen, started late, and its device taken away. Not on Windows or a Mac, and not with real
-  headphones.
 - **50 and 60 Hz,** with 1.0.1: from power-on into the first race the game makes 60 pictures in a second of its own time at 60 Hz and 50 at 50 Hz. **Nobody has timed a race in a
   window at full speed.**
 - **The disc check:** it accepts my disc and refuses copies of it that end too early.

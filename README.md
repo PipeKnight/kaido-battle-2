@@ -96,7 +96,7 @@ For the Windows package see [docs/WINDOWS-PACKAGE.md](docs/WINDOWS-PACKAGE.md). 
 - [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) at commit `70f82c2`, unchanged, under the
   [zlib licence](third_party/gamecontrollerdb/LICENSE): the button layouts of controllers that SDL does not know.
 - [gt4-staticrecomp](https://github.com/moesuito/gt4-staticrecomp) by João Alano (own code MIT): the findings behind the check for incomplete disc images
-  (commit 516e58a) and behind `patches/alarm-cancel.patch` (3254ddb) and `patches/sound-device-back.patch` (32001af).
+  (commit 516e58a) and behind `patches/alarm-cancel.patch` (3254ddb).
 - The packaging, the player setup, `tools/vectors.py` and most of `patches/` are shared with my other PS2 ports.
 
 The icon is the game's official cover art. It belongs to its owners, Genki and Konami, and is
