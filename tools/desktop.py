@@ -1,7 +1,7 @@
 """Build Kaido Racer from the player's own disc image and play it: window, controllers, memory card.
 
-The first start (or --prepare) translates and compiles the game, then plays the start of a race unseen so that every vector program is
-compiled before the player needs it. Later starts verify the files and go straight to the game."""
+The first start (or --prepare) translates and compiles the game, compiles the vector programs that it finds in it and plays the start of a
+race unseen, so that they are ready before the player needs them. Later starts verify the files and go straight to the game."""
 import argparse
 import contextlib
 from contextlib import contextmanager
@@ -23,6 +23,7 @@ from build import EXE, ROOT
 import disc as discs
 import linux_tools
 import together
+import vectors
 import view
 
 TITLE = "Kaido Racer"
@@ -160,12 +161,12 @@ def environment(slot, compiler, api="auto"):
     return env
 
 
-def warm(slot, command, compiler, complete=True):
+def warm(slot, command, compiler, program, complete=True, jobs=2):
     """Compile the vector programs. The software renderer draws only now and then, so no graphics card is needed."""
     (slot / "vu").mkdir(exist_ok=True)
     env = environment(slot, compiler, "software")
-    env.update(PS2_TEST_DRAW_EVERY="1000", PS2_VU_LIVE_PRIORITY="normal", PS2_VU_LIVE_JOBS="2")
-    programs = 0
+    env.update(PS2_TEST_DRAW_EVERY="1000", PS2_VU_LIVE_PRIORITY="normal", PS2_VU_LIVE_JOBS=str(jobs), PS2_VU_LIVE_CHUNK=str(16 * jobs))
+    asked = programs = 0
     for part, name, frames in ((0.75, "prepare", ROUTES["prepare"]), (0.98, "reload", 1)):
         progress(part, "Checking the vector programs" if name == "reload" else "Preparing the vector programs")
         presses = []
@@ -174,6 +175,13 @@ def warm(slot, command, compiler, complete=True):
                 if line.split("#")[0].strip():
                     presses += ["--press", line.split("#")[0].strip()]
         with tempfile.TemporaryDirectory(dir=slot) as temp:
+            env.pop("PS2_VU_PREPARE", None)
+            if name == "prepare":  # the race starts only some of the programs
+                folder = Path(temp) / "programs"
+                folder.mkdir()
+                for file, image in vectors.images(program):
+                    (folder / file).write_bytes(image)
+                env["PS2_VU_PREPARE"] = str(folder)
             log = slot / f"warm-{name}.log"
             with log.open("wb") as stream:
                 together.run([*command, "--game-dir", temp, "--quick-dir", temp, "--no-record", "--misses", Path(temp) / "misses.txt",
@@ -185,11 +193,38 @@ def warm(slot, command, compiler, complete=True):
             raise RuntimeError(f"The game stopped early while preparing; see {log}")
         if "did not finish compiling" in text or "building failed" in text:
             raise RuntimeError(f"A vector program could not be compiled; see {log}")
-        programs += sum(int(n) for n in re.findall(r"\] (\d+) new vector programs compiled in ", text))
+        for places, made in re.findall(r"\] (\d+) new vector programs compiled in [\d.]+ s \((\d+) with", text):
+            asked += int(places)
+            programs += int(made)
     loaded = re.search(r"\] loaded (\d+) compiled vector programs from ", text)
     if not programs or not loaded or int(loaded[1]) != programs:
         raise RuntimeError(f"{programs} vector programs were compiled, but the next start loaded {loaded[1] if loaded else 'none'}")
-    print(f"{programs} vector programs ready", flush=True)
+    left = f"; {asked - programs} places left out, because the generator compiles no program there" if asked > programs else ""
+    print(f"{programs} vector programs ready{left}", flush=True)
+
+
+def starts(slot, command, compiler):
+    """Whether the built game runs at all: one picture with the software renderer."""
+    log = slot / "warm-start.log"
+    try:
+        with tempfile.TemporaryDirectory(dir=slot, ignore_cleanup_errors=True) as temp, log.open("wb") as stream:
+            together.run([*command, "--game-dir", temp, "--quick-dir", temp, "--no-record", "--misses", Path(temp) / "misses.txt", "--frames", "1"],
+                         env=environment(slot, compiler, "software"), stdout=stream, stderr=subprocess.STDOUT, timeout=600)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return "stopped after 1 frames" in log.read_text(errors="replace")
+
+
+def warm_or_say(slot, command, compiler, program, complete=True, jobs=2):
+    """A slow or busy computer may not finish the vector programs. The game compiles what is missing while it runs, so the setup goes on and says so.
+    Only a game that does not start at all stops it. What was finished stays: a library gets its name when it is complete."""
+    try:
+        warm(slot, command, compiler, program, complete, jobs)
+    except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+        if not starts(slot, command, compiler):
+            raise
+        why = "it took too long" if isinstance(error, subprocess.TimeoutExpired) else error
+        print(f"The vector programs were not all prepared: {why}. The game compiles the rest while you play and can stutter then", flush=True)
 
 
 def warm_card(slot, command, compiler, api="auto"):
@@ -225,7 +260,8 @@ def entries(elf):
 
 
 def runner_command(slot, info, image):
-    return [str(slot / RUNNER), str(slot / "game" / info["program"]), "--disc", str(image), info["video"]]
+    """Without --pal or --ntsc, which would hold the speed whatever the player chooses on the 50/60 Hz menu: the game sets its own video mode."""
+    return [str(slot / RUNNER), str(slot / "game" / info["program"]), "--disc", str(image)]
 
 
 def slot_for(base, elf):
@@ -236,7 +272,7 @@ def slot_for(base, elf):
     key = hashlib.sha256(elf)
     key.update(backend.revision().encode())
     key.update(subprocess.check_output([compiler, "--version"]))
-    for name in ("build.py", "disc.py", "desktop.py", "linux_tools.py", "entries.txt"):
+    for name in ("build.py", "disc.py", "desktop.py", "linux_tools.py", "vectors.py", "entries.txt"):
         key.update((ROOT / "tools" / name).read_bytes())
     return base / key.hexdigest()[:20], compiler
 
@@ -251,7 +287,7 @@ def setup(args):
     if sys.platform == "linux":
         linux_tools.use(base)
     slot, compiler = slot_for(base, elf)
-    info = {"program": program, "video": discs.EDITIONS[serial]}
+    info = {"program": program}
     image = args.disc
     if source.stride != 2048:  # raw CD sectors: kept once as a plain image, whatever the build
         image = base / f"{serial}-{hashlib.sha256(source.volume + elf).hexdigest()[:12]}.iso"
@@ -290,7 +326,7 @@ def setup(args):
     for folder in ("vu", "ee"):  # may hold a half-written library from an interrupted setup
         if (slot / folder).exists():
             shutil.rmtree(slot / folder)
-    warm(slot, runner_command(slot, info, image), compiler, known(elf))
+    warm_or_say(slot, runner_command(slot, info, image), compiler, elf, known(elf), args.jobs)
     if args.api != "software":
         warm_card(slot, runner_command(slot, info, image), compiler, args.api)
     files = [slot / RUNNER, slot / "game" / program, *(slot / "build").glob("*.dll"), *(slot / "vu").glob("*" + LIB)]

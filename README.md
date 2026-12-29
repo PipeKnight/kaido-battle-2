@@ -3,7 +3,7 @@
 ## Building with ps2nr
 
 This checkout uses [PipeKnight/ps2nr](https://github.com/PipeKnight/ps2nr)
-at `6bb7e2ad0ee9d89d39b0b1fae4d6713a93f8e8b1`. Clone it beside this repository or set
+at `4814ac0986bfa44f2387a50639f03c59c9d61b11`. Clone it beside this repository or set
 `PIPEKNIGHT_PS2_SOURCE` to the checkout. Setup exports the game profile and verifies its
 SHA-256 offline. `patches/` records the original changes; the ps2nr profile replaces
 that patch series. The migration is still undergoing gameplay and platform checks.
@@ -18,7 +18,7 @@ An independent port of Genki's 2004 mountain racer for PlayStation 2. It compile
 it in a window. It works with the European disc `SLES-53191` only; version 1.02 is the one I tested.
 The original title is 街道バトル2 CHAIN REACTION (Kaidō Battle 2: Chain Reaction).
 
-The current version is [1.0.0](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v1.0.0), with keys made for driving and a 16:9 view.
+The current version is [1.0.1](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v1.0.1). From this version on the 60 Hz choice has an effect.
 The number is no promise: nobody has played it by hand yet.
 
 No game data is included. You need an image of your own disc. The only game art here is the icon.
@@ -104,12 +104,14 @@ For the Windows package see [docs/WINDOWS-PACKAGE.md](docs/WINDOWS-PACKAGE.md). 
   licence, so only findings were used and no code: the checksums of the disc and the fixed time step of the car update.
 - The original ps2-native-recomp by exoteric33 (MIT up to 17 December 2026): the backend, and from a later revision
   the `XGKICK` fix ae0af58a (`patches/vu-xgkick-delay.patch`) and three speed-ups, 99c285a, 30b9aaf and 89ac149 (`patches/upstream-*.patch`),
-  all by ripsnort.
+  all by ripsnort. Three more `upstream-*.patch` files make the vector programs faster, by exoteric33 and ripsnort; each names its commits.
 - The places in memory for the 16:9 view come from the patch by val in [pcsx2_patches](https://github.com/PCSX2/pcsx2_patches) (commit
   `57e7089511430020ad9a8b22c6d27a593057d50a`, taken on 27 December 2026). That project had no licence file on that day.
 - [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) at commit `70f82c2`, unchanged, under the
   [zlib licence](third_party/gamecontrollerdb/LICENSE): the button layouts of controllers that SDL does not know.
-- The packaging, the player setup and most of `patches/` are shared with my other PS2 ports.
+- [gt4-staticrecomp](https://github.com/moesuito/gt4-staticrecomp) by João Alano (own code MIT): the findings behind the check for incomplete disc images
+  (commit 516e58a) and behind `patches/alarm-cancel.patch` (3254ddb) and `patches/sound-device-back.patch` (32001af).
+- The packaging, the player setup, `tools/vectors.py` and most of `patches/` are shared with my other PS2 ports.
 
 The icon is the game's official cover art. It belongs to its owners, Genki and Konami, and is
 [not covered by the MIT licence](packaging/ICON.md).

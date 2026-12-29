@@ -1,6 +1,6 @@
-# Status, 27 December 2026
+# Status, 28 December 2026
 
-The current version is 1.0.0. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only.
+The current version is 1.0.1. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only.
 Buying a part, saving and reloading after a full restart work. **No person has played it.** Every result below comes from Linux, most of them without
 a window, on SLES-53191.
 
@@ -17,6 +17,9 @@ The image matches the CRC in its archive. Image and boot program also match the 
 [Kaido-Decomp-Racer](https://github.com/ShawnDarr96/Kaido-Decomp-Racer) publishes for this edition.
 The packaged disc check accepts this image. It refuses seven other PS2 games (SLES-51302, SLPM-65268, SLPM-65897, PBPX-95201, SLUS-21449,
 SLPS-20185, SCES-51684) and names the serial it found; a file of zeros is refused because it holds no disc file system.
+An image that ends before the last of the game's files is refused with a clear message (after a finding by João Alano in moesuito/gt4-staticrecomp,
+commit 516e58a; no code taken). Without that the game starts and then waits for ever for the first film or course behind the cut. My disc and its
+padded and raw forms are accepted, copies of it that lack the last 256 MB or more than 1 GB are refused.
 **Japan (SLPM-65514): untested, no disc.** `inspect_disc.py` accepts its ID by design only.
 
 ## Translation
@@ -54,6 +57,48 @@ slow in 50 Hz mode. This is the game's own doing: its car update passes a fixed 
 the mode through the career start into Turbo Festa, and the car drives (software renderer, 9,900 frames, 49 pictures viewed). The guest
 runs 4.91 million cycles per frame there against 5.90 million in 50 Hz mode, which is 60 frames a second. With the fixed step of 1/60 s the
 game therefore plays at its intended speed only in this mode. The night battle has not been tried in it.
+
+**60 Hz had no effect in the packages up to 1.0.0.** The measurement above used the runner without its option `--pal`. The setup and the start of
+the packages passed that option, and it holds the runner at 50 pictures a second whatever video mode the game sets. So the game took the choice,
+showed the 60 Hz picture and went on 17% slow. Now neither `--pal` nor `--ntsc` is passed, and the game's own video mode sets the rate. With the
+players' command: 60 Hz chosen, 4.915 million cycles for every picture from the choice into the race
+(1.0.0: 5.898); 50 Hz chosen, 5.898 million as before. The game asks for 60 Hz twice at the start, then for 50 Hz, whatever the player does, so only
+its last request counts. These are all requests from power-on into the first race, by picture: 60 Hz chosen, 0: 60, 17: 60, 21: 50, 263: 60;
+"Start Game" without a choice, 0: 60, 17: 60, 21: 50. The same without any button, and with a choice of the language only. "Test NTSC(60Hz)" that
+nobody confirms goes back to 50 Hz after ten seconds.
+A quick save holds the rate too, and those of 1.0.0 hold 50 in both modes. `patches/rate-after-load.patch` takes the rate from the video mode that
+the save also holds: a save made with 60 Hz chosen ran at 5.898 million cycles
+before the patch and runs at 4.915 million with it, one made at 50 Hz stays at 5.898. Its test needs no game data: `ninja ps2stateratetest`.
+
+In the window of a package built for 1.0.1, updated over a home of 1.0.0, quick saves that the program of 1.0.0 had made shortly before a race loaded
+with F8: 4.91 million cycles a picture for the one with 60 Hz chosen, 5.89 million for the one at 50 Hz. The start countdown shows thousandths of a
+second and goes down by 1/60 s with every picture.
+The game asks for the mode at every start, also with a memory card.
+
+**The clock of 1.0.1, in three parts,** because the test computer (load 55 to 80 on 20 threads) never held full speed in a race: 22 to 33 pictures a second in a
+window, 10 to 20 without drawing.
+
+| Part | Result |
+| --- | --- |
+| Start countdown against pictures, runner built from the finished files, both quick saves of 1.0.0 | 60 pictures for a counted second in both modes. 60 Hz: 2.900 in picture 8,500, 1.900 in 8,560. 50 Hz: 2.950 in 7,110, 1.950 in 7,170. So a counted second lasts 1.2 real seconds at 50 Hz, as the fixed step says |
+| Target in the race, from the window title of the packages | Save made with 60 Hz chosen: 60 in 1.0.1, 50 in 1.0.0. Save made at 50 Hz: 50 in 1.0.1 |
+| Pacing against the system clock, same runner, 27.7 s each without a slow second | 60.59 and 50.50 pictures a second. Control: the runner of 1.0.0 with its `--pal` made 50.40 at 60 Hz |
+
+In the last part a made-up program stood in for the game. It sets the video mode, shows black and sleeps. The game and this program take the same way: their
+video mode request sets the rate (`runtime/src/hw.cpp`), and the one pacing routine (`pace()` in `host/window.cpp`) reads it. That routine may run up to 1%
+faster or slower to follow the sound; without any sound it runs 1% fast, and that is what the figures show. Nobody has timed a race in a window at full speed.
+
+## The finished files of 1.0.1
+
+Built from commit 2cd9de9 (workflow run 52350857562), checked on Linux with the disc:
+
+- Checksums, tarball and launcher profile agree; patches and tools are those of the commit.
+- Update over a home of 1.0.0: 17 minutes on a busy computer, 157 vector programs prepared, the old build removed. Memory card, keys, remembered disc and three
+  quick saves unchanged; the saved career shows the same five pictures. Every launcher setting starts.
+- A first setup in a folder with spaces and special characters: 31 of 31 pictures identical. In the window only its language menu was looked at.
+- In a window on an NVIDIA card: a race by day at 4:3 and 16:9.
+- The EXE under Wine accepts the disc, also with raw sectors, refuses two other games, a file of zeros and a copy cut to 1,258 MB, and begins the setup.
+- Not run: the macOS files, and the choice of 50 or 60 Hz from power-on, which was tested before with the same code.
 
 ## Fixed: trees stretched over the road
 
@@ -110,6 +155,46 @@ I have not seen the fault in this game, so I imitated it. Compared byte for byte
 the same. A day and a night race at 1x and 2x with uploads slowed on purpose: 48 of 48 the same. With all uploads slowed, all four runs changed over. With
 only the textures slowed, one of four did; the others are so short that they stayed below the limit. How fast this game runs after a changeover was
 not measured. The patch's own test (`ps2uploadtest`) is part of the package check.
+
+**Cancelled alarms (after 1.0.1).** `patches/alarm-cancel.patch`, in the common form of my R: Racing Evolution port (`8d5850f`), after a finding by João Alano in
+moesuito/gt4-staticrecomp (commit 3254ddb, MIT; the correction there is his too). The runtime kept every cancelled alarm of the PS2's I/O processor for ever.
+Its test needs no game data (`ninja ps2alarmtest`): 10,000 alarms set and cancelled left 202,160 bytes in a quick save and made the call slower from 0.012 to
+0.16 ms; with the patch 140 bytes and 0.0001 ms. This game gains nothing visible: a quick save after 9,000 pictures is as large as before, and all 194 pictures compared
+are identical (start of a race at 50 and 60 Hz, and from power-on into the race).
+
+**The sound comes back after its device was lost (after 1.0.1).** Up to 1.0.1 the game stays silent until its next start when the sound server is restarted, or when there is
+none at the start. `patches/sound-device-back.patch`, after a report and a correction by João Alano in moesuito/gt4-staticrecomp (commit 32001af, MIT; no code
+taken, that program does not use SDL for its sound). The game goes on by its clock, and a thread of its own opens the sound again. Its test needs no game data and no
+device (`ninja ps2sounddevicetest`). Seen in a race on Linux with a sound server of its own, whose streams were counted every second:
+
+| What happens to the sound server | Without the patch | With the patch |
+| --- | --- | --- |
+| Killed, a new one 5 s later | silent to the end (SDL2 on SDL3) | sound 1 to 2 s after the new one is there |
+| None at the start, one appears later | silent to the end (SDL2 on SDL3) | sound within 2 s |
+| Frozen for 5 s | not run here | goes on by itself |
+| Its device is removed, another is there | not run here | moves over at once |
+
+The runs with the patch were made with SDL 2.30 and with SDL 2.32 on SDL3 (sdl2-compat), which the setup installs where the system has none. SDL3 does not say that the default
+device is lost, so the first version of the patch did nothing there; the R: Racing Evolution port found that. The game itself ran the same in all runs: 8,600 pictures, the same
+number of cycles. Not tested: Windows, macOS, and real headphones that are switched off or unplugged.
+
+**Less work for the vector unit (after 1.0.1).** Five patches at the end of `patches/order.txt`, collected by my Racing Battle port (`80c466e`) and fitted to this
+runtime by my Initial D port. The vector programs now round toward zero, as the console does, and the processor itself cleans up tiny numbers, so most checks around each
+result are gone. Three are later changes of ps2-native-recomp by exoteric33 and ripsnort (MIT), two come from my ports of The Fast and the Furious and WRC 3.
+
+| Million instructions a picture, two runs each | Before | With the patches |
+| --- | --- | --- |
+| Turbo Festa by day, the vector unit's thread | 12.0 and 12.3 | 11.3 and 11.4 |
+| Night battle in the rain, the vector unit's thread | 21.1 and 21.4 | 19.1 and 19.2 |
+| Turbo Festa by day, the whole game | 55.3 and 55.9 | 55.0 and 55.2 |
+| Night battle in the rain, the whole game | 87.4 and 89.1 | 85.7 and 88.3 |
+
+- That is 7 to 10 % less for this thread and about 1 % less for the whole game. Counted instructions on efficiency cores; no speed was measured.
+- The number of cycles stays the same in seven scenes, also from power-on into the race. All 157 vector programs are ready after the setup; none was compiled later.
+- 66 of 290 pictures are identical. In the others single pixels differ, mostly in leaves and fences; at worst 1,494 of 286,720 differ clearly. I looked at three of the
+  most different ones and at twelve pictures in a row by day and at night: nothing is missing, moved or flickering.
+- Against the exact interpreter, 40 pictures of four races: a third fewer pixels differ than before, and 2,334 instead of 4,146 differ clearly.
+- After the update the setup compiles all vector programs again. The package check runs the two tests of the new arithmetic; so far they ran on Linux only.
 
 ## Speed
 
@@ -172,13 +257,27 @@ covers partial, full and released triggers together with buttons. Nobody has dri
 
 ## Packages and player setup
 
-`tools/desktop.py` is what players start: it checks the disc, compiles the game, plays the first race unseen to prepare the vector programs,
+`tools/desktop.py` is what players start: it checks the disc, compiles the game, compiles the vector programs that it finds in the
+boot program, plays the first race unseen,
 and starts the game. `tools/package.py` makes the packages; they hold no game data. On Linux, with the unpacked package and my disc:
 
 - The package's own test passes: a made-up program runs at 50 Hz and in a window (SDL's dummy screen), and the controller test passes for
   the classic, racing trigger and wheel layouts.
-- The setup finishes in 11 minutes on four slow shared cores, uses 310 MB and prepares 49 vector programs.
-- A career up to the night battle needs 14 more programs. The game compiles those while playing, which can cost short stutters.
+- The setup finishes in 12 to 16 minutes on four slow shared cores, uses 310 MB and prepares 157 vector programs.
+- The check of the vector programs at the end of the setup compares the programs made with those the next start loads (after 1.0.1, from my Battle Gear 3 port,
+  62633fa). It used to count the places asked for, and would have reported a failure where the generator makes no program at one of them. This game has no
+  such place: 157 asked, 157 made.
+- **No vector program is compiled while playing (after 1.0.0).** Up to 1.0.0 the setup prepared only the 49 programs of the first race. In a career
+  from a fresh setup the game then compiled 14 more: 1 in the day race, none in garage and shops, 1 on entering the parking area, 12 between the
+  challenge and the first seconds of the night battle. That can cost stutters on slow processors. The vector code lies unpacked in the boot program,
+  so `tools/vectors.py` now lists all 157 places where a program can start (all 62 recorded ones are among them) and the setup compiles them during
+  its unseen race. The same career then compiled none; its 57 pictures (every 500th) and its cycle count are the same as before. The step takes 171
+  seconds instead of 154 with four compile jobs, two runs of each in turns. Other courses and events were not driven; their programs come from the
+  same six modules. How much smoother it feels on a slow computer was not measured.
+- Checked against the interpreter in 500 pictures each of the day race and the night battle (34,600 and 58,800 sampled calls): registers and memory
+  the same in every compared call; in 184 and 957 calls the arithmetic flags differ that are left when a program has ended. The programs of 1.0.0 do
+  the same: with all of them compiled the night battle gives the same 957. A call that goes on into another program is not compared by this check.
+- If the vector programs cannot all be prepared, for example on a very slow computer, the setup now says so and goes on. Up to 1.0.0 it failed.
 - `tools/check_profile.py` plays the launcher's part: a wrong file is refused, the game starts with each of the seven setting choices, and
   the memory card and `keys.ini` are where the profile says.
 

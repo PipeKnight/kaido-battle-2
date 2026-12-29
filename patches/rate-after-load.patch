@@ -1,0 +1,76 @@
+The picture rate after a quick load follows the game's video mode
+
+By PipeKnight. A save holds the rate of the run that wrote it. Under --pal that was 50 Hz even after the game had switched to NTSC, so such a save,
+loaded in a run without --pal, stayed at 50 pictures a second until the game set its video mode the next time. The save also holds that mode, and
+the mode decides. --pal and --ntsc win as before. Test: ninja ps2stateratetest (no game data).
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -211,6 +211,13 @@
+     add_executable(ps2bigstacktest_small EXCLUDE_FROM_ALL tests/big_stack.cpp)
+     target_compile_definitions(ps2bigstacktest_small PRIVATE PS2_SMALL_STACK)
+     target_link_libraries(ps2bigstacktest_small PRIVATE pthread)
++    # the picture rate after a quick load follows the game's video mode, no game needed: ninja ps2stateratetest
++    add_executable(ps2stateratetest EXCLUDE_FROM_ALL tests/state_rate.cpp)
++    target_include_directories(ps2stateratetest PRIVATE runtime/src)
++    target_link_libraries(ps2stateratetest PRIVATE ps2runtime)
++    if(WIN32)
++        target_link_libraries(ps2stateratetest PRIVATE synchronization)
++    endif()
+     # the memory card file and save state writes, no game needed: ninja ps2savetest
+     add_executable(ps2savetest EXCLUDE_FROM_ALL tests/save_files.cpp)
+     target_include_directories(ps2savetest PRIVATE runtime/src)
+--- a/runtime/src/system.cpp
++++ b/runtime/src/system.cpp
+@@ -690,6 +690,8 @@
+     iop::state(s);
+     sif::state(s);
+     s.tag("end");
++    // A run held at 50 Hz by --pal wrote that rate even while the game showed 60 Hz (NTSC): the video mode the game had set decides.
++    if (s.loading() && !g_options.rate_forced && hw::crt_mode()) g_options.pal = hw::crt_mode() == 3u;
+ }
+ 
+ }
+--- /dev/null
++++ b/tests/state_rate.cpp
+@@ -0,0 +1,40 @@
++// No game data: the picture rate after a quick load follows the video mode the game had set. A run that --pal held at 50 Hz wrote "50" into its
++// saves although the game had switched to NTSC. Build: ninja ps2stateratetest, run ps2stateratetest (prints "state rate: 0 failed").
++#include "hw.hpp"
++#include "ps2/memory.hpp"
++#include "ps2/system.hpp"
++
++#include <cstdio>
++#include <string>
++
++namespace {
++int failed = 0;
++// saves with the rate held at `held_pal` while the game's video mode is `mode`, loads without a held rate, expects `pal`
++void check(const char *what, std::uint32_t mode, bool held_pal, bool hold_after, bool after_pal, bool pal) {
++    auto &o = ps2::g_options;
++    const std::string file = "state-rate.tmp";
++    o.rate_forced = true;
++    o.pal = held_pal;
++    if (mode) ps2::hw::gs_set_crt(1, mode, 1);
++    const bool saved = ps2::save_state(file);
++    o.rate_forced = hold_after;
++    o.pal = after_pal;
++    const bool loaded = saved && ps2::load_state(file);
++    std::remove(file.c_str());
++    const bool ok = loaded && o.pal == pal;
++    failed += !ok;
++    std::fprintf(stderr, "%s: %s, %d Hz\n", ok ? "ok" : "FAIL", what, o.pal ? 50 : 60);
++}
++} // namespace
++
++int main() {
++    ps2::boot(0x00100000u, {});
++    check("no video mode yet keeps the saved rate", 0, true, false, false, true);
++    check("NTSC saved under --pal", 2, true, false, true, false);
++    check("NTSC saved without it", 2, false, false, true, false);
++    check("PAL saved under --ntsc", 3, false, false, false, true);
++    check("PAL saved without it", 3, true, false, false, true);
++    check("--pal still wins over the save", 2, false, true, true, true);
++    std::fprintf(stderr, "state rate: %d failed\n", failed);
++    return failed != 0;
++}
