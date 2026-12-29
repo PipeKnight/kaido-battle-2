@@ -353,6 +353,7 @@ class Player(unittest.TestCase):
             desktop.compiling(lines)
         self.assertEqual(said.getvalue().splitlines(), ["progress 0.04 Building the translator, 2 of 40", "900 units, 0 unsupported-instruction stops",
                                                         "progress 0.06 Compiling the game, 10 of 1000", "progress 0.06 Compiling the game, 12 of 1000"])
+        self.assertIn("unsupported-instruction stops\", flush=True)", (ROOT / "tools/build.py").read_text())  # held back, it would come after the last step
 
     def test_an_unseen_run_that_never_ends_is_stopped(self):
         with tempfile.TemporaryDirectory() as temp, (Path(temp) / "log").open("wb") as log:
