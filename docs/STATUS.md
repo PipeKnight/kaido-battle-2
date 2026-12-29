@@ -56,7 +56,7 @@ slow in 50 Hz mode. This is the game's own doing: its car update passes a fixed 
 **60 Hz mode:** "Test NTSC(60Hz)" on the first menu, then Start within ten seconds; Cross cancels the test. From a cold boot the game keeps
 the mode through the career start into Turbo Festa, and the car drives (software renderer, 9,900 frames, 49 pictures viewed). The guest
 runs 4.91 million cycles per frame there against 5.90 million in 50 Hz mode, which is 60 frames a second. With the fixed step of 1/60 s the
-game therefore plays at its intended speed only in this mode. The night battle has not been tried in it.
+game therefore plays at its intended speed only in this mode. See the comparison below.
 
 **60 Hz had no effect in the packages up to 1.0.0.** The measurement above used the runner without its option `--pal`. The setup and the start of
 the packages passed that option, and it holds the runner at 50 pictures a second whatever video mode the game sets. So the game took the choice,
@@ -74,6 +74,20 @@ In the window of a package built for 1.0.1, updated over a home of 1.0.0, quick 
 with F8: 4.91 million cycles a picture for the one with 60 Hz chosen, 5.89 million for the one at 50 Hz. The start countdown shows thousandths of a
 second and goes down by 1/60 s with every picture.
 The game asks for the mode at every start, also with a memory card.
+
+**50 and 60 Hz compared (after 1.0.2).** The speed of this game hangs on the picture rate: every picture moves it on by 1/60 s in both modes. So 60 Hz is its right speed, and
+50 Hz is slow. Software renderer, presses exact to the picture:
+
+| What | Result |
+| --- | --- |
+| Turbo Festa, the same recorded drive after "Test NTSC(60Hz)" | The same speed, points and place in all 21 pictures compared from the start light to the goal, 73 pictures apart. 1st with 6,370 points in both modes. The drive takes 1.2 times as long at 50 Hz |
+| Night battle in the rain | Won in 50.562 s of the race clock in both. Here the runner held 60 pictures a second over a quick save made at 50 Hz; the battle was not reached from the 60 Hz menu |
+| Sound from power-on through 87 s with the opening film | Same pitch and length: pieces of two seconds are found again with a likeness of 1.00 |
+| Opening film, picture against sound | Between 0.14 s earlier and 0.31 s later at 60 Hz than at 50 Hz. It does not run away: the game brings both together again after about 55 s |
+| Career | Saved at 50 and loaded at 60, and the other way round: same car, same money |
+
+Fades and sparks also go by pictures, so at 50 Hz they are slow like the rest. Not tried at 60 Hz: ghosts and replays made in the other mode, rumble, the ending, other courses.
+Engine and music overlap in a race, so its sound was compared only roughly: the music keeps its tempo.
 
 **The clock of 1.0.1, in three parts,** because the test computer (load 55 to 80 on 20 threads) never held full speed in a race: 22 to 33 pictures a second in a
 window, 10 to 20 without drawing.
