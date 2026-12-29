@@ -230,6 +230,17 @@ result are gone. Three are later changes of ps2-native-recomp by exoteric33 and 
 - After the update the setup compiles all vector programs again. The package check runs the two tests of the new arithmetic; they passed on Windows, Linux and
   macOS (workflow run 52446175141), and on Linux also when built for SSE2 only.
 
+**A build guided by a profile, tried and left out (after 1.0.2).** Clang can arrange a program by a record of what it does most. Processor cycles a picture against the build
+without a profile, in a window, 300 pictures, two rounds on a busy computer:
+
+| | Two efficiency cores | Four efficiency cores |
+| --- | --- | --- |
+| Turbo Festa by day (also used to make the profile) | -4.6 and +37.5 % | -6.0 and -9.5 % |
+| Night battle in the rain | -1.9 and +2.3 % | -2.8 and -7.9 % |
+
+The +37.5 % is most likely a disturbed round. On two cores, for which this was meant, no gain is shown. The profile would also fit one compiler version only and hold names and
+counts of functions made from the game's code, which stay out of this repository.
+
 ## Speed
 
 A night battle in the rain on the version that became 0.1.1, measured on 25 December 2026 while nothing else ran on the server: 569 pictures a run, a
