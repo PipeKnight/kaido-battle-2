@@ -1,0 +1,45 @@
+name: Windows input
+# Starts the setup's parts and the game's start function with an unusable standard input, with the fix and without it. No game data.
+on:
+  push:
+    branches: [test/windows-input]
+
+permissions:
+  contents: read
+
+jobs:
+  input:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      TEST: tests.test_tools.Input.test_an_unusable_input_stops_neither_the_setup_nor_the_game
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 3
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: With the fix
+        shell: bash
+        run: |
+          python -B -m unittest -v "$TEST" 2>&1 | tee with.txt
+          grep -qx 'OK.\?' with.txt  # not skipped
+          python -B -c 'import tests.test_tools as t; from contextlib import ExitStack; s = ExitStack(); print("Windows error of the unusable input:", s.enter_context(t.unusable_input())); s.close()'
+      - name: Without the fix all four starts must fail
+        shell: bash
+        run: |
+          git checkout HEAD~2 -- tools
+          if python -B -m unittest -v "$TEST" > without.txt 2>&1; then cat without.txt; echo "It passed without the fix"; exit 1; fi
+          cat without.txt
+          test "$(grep -c '^OSError: \[WinError' without.txt)" = 4
+      - name: Trial, the input that the Windows program hands on, with an empty input of its own
+        if: always()
+        run: python -B tests/windows_launcher.py packaging/Launcher.cs good
+      - name: Trial, the same with the program of 1.0.1 (must differ)
+        if: always()
+        run: python -B tests/windows_launcher.py tests/Launcher-before.cs bad
