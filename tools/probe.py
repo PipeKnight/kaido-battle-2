@@ -72,7 +72,9 @@ def main():
     card = out / "card.ps2"
     if args.card:
         shutil.copyfile(args.card, card)
-    command = [args.runner.resolve(), "--disc", args.iso.resolve(), "--game-dir", args.game.resolve(),
+    # The setup changes the program (sixty.py). Without its name the runner takes the one on the disc, and the game then starts in 60 Hz.
+    program = [f.resolve() for f in args.game.iterdir() if re.fullmatch(r"[A-Z]{4}_\d{3}\.\d{2}", f.name)]
+    command = [args.runner.resolve(), *program, "--disc", args.iso.resolve(), "--game-dir", args.game.resolve(),
                "--memcard", card, "--frames", str(args.frames), "--frames-dir", out,
                "--misses", out / "misses.txt", "--rtc", CLOCK, "--no-record"]
     for frame in args.at:
