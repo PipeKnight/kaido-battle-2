@@ -178,24 +178,6 @@ The runs with the patch were made with SDL 2.30 and with SDL 2.32 on SDL3 (sdl2-
 device is lost, so the first version of the patch did nothing there; the R: Racing Evolution port found that. The game itself ran the same in all runs: 8,600 pictures, the same
 number of cycles. Not tested: Windows, macOS, and real headphones that are switched off or unplugged.
 
-**Less work for the vector unit (after 1.0.1).** Five patches at the end of `patches/order.txt`, collected by my Racing Battle port (`80c466e`) and fitted to this
-runtime by my Initial D port. The vector programs now round toward zero, as the console does, and the processor itself cleans up tiny numbers, so most checks around each
-result are gone. Three are later changes of ps2-native-recomp by exoteric33 and ripsnort (MIT), two come from my ports of The Fast and the Furious and WRC 3.
-
-| Million instructions a picture, two runs each | Before | With the patches |
-| --- | --- | --- |
-| Turbo Festa by day, the vector unit's thread | 12.0 and 12.3 | 11.3 and 11.4 |
-| Night battle in the rain, the vector unit's thread | 21.1 and 21.4 | 19.1 and 19.2 |
-| Turbo Festa by day, the whole game | 55.3 and 55.9 | 55.0 and 55.2 |
-| Night battle in the rain, the whole game | 87.4 and 89.1 | 85.7 and 88.3 |
-
-- That is 7 to 10 % less for this thread and about 1 % less for the whole game. Counted instructions on efficiency cores; no speed was measured.
-- The number of cycles stays the same in seven scenes, also from power-on into the race. All 157 vector programs are ready after the setup; none was compiled later.
-- 66 of 290 pictures are identical. In the others single pixels differ, mostly in leaves and fences; at worst 1,494 of 286,720 differ clearly. I looked at three of the
-  most different ones and at twelve pictures in a row by day and at night: nothing is missing, moved or flickering.
-- Against the exact interpreter, 40 pictures of four races: a third fewer pixels differ than before, and 2,334 instead of 4,146 differ clearly.
-- After the update the setup compiles all vector programs again. The package check runs the two tests of the new arithmetic; so far they ran on Linux only.
-
 **The game did not start on Windows: "[WinError 50] The request is not supported" (after 1.0.1).** RecompLauncher starts the finished game with `--direct`. The EXE then
 closes its own empty console, but the number of that console's input stayed behind and went on to Python. Python copies the input for every program whose output it
 redirects, and Windows refuses a number that no longer belongs to an input. A player reported it for two of my other ports; the setup had finished there. Now the EXE hands on an empty input, and every
