@@ -212,6 +212,24 @@ number of cycles. The first form
 My R: Racing Evolution port found and corrected that (`9df4135`): its Windows files crashed under Wine in 11 of 12 closings before and in none after. Here, with a stand-in for a driver that
 needs four seconds, SDL was taken down under a running attempt in 4 of 6 closings with the first form and in none with this one. Not tested: a real Windows, macOS, and real headphones that are switched off or unplugged.
 
+**Less work for the vector unit (after 1.0.2).** Five patches at the end of `patches/order.txt`, collected by my Racing Battle port (`80c466e`) and fitted to this
+runtime by my Initial D port. The vector programs now round toward zero, as the console does, and the processor itself cleans up tiny numbers, so most checks around each
+result are gone. Three are later changes of ps2-native-recomp by exoteric33 and ripsnort (MIT), two come from my ports of The Fast and the Furious and WRC 3.
+
+| Million instructions a picture, whole game without drawing | Before | With the patches | |
+| --- | --- | --- | --- |
+| Turbo Festa by day | 71.15 | 70.08 | -1.5 % |
+| Night battle in the rain | 112.77 | 110.49 | -2.0 % |
+
+- Counted with `perf stat` on efficiency cores over 600 pictures, two rounds that agree to 0.001 %. No speed was measured, and nobody will notice this gain alone.
+- Two whole races from a cold boot, the night battle won and Turbo Festa driven to the end: the same number of cycles and the same sound. 237 of 401 pictures are
+  identical. In the others single pixels differ, mostly in blossom, leaves and road markings; at worst 910 of 286,720 differ clearly. All 157 vector programs are ready after the
+  setup; none was compiled later.
+- Against the exact interpreter it is closer than before: in 40 pictures of four races 2,334 instead of 4,146 pixels differ clearly. In 50 pictures in a row of the night battle
+  one patch of spray lies elsewhere, before it was four.
+- After the update the setup compiles all vector programs again. The package check runs the two tests of the new arithmetic; they passed on Windows, Linux and
+  macOS (workflow run 52446175141), and on Linux also when built for SSE2 only.
+
 ## Speed
 
 A night battle in the rain on the version that became 0.1.1, measured on 25 December 2026 while nothing else ran on the server: 569 pictures a run, a

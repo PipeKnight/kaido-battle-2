@@ -90,7 +90,7 @@ For the Windows package see [docs/WINDOWS-PACKAGE.md](docs/WINDOWS-PACKAGE.md). 
   licence, so only findings were used and no code: the checksums of the disc and the fixed time step of the car update.
 - [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp) (MIT up to 17 December 2026): the backend, and from a later revision
   the `XGKICK` fix ae0af58a (`patches/vu-xgkick-delay.patch`) and three speed-ups, 99c285a, 30b9aaf and 89ac149 (`patches/upstream-*.patch`),
-  all by ripsnort.
+  all by ripsnort. Three more `upstream-*.patch` files make the vector programs faster, by exoteric33 and ripsnort; each names its commits.
 - The places in memory for the 16:9 view come from the patch by val in [pcsx2_patches](https://github.com/PCSX2/pcsx2_patches) (commit
   `57e7089511430020ad9a8b22c6d27a593057d50a`, taken on 27 December 2026). That project had no licence file on that day.
 - [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) at commit `70f82c2`, unchanged, under the
