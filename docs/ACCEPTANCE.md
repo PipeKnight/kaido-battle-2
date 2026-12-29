@@ -31,6 +31,11 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] Update from 0.1.2 to 0.1.3 on Linux: card, keys and quick saves stay, a career and a quick save load
 - [x] Update from 0.1.3 to 1.0.0 on Linux: card and quick saves stay, a career and a quick save load, untouched keys become the new ones
 - [x] Update from 1.0.0 to 1.0.1 on Linux, finished files: card, keys and quick saves stay, the career loads; quick saves of 1.0.0 run at 50 and 60 Hz
+- [x] Update from 1.0.1 to 1.0.2 on Linux, finished files: card, keys and quick saves stay, the career loads
+- [x] The finished files of 1.0.2: a night battle against a rival with the same pictures and sound as 1.0.1, a career saved and loaded
+- [x] The Windows program hands on a usable input, however it is started (GitHub's Windows, a made-up program)
+- [ ] The game itself started from RecompLauncher on a Windows PC
+- [x] The finished EXE of 1.0.2 under Wine: accepts the disc, refuses others and a cut copy, begins the setup
 - [x] The finished EXE of 1.0.0 under Wine: accepts the disc, refuses others, begins the setup
 - [x] The finished EXE of 1.0.1 under Wine: accepts the disc, refuses others and a cut copy, begins the setup
 - [x] Moving things shown once, lettering complete: window pictures by day and at night in Hakone

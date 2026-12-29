@@ -66,12 +66,15 @@ accelerates, Square brakes. For analog triggers, launch with `--controls racing-
 
 - **The start on Windows,** on two versions of Windows Server, with a made-up program in place of the game: 1.0.1 hands on an input that Windows refuses, this
   version does not. I have not started the game itself from RecompLauncher on a Windows PC.
+- **A night battle against a rival** with this version, from power-on to the result: won, and in 114 pictures and all of the sound the same as with 1.0.1.
+- **Saving and loading** with this version: a career saved in the game's own menu loads after a new start.
+- **An update over 1.0.1:** memory card, keys, remembered disc and quick saves stayed as they were. It took 23 minutes on a busy computer.
 - **50 and 60 Hz,** with 1.0.1: from power-on into the first race the game makes 60 pictures in a second of its own time at 60 Hz and 50 at 50 Hz. **Nobody has timed a race in a
   window at full speed.**
 - **The disc check:** it accepts my disc and refuses copies of it that end too early.
-- **A race at 16:9** with 1.0.0 on an NVIDIA card, driven with the new keys. Nothing is missing at the sides in a race by day and one at night.
+- **A race at 4:3 and at 16:9** with this version, in a window on an NVIDIA card. Nothing is missing at the sides in a race by day, and with 1.0.0 in one at night.
 - **SteamOS:** with version 0.1.3 I ran the whole setup with only the programs of a published SteamOS package list in reach.
-- **The Windows program** of 1.0.1, under Wine on Linux: it accepts my disc as `.iso` and as `.bin`, refuses two other games and a file without a disc, and
+- **The Windows program** of this version, under Wine on Linux: it accepts my disc as `.iso` and as `.bin`, refuses two other games and a file without a disc, and
   the setup begins. The whole setup ran through it with an earlier version. The build tools were already in place, because Wine cannot run their
   download.
 - **The game**, with scripted controllers on Linux and mostly with earlier versions: from power-on through the career start into Hakone at 50
