@@ -107,6 +107,9 @@ Racing Battle: C1 Grand Prix (6abdd6f). On Windows the first start asks for the 
 its memory card, is refused. After a finished setup the files of the build go, on Windows also CMake, Ninja, the downloads and the parts of the compiler for other systems; a build that broke off goes with the
 next finished one. On Windows 11, with a stand-in for the build tools and the game: 55 checks of the folder and eight of the start program passed.
 
+**A setup that was broken off, in a folder with square brackets (for 1.0.4).** There every start of the Windows program runs a copy of CMake of its own, and the build folder names the one it was made with. `forget_old_places()`
+in `tools/build.py` makes the build files anew when that is not the CMake that runs now, and keeps the compiled objects. From my Rumble Racing port (559d0dd), with its tests.
+
 **Waiting threads on a Mac (for 1.0.4).** `patches/mac-wake.patch` and `patches/queue-stress-stopped-thread.patch`, from my Racing Battle: C1 Grand Prix port (91f3246), unchanged. The package check now
 runs `ps2queuestresstest` on all three systems, which looks for lost wake-ups. The time won in the game is not measured.
 
