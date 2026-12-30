@@ -62,8 +62,9 @@ If something fails, the newest file in the folder `logs` says why. Memory card, 
 - Most controllers are known by their model, also through the community's list. Any other joins when you press a button on it; if its buttons
   are in the wrong places, F1, Change keys swaps them.
 - **Widescreen:** F1, Picture format (from 1.0.4) switches between 4:3 and 16:9 while you play and remembers the choice. `--widescreen`, or Picture
-  format in RecompLauncher, starts with 16:9 whatever you chose there. 16:9 shows a third more at the sides. The race display and the menus are
-  stretched, because the game has them for 4:3 only. The default stays 4:3 as on the PS2.
+  format in RecompLauncher, starts with 16:9 whatever you chose there. 16:9 shows a third more at the sides. The race display and the menus
+  keep their shape. Films, full-screen pictures and the backgrounds of the menus are stretched, because the game has them for 4:3 only. The
+  default stays 4:3 as on the PS2.
 - `--controls racing-triggers` puts accelerator and brake on the triggers and leaves the buttons free.
 - **Resolution:** 2x or 3x under F1. 4x needs a strong graphics card.
 - `--help` lists every option.

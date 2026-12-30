@@ -92,7 +92,15 @@ Engine and music overlap in a race, so its sound was compared only roughly: the 
 **Picture format in the F1 menu (for 1.0.4).** `patches/picture-format.patch`, from my Enthusia port (0d604de), joined by hand with the line for 60 Hz. The runner gets the four widths of the view for both
 formats and writes those of the shown one before every picture. The choice stands in `keys.ini`; `--widescreen` goes before it. Seen in windows of 960 x 720 and 1280 x 720 on an NVIDIA card: a race by day
 switched to 16:9, started again in 16:9 and switched back, a night battle and the first menus with `--widescreen`. The window changes its shape with the picture. The test of pad and menu (212 checks) covers
-the line and the file. The race display and the menus are stretched at 16:9.
+the line and the file.
+
+**Race display and menus at 16:9 (for 1.0.4).** Kaido draws the 3D view or the background of a menu into one buffer, copies it to the shown one in strips and puts dials, lettering and buttons on top,
+see-through and at depth 0 or 1. With `patches/keep-shapes.patch` the runner draws those shapes at three quarters of their width, towards the middle, as long as 16:9 is shown. Long bars still reach the
+edge, the map is narrowed together with its window, and the mirror, which has the new width already, stays. The rules stand in `runtime/src/gs/flat_layer.hpp` and know no address of the game; their test is
+`ps2flatlayertest`. A recorded drive from power-on through the career start and the first event, 12,400 pictures, one of 300 looked at: at 4:3 all 41 are the same as without the patch; at 16:9 the race
+display, the menus, the messages and the results have the shape they have at 4:3. Still stretched: films, full-screen pictures such as the legal notes, the loading picture and the backgrounds of the menus.
+With an NVIDIA card the first 8,800 pictures of that drive are practically the same (29 looked at). Switched with F1 in the middle of a race by day and of a night battle, seen in windows with the software
+renderer, and back to 4:3 on the card. In a battle the frame around the two SP bars still reaches the edges, so a full bar ends before its frame does. The patch takes 0.75 % more processor instructions.
 
 **Waiting threads on a Mac (for 1.0.4).** `patches/mac-wake.patch` and `patches/queue-stress-stopped-thread.patch`, from my Racing Battle: C1 Grand Prix port (91f3246), unchanged. The package check now
 runs `ps2queuestresstest` on all three systems, which looks for lost wake-ups. The time won in the game is not measured.

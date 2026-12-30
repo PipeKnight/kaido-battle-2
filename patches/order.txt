@@ -123,3 +123,4 @@ start-sixty.patch
 picture-format.patch
 mac-wake.patch
 queue-stress-stopped-thread.patch
+keep-shapes.patch

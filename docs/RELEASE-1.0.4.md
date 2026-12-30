@@ -3,7 +3,8 @@
 ### Changes since 1.0.3
 
 - **Picture format in the F1 menu:** it switches between 4:3 and 16:9 at once and remembers the choice. An untouched window takes the new shape. 16:9 shows a third more at the sides. The race
-  display and the menus are still stretched there, because the game has them for 4:3 only. 4:3 stays the default. If you choose 16:9 in RecompLauncher, every start is in 16:9; its other choice leaves
+  display and the menus keep their shape: dials are round, and the map is not pulled apart. Films, full-screen pictures and the backgrounds of the menus are still stretched,
+  because the game has them for 4:3 only. 4:3 stays the default. If you choose 16:9 in RecompLauncher, every start is in 16:9; its other choice leaves
   the format to the F1 menu.
 - **macOS 14.4 and later:** the threads of the port wake each other at once instead of looking for work a thousand times a second.
 - **Windows:** an editor that you open for `keys.ini` from the F1 menu stays open when the game was started right after its setup and then ends.
@@ -63,7 +64,8 @@ accelerates, Square brakes. For analog triggers, launch with `--controls racing-
 
 **Nobody has played it by hand yet.** I tested with programs that press the buttons, on Linux.
 
-- **Picture format in the F1 menu,** in a window on an NVIDIA card: 4:3 to 16:9 during a race, a new start that keeps it, and back. `--widescreen` starts with 16:9 whatever the menu had.
+- **Picture format in the F1 menu,** in a window on an NVIDIA card: a new start that keeps 16:9, and back to 4:3 during a race. `--widescreen` starts with 16:9 whatever the menu had. The race display and
+  the menus were compared from power-on into the first event. The switch to 16:9 in the middle of a race and of a night battle was looked at with the software renderer.
 - **Start in 60 Hz:** switched on, the game goes from power-on through the career start into its first event at 60 Hz, and a recorded drive wins it with 6,370 points, as
   it does with 60 Hz chosen in the game's own menu. Switched off, the first menu offers both as before. The line in the F1 menu keeps its choice for the next start.
 - **50 against 60 Hz:** a recorded drive wins the first event with the same 6,370 points in both, and a night battle takes the same time on the race
@@ -92,6 +94,7 @@ accelerates, Square brakes. For analog triggers, launch with `--controls racing-
 
 ### Known limits
 
+- At 16:9 the frame around the SP bars of a battle is wider than the bars: a full bar ends a little before its frame does.
 - **A real SteamOS or Steam Deck, AMD and Intel graphics cards are untested.** If it does not work for you there, please send me the newest file from the
   `logs` folder.
 - Not tested by hand: a real keyboard, controller or wheel, the picture in full screen, and whether sound and films are clean and in step. Nobody has
