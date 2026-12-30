@@ -47,6 +47,8 @@ def main():
     p.add_argument("support", type=Path, help="the unpacked support files of the EXE")
     p.add_argument("place", type=Path, help="a folder on the same drive as TOOLS for the test's own folder")
     args = p.parse_args()
+    if Path(sys.executable).resolve().is_relative_to(args.tools.resolve()):
+        p.error("start this test with another Python than the one in TOOLS, which it replaces")
     home = args.place.resolve() / "New place [2]"
     home.mkdir()
     data = home / "KaidoRacerRecomp"

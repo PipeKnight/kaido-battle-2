@@ -111,7 +111,8 @@ jobs:
       - name: Set up again with the finished EXE in a folder with brackets, after the clean-up (Windows)
         if: runner.os == 'Windows'
         timeout-minutes: 15
-        run: python -X utf8 -B tests/windows_brackets.py local/packages/KaidoRacer-Windows-x64.exe "$env:RUNNER_TEMP\first-setup\data\cache\portable" local/check/support "$env:RUNNER_TEMP"
+        # not with the Python among the tools, which this test replaces
+        run: '& "$env:pythonLocation\python.exe" -X utf8 -B tests/windows_brackets.py local/packages/KaidoRacer-Windows-x64.exe "$env:RUNNER_TEMP\first-setup\data\cache\portable" local/check/support "$env:RUNNER_TEMP"'
       - uses: actions/upload-artifact@v7
         with:
           name: KaidoRacer-${{ runner.os }}-${{ runner.arch }}
