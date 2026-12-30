@@ -89,6 +89,15 @@ The game asks for the mode at every start, also with a memory card.
 Fades and sparks also go by pictures, so at 50 Hz they are slow like the rest. Not tried at 60 Hz: ghosts and replays made in the other mode, rumble, the ending, other courses.
 Engine and music overlap in a race, so its sound was compared only roughly: the music keeps its tempo.
 
+**Picture format in the F1 menu (for 1.0.4).** `patches/picture-format.patch`, from my Enthusia port (0d604de), joined by hand with the line for 60 Hz. The runner gets the four widths of the view for both
+formats and writes those of the shown one before every picture. The choice stands in `keys.ini`; `--widescreen` goes before it. Seen in windows of 960 x 720 and 1280 x 720 on an NVIDIA card: a race by day
+switched to 16:9, started again in 16:9 and switched back, a night battle and the first menus with `--widescreen`. The window changes its shape with the picture. The test of pad and menu (212 checks) covers
+the line and the file. The race display and the menus are stretched at 16:9.
+
+**The downloaded program on Windows (for 1.0.4).** `tests/windows_first_setup.py` starts the finished EXE with the mark that Windows gives to downloads, once as RecompLauncher does and once without options, up
+to the first step of the compiler. In other ports of mine such a file could not load its own check of the tools. The start program here has no such step; the job keeps it so. On Linux the same way works with
+the AppImage.
+
 **Start in 60 Hz (for 1.0.3).** Off by default. A line in the F1 menu, `start_60hz` in `keys.ini`, `--start-60hz on|off` and a setting in RecompLauncher; the last two win
 over the menu's choice. How it works: two places of the program read a word from unused bytes before they are translated ([tools/sixty.py](../tools/sixty.py)), the video mode
 at the start and the first menu. The words say "as on the disc" until the runner writes others (`patches/start-sixty.patch`). Only for version 1.02; with another version the
@@ -125,6 +134,15 @@ every Python of the setup uses UTF-8. Found and first repaired in my Rumble Raci
 builds in a folder with such letters.
 
 ## The finished files of 1.0.3
+
+The published files are those of commit 0df00d2, checked on 30 December 2026. Against the files of bd908d3, whose check follows below, only `tools/desktop.py`, the Windows start program, the release date and the
+Mac app's signature differ. Checked again with the new files:
+
+| Check | Result |
+| --- | --- |
+| Update over 1.0.2 on Linux | 22 minutes with three jobs; card, keys, remembered disc and three quick saves unchanged, one build left, 157 vector programs, starts afterwards |
+| The whole setup with the EXE under Wine, in a folder "José Ł Ж", with its output in a pipe | Finishes in 30 minutes with two jobs, 157 vector programs; starts afterwards and runs 100 pictures with the software renderer. The step for the graphics card fails there, because Wine's own shader compiler is unfinished; the setup says so and goes on |
+| The package test in a folder with Ł and И | Part of the packages' workflow on GitHub's Windows, Linux and macOS |
 
 This is the check of the files before the repair above. The game's sources and patches did not change with it.
 
