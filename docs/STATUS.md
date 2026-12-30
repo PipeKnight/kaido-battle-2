@@ -117,7 +117,16 @@ In the last part a made-up program stood in for the game. It sets the video mode
 video mode request sets the rate (`runtime/src/hw.cpp`), and the one pacing routine (`pace()` in `host/window.cpp`) reads it. That routine may run up to 1%
 faster or slower to follow the sound; without any sound it runs 1% fast, and that is what the figures show. Nobody has timed a race in a window at full speed.
 
+## Letters in a folder's name (for 1.0.3)
+
+On Windows the setup of 1.0.2 and earlier stops when the path of the data folder, for example the user's name, has certain letters. Python reads and prints in the old code page there, and the translator
+names its files in UTF-8. It hits every letter that the code page lacks, and some that it has: Á, Í and Ý on a Western Windows, Ł, Ę, Ń and Ř on a Central European one, the capital И on a Russian one. Now
+every Python of the setup uses UTF-8. Found and first repaired in my Rumble Racing port (0f781df), where GitHub's Windows shows the fault and the repair; the lines are the same here. The package test now
+builds in a folder with such letters.
+
 ## The finished files of 1.0.3
+
+This is the check of the files before the repair above. The game's sources and patches did not change with it.
 
 Checked on 30 December 2026: Linux and Windows files of commit bd908d3 (workflow run 52635757708), all six files against `SHA256SUMS`. Points marked * ran with the files of 326daa5; between the two only
 one line of `tools/build.py`, a test, a test tool and texts changed, and both setups compiled the same sources and the same translated code.

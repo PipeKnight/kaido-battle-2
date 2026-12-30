@@ -9,6 +9,7 @@ the game's first menu at every start.
   start.
 - **Setup:** it now shows how far it is in its long steps. Before, one line could stand still for minutes and look like a hang.
 - **Second start:** if the game is already running, the port now says so. Before, the second start waited without a word.
+- **Folder names on Windows:** the setup no longer stops when the path of its folder has letters such as Ł or a capital И, for example in your user name.
 - **Interrupted setup:** on Linux and macOS no compiler stays behind when the setup is closed by force.
 - **Less work for the processor:** the game's vector programs need 1.5 to 2 % fewer instructions for the whole game. They also round as the console does, so single pixels
   differ from 1.0.2.
