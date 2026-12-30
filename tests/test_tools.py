@@ -65,6 +65,14 @@ class Discs(unittest.TestCase):
         self.assertEqual(disc.prepare(source, self.folder / "game", plain)["image"], str(plain.resolve()))
         source.file.close()
 
+    def test_the_made_up_disc_of_the_first_setup_is_accepted(self):
+        import windows_first_setup
+        path = self.folder / "made up.iso"
+        windows_first_setup.made_up_disc(path)
+        source = disc.Disc(path)
+        self.assertEqual(disc.identify(source)[:2], ("SLES-53191", "SLES_531.91"))
+        source.file.close()
+
     def test_other_and_damaged_images_are_refused(self):
         other = disc.Disc(self.image("other.iso", sectors(b"SLES_000.01")))
         with self.assertRaisesRegex(ValueError, "found SLES-00001"):
@@ -361,6 +369,31 @@ class Player(unittest.TestCase):
             with self.assertRaises(subprocess.TimeoutExpired):
                 desktop.watch([sys.executable, "-c", "import time; time.sleep(60)"], None, log, lambda: None, timeout=1)
             self.assertLess(time.monotonic() - start, 20)
+
+    @unittest.skipUnless(os.name == "nt", "Linux and macOS end only the parts of the setup")
+    def test_an_editor_opened_after_a_setup_stays_open(self):
+        for free in (False, True):
+            code = (f"import subprocess,sys;sys.path.insert(0,{str(ROOT / 'tools')!r});import together\ntogether.run([sys.executable,'-c','pass'])\n"
+                    + "together.let_go()\n" * free + "print(subprocess.Popen([sys.executable,'-c','import time;time.sleep(4);print(1)']).pid,flush=True)")
+            with self.subTest(free=free):  # the editor writes a line when nobody ends it
+                said = subprocess.run([sys.executable, "-c", code], stdin=subprocess.DEVNULL, capture_output=True, text=True).stdout.split()
+                self.assertEqual(said[1:], ["1"] if free else [])
+
+    def test_a_disk_image_that_does_not_open_at_once_is_tried_again(self):
+        import package
+
+        def refuse(times):
+            return mock.patch.object(package, "run", side_effect=[subprocess.CalledProcessError(1, "hdiutil")] * times + [None])
+        for times in (0, 2):
+            with refuse(times) as run, contextlib.redirect_stderr(io.StringIO()):
+                package.attach("a.dmg", "mount", pause=0)
+                self.assertEqual(run.call_count, times + 1)
+        with refuse(3), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(subprocess.CalledProcessError):
+            package.attach("a.dmg", "mount", pause=0)
+
+    def test_both_picture_formats_are_given_to_the_runner(self):
+        import view
+        self.assertEqual(view.both().splitlines(), [f"3 {p:x} 4 3f800000" for p in view.PLACES] + [f"4 {p:x} 4 3f400000" for p in view.PLACES])  # place 3 counts at 4:3, place 4 at 16:9
 
     def test_a_part_that_ends_by_the_broken_pipe_leaves_nothing_either(self):
         part = ("import subprocess,sys,time;subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)'],start_new_session=True,stdout=subprocess.DEVNULL)\n"

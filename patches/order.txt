@@ -120,3 +120,4 @@ upstream-vu1-divide-inline.patch
 vu1-processor-cleanup.patch
 vu1-add-immediate-guard.patch
 start-sixty.patch
+picture-format.patch

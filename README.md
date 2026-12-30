@@ -55,14 +55,15 @@ If something fails, the newest file in the folder `logs` says why. Memory card, 
 - **Choose 60 Hz.** At 50 Hz the European version runs 17 % slower than intended. Switch on "Start in 60 Hz" under F1 or in RecompLauncher (from
   1.0.3, off by default), or start with `--start-60hz on`: from the next start the game comes up in 60 Hz and skips the choice on its first menu.
   Without it, take "Test NTSC(60Hz)" on that menu and press Start within ten seconds.
-- **F1**, or Select and Start together, opens the menu: quick saves, picture, resolution, keys, quit.
+- **F1**, or Select and Start together, opens the menu: quick saves, picture, picture format, resolution, keys, quit.
 - **Keys:** W accelerates, S brakes, A and D or the left and right arrow steer, Space is the handbrake, C changes the view, B looks back, Escape
   pauses. In the menus the arrows move, Enter or W chooses, Backspace goes back. F1, Change keys changes them. If you changed a key in an
   earlier version, all your keys stay as they were.
 - Most controllers are known by their model, also through the community's list. Any other joins when you press a button on it; if its buttons
   are in the wrong places, F1, Change keys swaps them.
-- **Widescreen:** `--widescreen`, or Picture format in RecompLauncher (from 1.0.0), shows 16:9 with a third more to see at the sides. The race
-  display and the menus are stretched, because the game has them for 4:3 only. The default stays 4:3 as on the PS2.
+- **Widescreen:** F1, Picture format (from 1.0.4) switches between 4:3 and 16:9 while you play and remembers the choice. `--widescreen`, or Picture
+  format in RecompLauncher, starts with 16:9 whatever you chose there. 16:9 shows a third more at the sides. The race display and the menus are
+  stretched, because the game has them for 4:3 only. The default stays 4:3 as on the PS2.
 - `--controls racing-triggers` puts accelerator and brake on the triggers and leaves the buttons free.
 - **Resolution:** 2x or 3x under F1. 4x needs a strong graphics card.
 - `--help` lists every option.

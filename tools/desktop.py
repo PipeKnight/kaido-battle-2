@@ -475,7 +475,7 @@ def play(args, slot, info, image, compiler):
     listed = slot / "game/entries.txt"
     if listed.is_file() and listed.stat().st_size:  # the known version, see entries(); in another one the values lie elsewhere, and 16:9 only stretches the picture
         view_file = slot / "view.txt"
-        view_file.write_text(view.values(view.WIDE if args.widescreen else view.ORIGINAL))
+        view_file.write_text(view.both())
         sixty_file = slot / "sixty.txt"
         sixty_file.write_text(sixty.words())
         command += ["--patches", str(view_file), "--sixty", str(sixty_file)]
@@ -513,7 +513,8 @@ def main():
     p.add_argument("--size", metavar="WIDTHxHEIGHT")
     p.add_argument("--fullscreen", action="store_true")
     p.add_argument("--widescreen", action="store_true",
-                   help="16:9 with more to see at both sides; the race display and the menus are stretched, since the game has them for 4:3 only")
+                   help="16:9 with more to see at both sides; the race display and the menus are stretched, since the game has them for 4:3 only. "
+                        "Default: the choice in the F1 menu, at first 4:3")
     p.add_argument("--start-60hz", choices=("on", "off"),
                    help="start in 60 Hz, the right speed, and skip the choice on the game's first menu; at 50 Hz it runs 17 %% slower than intended. Default: the choice in the F1 menu, off at first")
     p.add_argument("--vsync", choices=("on", "off"))
@@ -544,6 +545,7 @@ def main():
             with Log(args.data_dir / "logs" / time.strftime("setup-%Y%m%d-%H%M%S.log")):
                 ready = setup(args)
         if not args.prepare:
+            together.let_go()
             play(args, *ready)
 
 

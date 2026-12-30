@@ -10,7 +10,12 @@ PLACES = 0x431190, 0x4322D0, 0x433410, 0x433F90
 ORIGINAL, WIDE = 1.0, 0.75
 
 
-def values(squeeze):
+def values(squeeze, place=1):
     """Lines for the runner's --patches, written again before every picture: a quick save made in the other format takes on this one."""
     number, = struct.unpack("<I", struct.pack("<f", squeeze))
-    return "".join(f"1 {address:x} 4 {number:x}\n" for address in PLACES)
+    return "".join(f"{place} {address:x} 4 {number:x}\n" for address in PLACES)
+
+
+def both():
+    """The lines for 4:3 (place 3) and for 16:9 (place 4). The runner takes those of the format that is shown, so the F1 menu can switch it."""
+    return values(ORIGINAL, 3) + values(WIDE, 4)

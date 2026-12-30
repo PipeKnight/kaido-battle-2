@@ -83,7 +83,7 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           mount="$RUNNER_TEMP/package-dmg"
-          hdiutil attach -quiet -readonly -nobrowse -mountpoint "$mount" local/packages/KaidoRacer-macOS-arm64.dmg
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" local/packages/KaidoRacer-macOS-arm64.dmg
           trap 'hdiutil detach -quiet "$mount"' EXIT
           diff -r "$mount/KaidoRacer.app" local/check/KaidoRacer.app
           # The entry program is the only compiled file; the player's Mac compiles the rest.
@@ -94,14 +94,13 @@ jobs:
           test "$(otool -l "$compiled" | awk '/LC_BUILD_VERSION/ {found=1} found && $1 == "minos" {print $2; exit}')" = 15.0
           test "$(plutil -extract LSMinimumSystemVersion raw "$mount/KaidoRacer.app/Contents/Info.plist")" = 15.0
       # From here on python is the player's portable one, which does not look for modules beside a script.
-      - name: Install the player's own build tools (Windows)
+      - name: Set up with an EXE that Windows marked as downloaded, up to the first step of the compiler (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $tools = "$env:RUNNER_TEMP\package-tools"
-          $env:PSModulePath = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\Modules"
-          powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File local/check/support/portable.ps1 -Dir $tools
+          python -B tests/windows_first_setup.py local/packages/KaidoRacer-Windows-x64.exe "$env:RUNNER_TEMP\first-setup"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $tools = "$env:RUNNER_TEMP\first-setup\data\cache\portable"
           "$tools\llvm-mingw\bin", "$tools\cmake\bin", "$tools\ninja", "$tools\python" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
       - name: Build and run the packaged runtime with a made-up program
         run: python -B tools/check_package.py local/check/support
