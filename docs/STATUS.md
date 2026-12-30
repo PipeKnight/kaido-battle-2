@@ -95,7 +95,8 @@ switched to 16:9, started again in 16:9 and switched back, a night battle and th
 the line and the file. The race display and the menus are stretched at 16:9.
 
 **The downloaded program on Windows (for 1.0.4).** `tests/windows_first_setup.py` starts the finished EXE with the mark that Windows gives to downloads, once as RecompLauncher does and once without options, up
-to the first step of the compiler. In other ports of mine such a file could not load its own check of the tools. The start program here has no such step; the job keeps it so. On Linux the same way works with
+to the first step of the compiler. GitHub's Windows did both on 30 December 2026 (commit 8c3ccf6, run 52711381376): in the first case it loaded and unpacked the four build tools, in the second it found
+them in place, and both times the compiler began. The disc is a made-up one, so this shows nothing about the game itself, and nobody clicks through the warning that Windows shows for such a file. In other ports of mine such a file could not load its own check of the tools. The start program here has no such step; the job keeps it so. On Linux the same way works with
 the AppImage.
 
 **Start in 60 Hz (for 1.0.3).** Off by default. A line in the F1 menu, `start_60hz` in `keys.ini`, `--start-60hz on|off` and a setting in RecompLauncher; the last two win

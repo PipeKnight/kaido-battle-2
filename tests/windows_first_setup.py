@@ -48,8 +48,9 @@ def end(process):
         os.killpg(process.pid, signal.SIGKILL)
 
 
-def first_step(name, command, limit=1500):
-    """Start it and end it with everything behind it at the compiler's first step. A message box that waits for a click runs into the limit."""
+def first_step(name, command, data, limit=1500):
+    """Start it and end it with everything behind it at the compiler's first step, which must have left a compiled file below DATA: the step is counted, too,
+    when it fails, and ending the others makes them say FAILED. A message box that waits for a click runs into the limit."""
     process = subprocess.Popen(command, cwd=command[0].parent, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
                                errors="replace", start_new_session=not WINDOWS)
     watch = threading.Timer(limit, end, [process])
@@ -62,8 +63,10 @@ def first_step(name, command, limit=1500):
             end(process)
     process.wait()
     watch.cancel()
-    print(f"{'ok   ' if reached else 'WRONG'} {name}: {'the compiler works' if reached else f'ended with {process.returncode} before the compiler'}", flush=True)
-    return reached
+    made = [f.name for f in data.glob("cache/setup/*/build/**/*.cpp.o*") if f.suffix in (".o", ".obj") and f.stat().st_size]
+    said = f"the compiler made {', '.join(made)}" if made else "the first step of the compiler failed" if reached else f"ended with {process.returncode} before the compiler"
+    print(f"{'ok   ' if reached and made else 'WRONG'} {name}: {said}", flush=True)
+    return reached and bool(made)
 
 
 def main():
@@ -76,14 +79,16 @@ def main():
     if WINDOWS:
         with open(f"{marked}:Zone.Identifier", "w") as mark:
             mark.write("[ZoneTransfer]\nZoneId=3\n")
+        with open(f"{marked}:Zone.Identifier") as mark:
+            print(f"the mark on the program: {mark.read().split()}")
     made_up_disc(image)
-    good = first_step("--prepare, as RecompLauncher starts it", [marked, "--prepare", "--disc", image, "--data-dir", data])
+    good = first_step("--prepare, as RecompLauncher starts it", [marked, "--prepare", "--disc", image, "--data-dir", data], data)
     try:
         home().mkdir(parents=True)
         (home() / "disc.txt").write_text(f"{image}\n")
         if (data / "cache/portable").exists():
             shutil.copytree(data / "cache/portable", home() / "cache/portable")  # not 300 MB once more
-        good &= first_step("without options, as a double-click does it", [marked])
+        good &= first_step("without options, as a double-click does it", [marked], home())
     finally:
         shutil.rmtree(home(), ignore_errors=True)  # made by this test, see above
     sys.exit(not good)
