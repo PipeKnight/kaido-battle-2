@@ -117,6 +117,26 @@ In the last part a made-up program stood in for the game. It sets the video mode
 video mode request sets the rate (`runtime/src/hw.cpp`), and the one pacing routine (`pace()` in `host/window.cpp`) reads it. That routine may run up to 1%
 faster or slower to follow the sound; without any sound it runs 1% fast, and that is what the figures show. Nobody has timed a race in a window at full speed.
 
+## The finished files of 1.0.3
+
+Checked on 30 December 2026: Linux and Windows files of commit bd908d3 (workflow run 52635757708), all six files against `SHA256SUMS`. Points marked * ran with the files of 326daa5; between the two only
+one line of `tools/build.py`, a test, a test tool and texts changed, and both setups compiled the same sources and the same translated code.
+
+| Check | Result |
+| --- | --- |
+| Contents | AppImage and tarball hold the same files, patches and tools are those of the commit, the EXE in the Easy Setup ZIP is the portable one |
+| Update over 1.0.2 | Card, keys, remembered disc and three quick saves unchanged, one build left, 157 vector programs, starts afterwards. The display names every step and never goes back; longest silence 16 s |
+| Start in 60 Hz * | From power-on through the career start into Turbo Festa, a recorded drive wins it with 6,370 points; no program compiled late |
+| Night battle against a rival, 600 pictures * | Same cycles and sound as 1.0.2; at most 518 of 286,720 pixels in a picture clearly different |
+| Saved career * | Loads. 29 of 33 pictures the same as with 1.0.2, at most 6 pixels clearly different; the first menu offers 50 and 60 Hz |
+| Launcher settings * | All 12 choices start; card and saves unchanged |
+| Second start while the game runs * | Refused after about 2 s with code 3, also with `--prepare`; the first game goes on. 1.0.2 says nothing for 15 s |
+| In a window on an NVIDIA card * | A quick save of 1.0.2 loads, the scale changes from 2x to 3x during the race, the launcher's 60 Hz setting shows as "set at the start" |
+| The EXE under Wine | Accepts the disc as `.iso` and `.bin`, refuses two other games, an empty file and a cut copy, begins to compile |
+
+Left out, because nothing it depends on changed since 1.0.2: a folder with other characters, 16:9 in a race, SteamOS's programs, a new save in the game's own menu. Not checked: a real Windows PC, a Mac, a
+Steam Deck, and the game played by hand.
+
 ## The finished files of 1.0.2
 
 Built from commit 2620eb3 (workflow run 52467896015), checked on Linux with the disc:

@@ -19,7 +19,7 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [ ] A race in a window timed at full speed
 - [x] 60 Hz mode from a cold boot into the first race
 - [x] Start in 60 Hz: from a cold boot into the first race, the line in the F1 menu, and the first menu as before when it is off (runner, software renderer)
-- [ ] Start in 60 Hz in the finished files, with RecompLauncher's setting
+- [x] Start in 60 Hz in the finished files of 1.0.3, with the option that RecompLauncher's setting passes (Linux)
 - [x] Analog pressure: partial and full accelerator and brake measured in the game
 - [ ] Classic pad, racing triggers and wheel with real devices
 - [x] Roadside foliage and rails: no triangle crosses the camera plane, no draw guard needed (Hakone by day and night)
@@ -34,6 +34,9 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] Update from 0.1.3 to 1.0.0 on Linux: card and quick saves stay, a career and a quick save load, untouched keys become the new ones
 - [x] Update from 1.0.0 to 1.0.1 on Linux, finished files: card, keys and quick saves stay, the career loads; quick saves of 1.0.0 run at 50 and 60 Hz
 - [x] Update from 1.0.1 to 1.0.2 on Linux, finished files: card, keys and quick saves stay, the career loads
+- [x] Update from 1.0.2 to 1.0.3 on Linux, finished files: card, keys and quick saves stay, the career loads
+- [x] The finished files of 1.0.3: a daytime event won in 60 Hz, part of a night battle as in 1.0.2, a second start refused
+- [x] The finished EXE of 1.0.3 under Wine: accepts the disc, refuses others and a cut copy, begins the setup
 - [x] The finished files of 1.0.2: a night battle against a rival with the same pictures and sound as 1.0.1, a career saved and loaded
 - [x] The Windows program hands on a usable input, however it is started (GitHub's Windows, a made-up program)
 - [ ] The game itself started from RecompLauncher on a Windows PC
