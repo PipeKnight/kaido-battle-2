@@ -94,6 +94,9 @@ formats and writes those of the shown one before every picture. The choice stand
 switched to 16:9, started again in 16:9 and switched back, a night battle and the first menus with `--widescreen`. The window changes its shape with the picture. The test of pad and menu (212 checks) covers
 the line and the file. The race display and the menus are stretched at 16:9.
 
+**Waiting threads on a Mac (for 1.0.4).** `patches/mac-wake.patch` and `patches/queue-stress-stopped-thread.patch`, from my Racing Battle: C1 Grand Prix port (91f3246), unchanged. The package check now
+runs `ps2queuestresstest` on all three systems, which looks for lost wake-ups. The time won in the game is not measured.
+
 **The downloaded program on Windows (for 1.0.4).** `tests/windows_first_setup.py` starts the finished EXE with the mark that Windows gives to downloads, once as RecompLauncher does and once without options, up
 to the first step of the compiler. GitHub's Windows did both on 30 December 2026 (commit 8c3ccf6, run 52711381376): in the first case it loaded and unpacked the four build tools, in the second it found
 them in place, and both times the compiler began. The disc is a made-up one, so this shows nothing about the game itself, and nobody clicks through the warning that Windows shows for such a file. In other ports of mine such a file could not load its own check of the tools. The start program here has no such step; the job keeps it so. On Linux the same way works with

@@ -5,6 +5,7 @@
 - **Picture format in the F1 menu:** it switches between 4:3 and 16:9 at once and remembers the choice. An untouched window takes the new shape. 16:9 shows a third more at the sides. The race
   display and the menus are still stretched there, because the game has them for 4:3 only. 4:3 stays the default. If you choose 16:9 in RecompLauncher, every start is in 16:9; its other choice leaves
   the format to the F1 menu.
+- **macOS 14.4 and later:** the threads of the port wake each other at once instead of looking for work a thousand times a second.
 - **Windows:** an editor that you open for `keys.ini` from the F1 menu stays open when the game was started right after its setup and then ends.
 
 **After the update the first start sets the game up once more,** which takes as long as the first time. Keep the disc image at hand. Your memory card, keys, settings and

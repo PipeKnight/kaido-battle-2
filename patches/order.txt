@@ -121,3 +121,5 @@ vu1-processor-cleanup.patch
 vu1-add-immediate-guard.patch
 start-sixty.patch
 picture-format.patch
+mac-wake.patch
+queue-stress-stopped-thread.patch
