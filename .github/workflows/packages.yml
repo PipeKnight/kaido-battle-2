@@ -48,6 +48,10 @@ jobs:
       - name: Check the input that the Windows program hands on
         if: runner.os == 'Windows'
         run: python -B tests/windows_launcher.py
+      - name: Check where the Windows program puts its files
+        if: runner.os == 'Windows'
+        timeout-minutes: 10
+        run: python -B tests/windows_folder.py
       - name: Check the RecompLauncher profile
         if: runner.os == 'Linux'
         run: |
@@ -104,6 +108,10 @@ jobs:
           "$tools\llvm-mingw\bin", "$tools\cmake\bin", "$tools\ninja", "$tools\python" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
       - name: Build and run the packaged runtime with a made-up program
         run: python -B tools/check_package.py local/check/support
+      - name: Set up again with the finished EXE in a folder with brackets, after the clean-up (Windows)
+        if: runner.os == 'Windows'
+        timeout-minutes: 15
+        run: python -X utf8 -B tests/windows_brackets.py local/packages/KaidoRacer-Windows-x64.exe "$env:RUNNER_TEMP\first-setup\data\cache\portable" local/check/support "$env:RUNNER_TEMP"
       - uses: actions/upload-artifact@v7
         with:
           name: KaidoRacer-${{ runner.os }}-${{ runner.arch }}

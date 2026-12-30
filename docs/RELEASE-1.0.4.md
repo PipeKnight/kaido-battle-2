@@ -6,6 +6,9 @@
   display and the menus keep their shape: dials are round, and the map is not pulled apart. Films, full-screen pictures and the backgrounds of the menus are still stretched,
   because the game has them for 4:3 only. 4:3 stays the default. If you choose 16:9 in RecompLauncher, every start is in 16:9; its other choice leaves
   the format to the F1 menu.
+- **Windows: you choose where the game's files go.** The first start asks for the folder and suggests one beside the program. If you have played an older version, its folder stays in use. To move
+  everything to another folder or drive, hold Shift while you start the program.
+- **Less space on Windows:** after the setup the game keeps about 0.5 GB instead of about 1.3 GB, because what only the setup needed is deleted. A later update downloads about 115 MB of build tools again.
 - **macOS 14.4 and later:** the threads of the port wake each other at once instead of looking for work a thousand times a second.
 - **Windows:** an editor that you open for `keys.ini` from the F1 menu stays open when the game was started right after its setup and then ends.
 

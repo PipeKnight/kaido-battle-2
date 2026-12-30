@@ -102,6 +102,11 @@ display, the menus, the messages and the results have the shape they have at 4:3
 With an NVIDIA card the first 8,800 pictures of that drive are practically the same (29 looked at). Switched with F1 in the middle of a race by day and of a night battle, seen in windows with the software
 renderer, and back to 4:3 on the card. In a battle the frame around the two SP bars still reaches the edges, so a full bar ends before its frame does. The patch takes 0.75 % more processor instructions.
 
+**The folder of the game's files and the clean-up (for 1.0.4).** `packaging/GameFolder.cs`, `tools/tidy.py` with its list of the build tools, and their tests come from my ports of The Fast and the Furious and
+Racing Battle: C1 Grand Prix (6abdd6f). On Windows the first start asks for the folder, `--move` or Shift moves an installation, and `--where` lists it. New here: the folder of another port of mine, known by
+its memory card, is refused. After a finished setup the files of the build go, on Windows also CMake, Ninja, the downloads and the parts of the compiler for other systems; a build that broke off goes with the
+next finished one. On Windows 11, with a stand-in for the build tools and the game: 55 checks of the folder and eight of the start program passed.
+
 **Waiting threads on a Mac (for 1.0.4).** `patches/mac-wake.patch` and `patches/queue-stress-stopped-thread.patch`, from my Racing Battle: C1 Grand Prix port (91f3246), unchanged. The package check now
 runs `ps2queuestresstest` on all three systems, which looks for lost wake-ups. The time won in the game is not measured.
 

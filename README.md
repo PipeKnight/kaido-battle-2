@@ -48,9 +48,21 @@ A Linux system without Clang, CMake, Ninja and the SDL2 development files, such 
 folder. They take 1.5 GB there and change nothing in the system. If the path of the data folder has characters such as a colon in it, they lie
 in `~/.local/share/game-build-tools`.
 
-If something fails, the newest file in the folder `logs` says why. Memory card, keys, quick saves and logs are kept in the data folder:
-`%LOCALAPPDATA%\KaidoRacerRecomp`, `~/.local/share/KaidoRacerRecomp` or
-`~/Library/Application Support/KaidoRacerRecomp`.
+If something fails, the newest file in the folder `logs` says why.
+
+**The data folder** holds everything of the game: memory card, keys, quick saves, logs, the compiler and the compiled game. The setup needs 2.5 GB
+free on Windows; afterwards about 0.5 GB stay, because what only the setup needed is deleted. An update downloads about 115 MB of build tools again.
+Deleting the folder removes the game.
+
+- **Windows, from 1.0.4 on:** the first start asks for the folder, shows the free space of the drive and suggests `KaidoRacerRecomp` beside the
+  program. If you have played an older version, its folder stays in use: `%LOCALAPPDATA%\KaidoRacerRecomp`. To move it, hold Shift while you
+  start the program, or start it with `--move`. A small file `KaidoRacerRecomp.txt` in `%LOCALAPPDATA%` only notes the folder, so that a newer
+  program finds it. `--where` lists where everything is.
+- **Linux:** `~/.local/share/KaidoRacerRecomp`. **macOS:** `~/Library/Application Support/KaidoRacerRecomp`.
+- **RecompLauncher** keeps it inside the game's folder.
+
+On Linux and macOS, `KAIDO_RACER_DATA` or `--data-dir` names another folder. Graphics drivers keep their own stores of finished graphics programs
+elsewhere.
 
 - **Choose 60 Hz.** At 50 Hz the European version runs 17 % slower than intended. Switch on "Start in 60 Hz" under F1 or in RecompLauncher (from
   1.0.3, off by default), or start with `--start-60hz on`: from the next start the game comes up in 60 Hz and skips the choice on its first menu.
