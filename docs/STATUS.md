@@ -198,6 +198,9 @@ builds in a folder with such letters.
 
 ## The finished files of 1.0.4
 
+Published on 31 December 2026 as [v1.0.4](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v1.0.4), tag on 36e02e4. The sums that GitHub shows for the six files are those of the files checked here, the text of the page is
+that of `RELEASE-1.0.4.md` in 1547475, and all its links open.
+
 The signed files are those of commit 36e02e4 (workflow run 52985283225), checked on 31 December 2026, all six against `SHA256SUMS`. Against the files of a3e1827, whose check follows below, only these differ: the runner's `gpu.cpp`,
 `gpu.hpp` and `CMakeLists.txt`, the new test `depth_pages.cpp`, the names of version and commit, and the Mac app's start program and signature. Checked again with the signed files:
 
