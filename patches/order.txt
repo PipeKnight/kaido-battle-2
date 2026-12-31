@@ -124,3 +124,5 @@ picture-format.patch
 mac-wake.patch
 queue-stress-stopped-thread.patch
 keep-shapes.patch
+f1-display-settings.patch
+window-size-format.patch

@@ -102,6 +102,12 @@ display, the menus, the messages and the results have the shape they have at 4:3
 With an NVIDIA card the first 8,800 pictures of that drive are practically the same (29 looked at). Switched with F1 in the middle of a race by day and of a night battle, seen in windows with the software
 renderer, and back to 4:3 on the card. In a battle the frame around the two SP bars still reaches the edges, so a full bar ends before its frame does. The patch takes 0.75 % more processor instructions.
 
+**Display settings in the F1 menu (for 1.0.4).** `patches/f1-display-settings.patch`, from my Battle Gear 3 port (88f03f4), joined by hand with the lines for picture format and 60 Hz: full screen, window
+size, VSync, less input lag and the pictures a second. New here is `patches/window-size-format.patch`: a chosen window size follows the switch between 4:3 and 16:9 and opens in the right shape at the next
+start; a window pulled to a size of its own stays. Tried with real key presses in the middle of a race, in windows on an NVIDIA card and through SDL: every line counts at once and after a new start, what the
+start was given is locked, and sizes went 960 x 720, 1280 x 960, 1706 x 960 and back. Quick save and load, full screen, a hidden window and quitting do not hang, with and without less input lag. Without a
+choice 400 pictures of a race end in the same state as without the patch, and the 8 pictures compared are the same. Not tried: how much sooner a press shows, and Windows and macOS with the game.
+
 **The folder of the game's files and the clean-up (for 1.0.4).** `packaging/GameFolder.cs`, `tools/tidy.py` with its list of the build tools, and their tests come from my ports of The Fast and the Furious and
 Racing Battle: C1 Grand Prix (6abdd6f). On Windows the first start asks for the folder, `--move` or Shift moves an installation, and `--where` lists it. New here: the folder of another port of mine, known by
 its memory card, is refused. After a finished setup the files of the build go, on Windows also CMake, Ninja, the downloads and the parts of the compiler for other systems; a build that broke off goes with the

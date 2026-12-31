@@ -568,7 +568,7 @@ def main():
     p.add_argument("--size", metavar="WIDTHxHEIGHT")
     p.add_argument("--fullscreen", action="store_true")
     p.add_argument("--widescreen", action="store_true",
-                   help="16:9 with more to see at both sides; the race display and the menus are stretched, since the game has them for 4:3 only. "
+                   help="16:9 with more to see at both sides; films and the backgrounds of the menus are stretched, since the game has them for 4:3 only. "
                         "Default: the choice in the F1 menu, at first 4:3")
     p.add_argument("--start-60hz", choices=("on", "off"),
                    help="start in 60 Hz, the right speed, and skip the choice on the game's first menu; at 50 Hz it runs 17 %% slower than intended. Default: the choice in the F1 menu, off at first")

@@ -2,10 +2,12 @@
 
 ### Changes since 1.0.3
 
-- **Picture format in the F1 menu:** it switches between 4:3 and 16:9 at once and remembers the choice. An untouched window takes the new shape. 16:9 shows a third more at the sides. The race
+- **Picture format in the F1 menu:** it switches between 4:3 and 16:9 at once and remembers the choice. A window takes the new shape, unless you pulled it to a size of your own. 16:9 shows a third more at the sides. The race
   display and the menus keep their shape: dials are round, and the map is not pulled apart. Films, full-screen pictures and the backgrounds of the menus are still stretched,
   because the game has them for 4:3 only. 4:3 stays the default. If you choose 16:9 in RecompLauncher, every start is in 16:9; its other choice leaves
   the format to the F1 menu.
+- **Display settings in the F1 menu:** full screen, window size, VSync, less input lag, and the pictures a second in a corner. A change counts at once and is kept. With VSync off the picture may tear.
+  Less input lag lets no picture wait to be drawn, so a press shows sooner; it can cost speed on slow PCs. Until you choose something, everything stays as it was. RecompLauncher has a VSync setting too.
 - **Windows: you choose where the game's files go.** The first start asks for the folder and suggests one beside the program. If you have played an older version, its folder stays in use. To move
   everything to another folder or drive, hold Shift while you start the program.
 - **Less space on Windows:** after the setup the game keeps about 0.5 GB instead of about 1.3 GB, because what only the setup needed is deleted. A later update downloads about 115 MB of build tools again.

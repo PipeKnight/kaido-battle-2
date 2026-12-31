@@ -76,7 +76,7 @@
       "in": "args",
       "choices": [
         {"label": "4:3 as on the PS2, or the choice in the F1 menu", "args": []},
-        {"label": "16:9, wider view, but the race display and menus are stretched", "args": ["--widescreen"]}
+        {"label": "16:9, wider view; films and menu backgrounds are stretched", "args": ["--widescreen"]}
       ]
     },
     {
@@ -107,6 +107,16 @@
         {"label": "As set in the game's F1 menu (off at first)", "args": []},
         {"label": "Off, choose in the game's first menu", "args": ["--start-60hz", "off"]},
         {"label": "On", "args": ["--start-60hz", "on"]}
+      ]
+    },
+    {
+      "id": "vsync",
+      "label": "VSync",
+      "in": "args",
+      "choices": [
+        {"label": "As set in the game's F1 menu", "args": []},
+        {"label": "On", "args": ["--vsync", "on"]},
+        {"label": "Off", "args": ["--vsync", "off"]}
       ]
     }
   ],
