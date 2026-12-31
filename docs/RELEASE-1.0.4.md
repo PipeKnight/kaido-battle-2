@@ -12,6 +12,7 @@
 - **Windows: you choose where the game's files go.** The first start asks for the folder and suggests one beside the program. If you have played an older version, its folder stays in use. To move
   everything to another folder or drive, hold Shift while you start the program.
 - **Less space on Windows:** after the setup the game keeps about 0.5 GB instead of about 1.3 GB, because what only the setup needed is deleted. A later update downloads about 115 MB of build tools again.
+- **Linux and macOS:** the compilers that translate parts of the game while you play stop when the game ends, also after a crash. Until now they went on for a while and slowed the computer.
 - **macOS 14.4 and later:** the threads of the port wake each other at once instead of looking for work a thousand times a second.
 - **Windows:** an editor that you open for `keys.ini` from the F1 menu stays open when the game was started right after its setup and then ends.
 

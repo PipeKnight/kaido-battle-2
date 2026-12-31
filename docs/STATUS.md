@@ -162,6 +162,14 @@ The game lets the chip work out where the smaller copies of a texture lie, and n
 - Three saved moments on an NVIDIA card at 3x, 600 frames each: all 30 night pictures and 3 of 15 by day differ, and each run ends in the same state.
 - The differences looked at are far fences, by day and at night: posts and mesh where there was noise or nothing. Nothing looked worse. Lamps showed no change.
 
+## Fixed: compilers that went on after the game was closed (for 1.0.4)
+
+The game translates vector programs that the setup did not meet while it is played. On Linux and macOS those compilers went on after the end of the game. `patches/compilers-end.patch`, shared with my other
+PS2 ports, stops them. The real game was ended while it was compiling, in a window with the log file on, on Linux with software drawing, a second later no compiler was left; without the patch one to three were:
+
+- window closed, with WebGPU and with SDL, end after a set number of pictures, a run without a window but with its three threads, SIGKILL, and a crash (SIGSEGV).
+- The end takes as long as before, and nothing hangs. The test without a disc, `ps2exitcompilerstest`, runs with the packages, there also on macOS. Not tried: the game itself on macOS.
+
 ## Letters in a folder's name (for 1.0.3)
 
 On Windows the setup of 1.0.2 and earlier stops when the path of the data folder, for example the user's name, has certain letters. Python reads and prints in the old code page there, and the translator
