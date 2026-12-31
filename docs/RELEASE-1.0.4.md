@@ -9,7 +9,7 @@
 - **Display settings in the F1 menu:** full screen, window size, VSync, less input lag, and the pictures a second in a corner. A change counts at once and is kept. With VSync off the picture may tear.
   Less input lag lets no picture wait to be drawn, so a press shows sooner; it can cost speed on slow PCs. Until you choose something, everything stays as it was. RecompLauncher has a VSync setting too.
 - **Distant fences** show their posts and mesh. Until now the wrong part of a texture was drawn there, as noise or as nothing.
-- **Night battles** give the graphics card its work in fewer, larger pieces, about 80 a picture instead of 450 in the one I counted. The picture stays the same. I have not measured whether the game gets faster.
+- **Night battles** give the graphics card its work in fewer, larger pieces, about 80 a picture instead of 450 in the one I counted. The picture stays the same. The processor had about 15 % fewer instructions to do there. How much faster a night battle runs on your computer I cannot say: my test computer was busy with other work.
 - **Windows: you choose where the game's files go.** The first start asks for the folder and suggests one beside the program. If you have played an older version, its folder stays in use. To move
   everything to another folder or drive, hold Shift while you start the program.
 - **Less space on Windows:** after the setup the game keeps about 0.5 GB instead of about 1.3 GB, because what only the setup needed is deleted. A later update downloads about 115 MB of build tools again.

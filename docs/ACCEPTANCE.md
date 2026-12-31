@@ -37,6 +37,7 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] Update from 1.0.2 to 1.0.3 on Linux, finished files: card, keys and quick saves stay, the career loads
 - [x] Update from 1.0.3 to 1.0.4 on Linux: card, keys and quick saves stay, a career and quick saves load (files of a3e1827)
 - [x] 1.0.4: a daytime event won in 60 Hz, a whole night battle won with the cycles and sound of 1.0.3, a career saved and loaded (files of a3e1827)
+- [x] The finished files of 1.0.4: the update, the same drives and a night battle won with the same pictures and sound, a start on an NVIDIA card
 - [x] 1.0.4: the display settings of the F1 menu in a window on an NVIDIA card (files of a3e1827)
 - [x] The EXE of 1.0.4 under Wine: the whole setup, two starts (files of a3e1827)
 - [x] The finished files of 1.0.3: a daytime event won in 60 Hz, part of a night battle as in 1.0.2, a second start refused

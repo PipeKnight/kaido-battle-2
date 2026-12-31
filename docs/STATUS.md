@@ -182,7 +182,12 @@ Checked with one runner, both ways, on software Vulkan. Clock cycles are the sam
 | Night battle at 3x, the first 90 pictures or so, until a time limit | 9 of 9 | 465, 520 | 77, 102 |
 | Daytime event at 1x, 200 pictures | 20 of 20 | 30, 37 | 30, 37 |
 
-Its test, `ps2depthpagestest`, compares the whole graphics memory byte for byte at 1x to 4x and runs with the packages. The time per picture is not known: the test computer was too busy for a measurement.
+Its test, `ps2depthpagestest`, compares the whole graphics memory byte for byte at 1x to 4x and runs with the packages. On an NVIDIA card at 3x, with the finished files, 28 of 28 pictures of the
+night battle are the same too.
+
+**Time per picture,** both ways side by side at the same moment, 240 pictures of the night battle in a window with no speed limit, on slow cores of a computer that was busy with other work (90 to 120 ms a picture, so these
+are no speeds of the game): at 3x the new way was shorter on average in all three rounds, by 4 to 8 %; at 1x it was longer in both, by 2 and 6 %, while the whole runs took the same time. The number of instructions does not depend on
+the other work: 13 to 21 % fewer at 3x, 15 % fewer at 1x. How much faster a player's computer gets is not known.
 
 ## Letters in a folder's name (for 1.0.3)
 
@@ -191,10 +196,24 @@ names its files in UTF-8. It hits every letter that the code page lacks, and som
 every Python of the setup uses UTF-8. Found and first repaired in my Rumble Racing port (0f781df), where GitHub's Windows shows the fault and the repair; the lines are the same here. The package test now
 builds in a folder with such letters.
 
-## The files checked for 1.0.4
+## The finished files of 1.0.4
 
-Checked on 31 December 2026: Linux and Windows files of commit a3e1827 (workflow run 52923453890), all six files against `SHA256SUMS`. The version after it adds `patches/depth-pages.patch`, whose check
-stands above, one more test for the packages, a line in the workflow for signing, and texts.
+The signed files are those of commit 36e02e4 (workflow run 52985283225), checked on 31 December 2026, all six against `SHA256SUMS`. Against the files of a3e1827, whose check follows below, only these differ: the runner's `gpu.cpp`,
+`gpu.hpp` and `CMakeLists.txt`, the new test `depth_pages.cpp`, the names of version and commit, and the Mac app's start program and signature. Checked again with the signed files:
+
+| Check | Result |
+| --- | --- |
+| Update over 1.0.3 on Linux, with the disc | 9 minutes with four jobs; card, keys, remembered disc and three quick saves unchanged, one build left, 157 vector programs, starts afterwards |
+| Turbo Festa in 60 Hz, from power-on | Won with 6,370 points; 134 of 134 pictures, sound and cycles as with a3e1827 |
+| Career saved in the game's menu and loaded | Same card, 105 of 105 pictures and the sound as with a3e1827 |
+| Night battle from power-on | The first 178 of 285 pictures as with a3e1827, up to the menus before the battle; there a time limit ended the run |
+| Night battle from a saved moment in its fifth second to the result | "YOU WIN" after 50.562 s on the race clock; 244 of 244 pictures, sound and cycles as with a3e1827 |
+| The same battle through the graphics card's path on software Vulkan, two later places, old way against new | 200 pictures of the race and 120 of the result: 32 of 32 compared pictures the same; in the race 474 batches a picture before, 92 after |
+| In a window on an NVIDIA card | A quick save by day and one at night load and the race goes on; both windows close with code 0 in under a second |
+
+Not repeated with the signed files, because nothing they depend on changed: the setup with the EXE under Wine, the F1 menu's settings, the launcher's settings, the second start, the clean-up.
+
+This is the check of a3e1827, on 31 December 2026: Linux and Windows files of commit a3e1827 (workflow run 52923453890), all six files against `SHA256SUMS`.
 
 | Check | Result |
 | --- | --- |
