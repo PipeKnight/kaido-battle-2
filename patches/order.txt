@@ -126,3 +126,4 @@ queue-stress-stopped-thread.patch
 keep-shapes.patch
 f1-display-settings.patch
 window-size-format.patch
+mip-addresses.patch

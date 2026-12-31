@@ -152,6 +152,16 @@ In the last part a made-up program stood in for the game. It sets the video mode
 video mode request sets the rate (`runtime/src/hw.cpp`), and the one pacing routine (`pace()` in `host/window.cpp`) reads it. That routine may run up to 1%
 faster or slower to follow the sound; without any sound it runs 1% fast, and that is what the figures show. Nobody has timed a race in a window at full speed.
 
+## Fixed: distant fences drawn from the wrong part of a texture (for 1.0.4)
+
+The game lets the chip work out where the smaller copies of a texture lie, and names other places itself for some of them. The runner worked them out again at every draw and ignored the game's own.
+`patches/mip-addresses.patch`, from my Tokyo Xtreme Racer ports, does it when the texture is chosen, as the console does. Compared with and without it:
+
+- Two recorded drives with the software renderer, a picture every 60 frames: 113 of 463 pictures differ in the drive to the night battle, stopped by a time limit before the battle's end, and 23 of 147 in
+  the daytime event, which ends in the same state.
+- Three saved moments on an NVIDIA card at 3x, 600 frames each: all 30 night pictures and 3 of 15 by day differ, and each run ends in the same state.
+- The differences looked at are far fences, by day and at night: posts and mesh where there was noise or nothing. Nothing looked worse. Lamps showed no change.
+
 ## Letters in a folder's name (for 1.0.3)
 
 On Windows the setup of 1.0.2 and earlier stops when the path of the data folder, for example the user's name, has certain letters. Python reads and prints in the old code page there, and the translator
