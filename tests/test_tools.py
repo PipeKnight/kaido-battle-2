@@ -229,6 +229,8 @@ class Input(unittest.TestCase):
             (slot / "build").mkdir(parents=True)
             (slot / desktop.RUNNER).write_text("game")
             (slot / "build/build.ninja").write_text("old")
+            (slot / "tmplz5xp7ww").mkdir()  # of a clean-up that was ended by force
+            (slot / "tmplz5xp7ww/misses.txt").write_text("")
             (slot / "game").mkdir()
             (slot / "game/SLES_531.91").write_text("edited for 60 Hz")  # stays so when the copy of the image is made again
             (slot / "ready.json").write_text(json.dumps({name: desktop.digest(slot / name) for name in (desktop.RUNNER, "game/SLES_531.91")}))
@@ -240,6 +242,7 @@ class Input(unittest.TestCase):
                 image = desktop.setup(args)[2]
                 self.assertEqual(image.read_bytes(), b"".join(sectors()))
                 self.assertFalse((slot / "build/build.ninja").exists())
+                self.assertEqual(list(slot.glob("tmp*")), [])
                 desktop.setup(args)
                 self.assertEqual(starts.call_count, 1)
                 image.unlink()
