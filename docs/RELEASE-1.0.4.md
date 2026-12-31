@@ -9,6 +9,7 @@
 - **Display settings in the F1 menu:** full screen, window size, VSync, less input lag, and the pictures a second in a corner. A change counts at once and is kept. With VSync off the picture may tear.
   Less input lag lets no picture wait to be drawn, so a press shows sooner; it can cost speed on slow PCs. Until you choose something, everything stays as it was. RecompLauncher has a VSync setting too.
 - **Distant fences** show their posts and mesh. Until now the wrong part of a texture was drawn there, as noise or as nothing.
+- **Night battles** give the graphics card its work in fewer, larger pieces, about 80 a picture instead of 450 in the one I counted. The picture stays the same. I have not measured whether the game gets faster.
 - **Windows: you choose where the game's files go.** The first start asks for the folder and suggests one beside the program. If you have played an older version, its folder stays in use. To move
   everything to another folder or drive, hold Shift while you start the program.
 - **Less space on Windows:** after the setup the game keeps about 0.5 GB instead of about 1.3 GB, because what only the setup needed is deleted. A later update downloads about 115 MB of build tools again.
@@ -81,20 +82,21 @@ accelerates, Square brakes. For analog triggers, launch with `--controls racing-
 - **The vector programs:** a night battle and a daytime event from power-on to the result, with the same timing and sound as before.
 - **The returning sound:** on Linux, with sound servers that were ended, frozen or started late during a race. Not with real headphones, and not on Windows or macOS.
 - **A second start** while the game runs is refused in about two seconds, with the real game on Linux. The first game goes on, and the next start after it works.
-- **An update over 1.0.2:** memory card, keys, remembered disc and quick saves stayed as they were. A quick save and a career of 1.0.2 load.
+- **An update over 1.0.3:** memory card, keys, remembered disc and quick saves stayed as they were. A quick save and a career from before the update load.
 - **All launcher settings:** the game starts with each of them.
-- **Part of a night battle against a rival:** the same timing and sound as with 1.0.2; at most 518 of 286,720 pixels in a picture look clearly different.
+- **A whole night battle against a rival,** from power-on to "YOU WIN": the same timing and sound as with 1.0.3. 216 of 285 pictures are identical; the others differ in the fences.
+- **A new save in the game's own menu:** the same card, pictures and sound as with 1.0.3, and the career loads.
+- **The display settings in the F1 menu,** in a window on an NVIDIA card: window size, VSync, the shown speed and 16:9 count at once and are there again at the next start.
+- **Closing the game while it compiles,** on Linux: no compiler is left a second later.
 - **The start on Windows,** with 1.0.2, on two versions of Windows Server and with a made-up program in place of the game: usable however it is started. I have not started
   the game itself from RecompLauncher on a Windows PC.
-- **A whole night battle against a rival** and a new save in the game's own menu, with 1.0.2.
 - **50 and 60 Hz,** with 1.0.1: from power-on into the first race the game makes 60 pictures in a second of its own time at 60 Hz and 50 at 50 Hz. **Nobody has timed a race in a
   window at full speed.**
 - **The disc check:** it accepts my disc and refuses copies of it that end too early.
 - **A race at 4:3 and at 16:9** with 1.0.2, in a window on an NVIDIA card. Nothing is missing at the sides in a race by day, and with 1.0.0 in one at night.
 - **SteamOS:** with version 0.1.3 I ran the whole setup with only the programs of a published SteamOS package list in reach.
-- **The Windows program** of 1.0.2, under Wine on Linux: it accepts my disc as `.iso` and as `.bin`, refuses two other games and a file without a disc, and
-  the setup begins. The whole setup ran through it with an earlier version. The build tools were already in place, because Wine cannot run their
-  download.
+- **The Windows program,** under Wine on Linux: the whole setup runs through, and the game starts afterwards. The build tools were already in place, because Wine cannot run their
+  download. That it accepts my disc as `.iso` and as `.bin` and refuses other games was tested with 1.0.3.
 - **The game**, with scripted controllers on Linux and mostly with earlier versions: from power-on through the career start into Hakone at 50
   and 60 Hz, a daytime event and a night battle won, an engine part bought and fitted, and money, car, part and results found again after saving
   and restarting. Partial pressure on accelerator and brake works in the game.

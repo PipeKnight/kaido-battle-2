@@ -1,6 +1,6 @@
 # Acceptance
 
-The current version is 1.0.3. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
+The current version is 1.0.4. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
 
 Every item is open until STATUS.md names the evidence. Track Japan and Europe separately.
 A test by hand is welcome, but not needed for the first release.
@@ -35,6 +35,10 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] Update from 1.0.0 to 1.0.1 on Linux, finished files: card, keys and quick saves stay, the career loads; quick saves of 1.0.0 run at 50 and 60 Hz
 - [x] Update from 1.0.1 to 1.0.2 on Linux, finished files: card, keys and quick saves stay, the career loads
 - [x] Update from 1.0.2 to 1.0.3 on Linux, finished files: card, keys and quick saves stay, the career loads
+- [x] Update from 1.0.3 to 1.0.4 on Linux: card, keys and quick saves stay, a career and quick saves load (files of a3e1827)
+- [x] 1.0.4: a daytime event won in 60 Hz, a whole night battle won with the cycles and sound of 1.0.3, a career saved and loaded (files of a3e1827)
+- [x] 1.0.4: the display settings of the F1 menu in a window on an NVIDIA card (files of a3e1827)
+- [x] The EXE of 1.0.4 under Wine: the whole setup, two starts (files of a3e1827)
 - [x] The finished files of 1.0.3: a daytime event won in 60 Hz, part of a night battle as in 1.0.2, a second start refused
 - [x] The finished EXE of 1.0.3 under Wine: accepts the disc, refuses others and a cut copy, begins the setup
 - [x] The finished files of 1.0.2: a night battle against a rival with the same pictures and sound as 1.0.1, a career saved and loaded

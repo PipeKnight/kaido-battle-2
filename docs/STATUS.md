@@ -1,6 +1,6 @@
-# Status, 29 December 2026
+# Status, 31 December 2026
 
-The current version is 1.0.2. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only.
+The current version is 1.0.4. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only.
 Buying a part, saving and reloading after a full restart work. **No person has played it.** Every result below comes from Linux, most of them without
 a window, on SLES-53191.
 
@@ -170,6 +170,20 @@ PS2 ports, stops them. The real game was ended while it was compiling, in a wind
 - window closed, with WebGPU and with SDL, end after a set number of pictures, a run without a window but with its three threads, SIGKILL, and a crash (SIGSEGV).
 - The end takes as long as before, and nothing hangs. The test without a disc, `ps2exitcompilerstest`, runs with the packages, there also on macOS. Not tried: the game itself on macOS.
 
+## Fewer pieces for the graphics card at night (for 1.0.4)
+
+The night battle uses memory of the depth buffer for textures too. The runner ended the batch of triangles each time, because the depth might have been written over the texture, about 370 times a picture.
+`patches/depth-pages.patch`, from my Racing Battle: C1 Grand Prix port (5651024), remembers which pages the depth of the batch really touches and ends it only for those. `PS2_DEPTH_PAGES=0` is the old way.
+Checked with one runner, both ways, on software Vulkan. Clock cycles are the same too where a run reached its end, at 1x:
+
+| Part | Pictures the same | Batches a picture, middle and most, before | After |
+| --- | --- | --- | --- |
+| Night battle at 1x, 600 pictures, every 10th compared | 60 of 60 | 452, 520 | 81, 111 |
+| Night battle at 3x, the first 90 pictures or so, until a time limit | 9 of 9 | 465, 520 | 77, 102 |
+| Daytime event at 1x, 200 pictures | 20 of 20 | 30, 37 | 30, 37 |
+
+Its test, `ps2depthpagestest`, compares the whole graphics memory byte for byte at 1x to 4x and runs with the packages. The time per picture is not known: the test computer was too busy for a measurement.
+
 ## Letters in a folder's name (for 1.0.3)
 
 On Windows the setup of 1.0.2 and earlier stops when the path of the data folder, for example the user's name, has certain letters. Python reads and prints in the old code page there, and the translator
@@ -177,9 +191,31 @@ names its files in UTF-8. It hits every letter that the code page lacks, and som
 every Python of the setup uses UTF-8. Found and first repaired in my Rumble Racing port (0f781df), where GitHub's Windows shows the fault and the repair; the lines are the same here. The package test now
 builds in a folder with such letters.
 
+## The files checked for 1.0.4
+
+Checked on 31 December 2026: Linux and Windows files of commit a3e1827 (workflow run 52923453890), all six files against `SHA256SUMS`. The version after it adds `patches/depth-pages.patch`, whose check
+stands above, one more test for the packages, a line in the workflow for signing, and texts.
+
+| Check | Result |
+| --- | --- |
+| Contents | Only the expected changes since 1.0.3, the EXE in the Easy Setup ZIP is the portable one |
+| Update over 1.0.3 | 16 minutes; card, keys, remembered disc and three quick saves unchanged, one build left, 157 vector programs, starts afterwards |
+| First setup, ended by force while it tidied up | The next start finishes it, nothing is left over, the game starts |
+| Night battle against a rival, from power-on to "YOU WIN", 28,501 pictures | Same cycles and sound as 1.0.3. 216 of 285 pictures identical; the others differ in the distant fences, none for the worse |
+| Turbo Festa in 60 Hz, from power-on | Won with 6,370 points, no program compiled late |
+| Career saved in the game's menu and loaded | Card, sound and 105 of 105 pictures as with 1.0.3 |
+| Launcher settings | All 16 choices start |
+| Second start while the game runs | Refused in half a second with code 3 |
+| Closed while nothing compiles | Three of three times gone in 0.6 s or less |
+| In a window on an NVIDIA card | Quick saves from before the update load by day and at night; 2x to 3x during the race; window size, VSync, shown speed and 16:9 from the F1 menu count at once and are there at the next start; with the launcher's choice the VSync line is locked; a new quick save loads; every window closes with code 0 |
+| The whole setup with the EXE under Wine | 28 minutes, starts twice afterwards, 75 MB for the build. The step for the graphics card fails there, as with 1.0.3 |
+| Build tools on Windows, tidied under Wine | 920 MB before, 375 MB after; the compiler that stays still builds a program and a library |
+
+Not repeated, because nothing it depends on changed: the disc check with other games and cut copies, SteamOS's programs. Not checked: a real Windows PC, a Mac, a Steam Deck, and the game played by hand.
+
 ## The finished files of 1.0.3
 
-The published files are those of commit 0df00d2, checked on 30 December 2026. Against the files of bd908d3, whose check follows below, only `tools/desktop.py`, the Windows start program, the release date and the
+Published on 31 December 2026. The files are those of commit 0df00d2, checked on 30 December 2026. Against the files of bd908d3, whose check follows below, only `tools/desktop.py`, the Windows start program, the release date and the
 Mac app's signature differ. Checked again with the new files:
 
 | Check | Result |
