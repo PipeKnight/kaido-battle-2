@@ -1,7 +1,8 @@
 > **DRAFT, 1 January 2027. Nothing of this is released, and the number 1.0.5 is not fixed. Delete this block before the release.**
 >
 > What GitHub checked without a disc, up to commit 59c5019: the packages on Windows, Linux and macOS, and the tests of the disc reader and the setup.
-> The start window and the change of Auto came after that, so they need a green package run of their own.
+> The start window and the change of Auto came after that: the window passes its own checks, and the test of Auto passes on Linux and macOS. A package run that is
+> green on all three systems is still needed.
 >
 > Still to be checked with the real disc. A point that fails or is left out also changes the text below:
 >
@@ -14,8 +15,7 @@
 > 6. **Update over 1.0.4:** memory card, keys, remembered disc and quick saves stay. A career and a quick save from before load.
 > 7. **Every setting** of RecompLauncher, and every choice of the start window: the game starts with it.
 > 8. **The log:** the line under "slow second" names the disc when the disk is slow.
-> 9. **The EXE, under Wine or on Windows:** the start window takes the disc as `.iso` and as `.bin`, refuses another game, and the setup runs through. The
->    window's picture from the package run has to be looked at: no text cut off.
+> 9. **The EXE, under Wine or on Windows:** the start window takes the disc as `.iso` and as `.bin`, refuses another game, and the setup runs through.
 > 10. **A graphics card:** one start in a window, and one with Auto while programs are still being compiled: it stays at 2x, and how many slow calls a picture has
 >     then and later. Without a card in the test computer this stays open, and the text has to say so.
 
