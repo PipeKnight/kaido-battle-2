@@ -1,23 +1,19 @@
 > **DRAFT, 1 January 2027. Nothing of this is released, and the number 1.0.5 is not fixed. Delete this block before the release.**
 >
-> What GitHub checked without a disc, up to commit 59c5019: the packages on Windows, Linux and macOS, and the tests of the disc reader and the setup.
-> The start window and the change of Auto came after that: the window passes its own checks, and the test of Auto passes on Linux and macOS. A package run that is
-> green on all three systems is still needed.
+> Done: the packages and all tests without a disc are green on Windows, Linux and macOS (commit 4263a58). With the real disc, on Linux and drawn by the
+> processor (commit 18f967b): a whole setup with all 178 vector programs, and the disc reader with a slow disk in the opening film, in the recorded drive of 1.0.4
+> and in a window. The results are in STATUS.md.
 >
 > Still to be checked with the real disc. A point that fails or is left out also changes the text below:
 >
-> 1. **Disc reader, game:** the opening film to the title (8,600 frames) and the recorded drive of 1.0.4, once with a normal and once with a slow disk. Same
->    pictures, sound and checkpoints as with the old reader.
-> 2. **Disc reader, window:** a start with a slow disk, and how long the game waits for the disc.
-> 3. **Setup:** a whole one from the finished Linux package with all 178 places for vector programs. The next start has to load every program that was made.
-> 4. **A race or battle against an opponent** from power-on to the result, with the finished files of exactly this version. Pictures and sound as with 1.0.4.
-> 5. **Save and load** in the game's own menu.
-> 6. **Update over 1.0.4:** memory card, keys, remembered disc and quick saves stay. A career and a quick save from before load.
-> 7. **Every setting** of RecompLauncher, and every choice of the start window: the game starts with it.
-> 8. **The log:** the line under "slow second" names the disc when the disk is slow.
-> 9. **The EXE, under Wine or on Windows:** the start window takes the disc as `.iso` and as `.bin`, refuses another game, and the setup runs through.
-> 10. **A graphics card:** one start in a window, and one with Auto while programs are still being compiled: it stays at 2x, and how many slow calls a picture has
->     then and later. Without a card in the test computer this stays open, and the text has to say so.
+> 1. **The finished, signed Linux files:** a whole setup.
+> 2. **A race or battle against an opponent** from power-on to the result, with the finished files of exactly this version. Pictures and sound as with 1.0.4.
+> 3. **Save and load** in the game's own menu.
+> 4. **Update over 1.0.4:** memory card, keys, remembered disc and quick saves stay. A career and a quick save from before load.
+> 5. **Every setting** of RecompLauncher, and every choice of the start window: the game starts with it.
+> 6. **The EXE, under Wine or on Windows:** the start window takes the disc as `.iso` and as `.bin`, refuses another game, and the setup runs through.
+> 7. **A graphics card:** one start in a window, and one with Auto while programs are still being compiled: it stays at 2x, and how many slow calls a picture has
+>    then and later. Without a card in the test computer this stays open, and the text has to say so.
 
 **On Windows a start window now has your disc image and the main settings.** Choppy moments because of a slow disk should become fewer, on every system.
 
@@ -63,7 +59,7 @@ included.
 You need a graphics card with Direct3D 12 or Vulkan, on a Mac with Metal. Windows downloads its build tools on first use, more than 260 MB, and so
 does Linux if the system lacks them, 320 MB; Linux needs Python 3.10+ and curl. macOS needs
 [build tools](https://github.com/PipeKnight/kaido-battle-2/blob/v1.0.5/README.md#download-and-play). Setup compiles the game on your computer and
-prepares the first race. That took 12 to 16 minutes on four slow processor cores. Keep the disc image available for play.
+prepares the first race. That took 12 to 19 minutes on four slow processor cores. Keep the disc image available for play.
 
 **Choose 60 Hz.** Switch on "Start in 60 Hz" in the start window, in RecompLauncher or under F1, where it counts from the next start. Or take "Test NTSC(60Hz)" on the game's first menu and press
 Start (Escape) within ten seconds. At 50 Hz the game runs 17 % slow. That comes from the game, not from this port.
@@ -93,9 +89,12 @@ accelerates, Square brakes. For analog triggers or a wheel choose "Controls" in 
 
 **Nobody has played it by hand yet.** I tested with programs that press the buttons, on Linux.
 
-New in this version, without the game:
+New in this version:
 
-- **The disc reader:** reads in order, late answers, jumps and the end of the image, with a made-up disc, on Windows, Linux and macOS.
+- **The disc reader with the game:** the whole opening film and a recorded drive have the same pictures and sound with a disk made slow on purpose as before. In a window the game still
+  waited for a read in a new place, 0.4 s at most.
+- **A whole setup** with all 178 vector programs: 19 minutes on four shared processor cores. The next start loaded all of them.
+- **The disc reader without the game:** reads in order, late answers, jumps and the end of the image, with a made-up disc, on Windows, Linux and macOS.
 - **The setup on a slow computer:** with a made-up program and clock, more than two hours with a sign of life every 100 seconds, and a night in which the computer sleeps.
 
 With 1.0.4 and earlier versions:
