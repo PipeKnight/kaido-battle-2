@@ -8,6 +8,15 @@ a window, on SLES-53191.
 
 - **Slow seconds:** below "[video] slow second" the log now names what that second waited for: the disc, the screen, the card or the game itself
   (`patches/slow-second-parts.patch`, from my older racing ports; test `ps2secondpartstest`).
+- **Slow disks:** the disc image is read by a thread of its own, 4 MB ahead where the game reads on in a row (`patches/disc-beside.patch`, from my Rumble
+  Racing port; test `ps2discbesidetest`). With a disk made to stop for 0.4 s at every tenth read:
+
+| Check | Result |
+| --- | --- |
+| From power-on through the opening film, 5,600 frames in a window | All 373 checkpoints of the recording as without the slow disk. The game waited 4.7 s for the disc, without the thread 47.4 s (that run was stopped after 5,297 frames) |
+| Loading a career and driving, 3,301 frames | 66 pictures and the sound the same as in 1.0.4, no wait for the disc in the log |
+
+  A disk that stops for longer than the lead, or at a read in a new place, still holds the picture. Not tried with a real hard disk that sleeps.
 
 ## Disc
 
