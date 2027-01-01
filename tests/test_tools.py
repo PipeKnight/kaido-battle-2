@@ -716,6 +716,8 @@ class Player(unittest.TestCase):
         self.assertEqual(sorted(found), ["0_0000.bin", "0_0020.bin", "0_0060.bin", "0_00B0.bin", "0_0100.bin"])
         self.assertEqual(set(found.values()), {bytes(code).ljust(16384, b"\0")})
         self.assertEqual(list(vectors.images(b"")), [])
+        for more in range(8):  # a program of any length, also one that ends within a command
+            self.assertEqual(list(vectors.modules(program + bytes(more))), [(0, bytes(code))])
 
 
 if __name__ == "__main__":

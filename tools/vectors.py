@@ -30,7 +30,7 @@ def looks_like_code(code):
 def modules(program):
     """Address in the vector unit and code of every module: upload commands that follow each other without a gap."""
     at = 4  # the code is aligned to 8 bytes, so its command lies 4 bytes before that
-    while at < len(program):
+    while at + 4 <= len(program):
         if program[at + 3] & 127 != 0x4A or not (part := upload(program, at)):
             at += 8
             continue
