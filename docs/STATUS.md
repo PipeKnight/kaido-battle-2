@@ -11,18 +11,19 @@ a window, on SLES-53191.
 - **Vector programs:** the setup prepares 178 places where one can start instead of 157: also those behind a stop with the D or T bit (found with
   Tokyo Xtreme Racer Zero) and those whose address the code puts into a register for a jump (found in Bomberman Kart). No recorded drive of Kaido needed
   one of them. The 21 new ones all compile, in 45 s with two jobs on a busy server. The setup as a whole has not run with them yet.
-- **Slow disks:** the disc image is read by a thread of its own, 4 MB ahead where the game reads on in a row (`patches/disc-beside.patch`, from my Rumble
-  Racing port; test `ps2discbesidetest`). With a disk made to stop for 0.4 s at every tenth read:
+- **Slow disks:** the disc image is read by a thread of its own, which stays up to 4 MB ahead where the game reads on in a row
+  (`patches/disc-beside.patch`, the common form of my racing ports; test `ps2discbesidetest`). **This form has not run with the game's disc here yet.**
+  Before a release: the opening film to the title and the drive of 1.0.4, both with a slow disk, same pictures and sound as before.
 
-| Check | Result |
+  The form before it, which read ahead for one place only, was tested with a disk made to stop for 0.4 s at every tenth read:
+
+| Check of the earlier form | Result |
 | --- | --- |
 | From power-on through the whole opening film to the title, 8,600 frames without a window | All 573 checkpoints and 43 pictures as with the old reader and a fast disk; the last pictures show the end of the film and "Press Start Button" |
 | The same start in a window, 5,600 frames, which end in the middle of the film | All 373 checkpoints of the recording as without the slow disk. The game waited 4.7 s for the disc, without the thread 47.4 s (that run was stopped after 5,297 frames) |
 | Loading a career and driving, 3,301 frames | 66 pictures and the sound the same as in 1.0.4, no wait for the disc in the log |
 
   A disk that stops for longer than the lead, or at a read in a new place, still holds the picture. Not tried with a real hard disk that sleeps.
-  The test of the reader alone, 16 checks with a made-up disk, passes on Linux and, in the packages of my WRC II Extreme port, on GitHub's Windows and macOS.
-  Kaido itself has not run with the new reader on Windows or macOS yet.
 
 ## Disc
 

@@ -94,6 +94,7 @@ def main():
         subprocess.run(["cmake", "--build", work / "build", "-j", str(args.jobs), "--target", "ps2padtest", *tests], check=True)
         for test in tests:
             subprocess.run([work / ("build/" + test + desktop.EXE), *(["--cpu"] if test == "ps2mipmaptest" else [])], cwd=work, check=True, timeout=300)
+        subprocess.run([work / ("build/ps2discbesidetest" + desktop.EXE), "late"], cwd=work, check=True, timeout=300)  # as on a busy computer
         for layout, pedals in (("classic", ""), ("racing-triggers", ""), ("wheel", ""), ("racing-triggers", desktop.PEDALS)):
             subprocess.run([work / ("build/ps2padtest" + desktop.EXE)], cwd=work, check=True, timeout=120, stdout=subprocess.DEVNULL,
                            env=dict(env, PS2_PAD_PROFILE=layout, **({"PS2_PAD_PEDAL_RANGE": pedals} if pedals else {})))
