@@ -129,3 +129,4 @@ window-size-format.patch
 mip-addresses.patch
 compilers-end.patch
 depth-pages.patch
+slow-second-parts.patch

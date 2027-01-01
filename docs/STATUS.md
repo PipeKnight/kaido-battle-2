@@ -4,6 +4,11 @@ The current version is 1.0.4. The European edition boots, and a test driver wins
 Buying a part, saving and reloading after a full restart work. **No person has played it.** Every result below comes from Linux, most of them without
 a window, on SLES-53191.
 
+## For the next version, 1 January 2027 (not released)
+
+- **Slow seconds:** below "[video] slow second" the log now names what that second waited for: the disc, the screen, the card or the game itself
+  (`patches/slow-second-parts.patch`, from my older racing ports; test `ps2secondpartstest`).
+
 ## Disc
 
 | | |
