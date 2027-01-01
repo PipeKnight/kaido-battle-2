@@ -123,7 +123,8 @@ For the Windows package see [docs/WINDOWS-PACKAGE.md](docs/WINDOWS-PACKAGE.md). 
   (commit 516e58a) and behind `patches/alarm-cancel.patch` (3254ddb) and `patches/sound-device-back.patch` (32001af).
 - The rule for the places of the smaller texture levels (`patches/mip-addresses.patch`) was measured on a console by TellowKrinkle, F0bes and
   refractionpcsx2 in a [PCSX2 discussion](https://github.com/PCSX2/pcsx2/discussions/5604). Findings only, no code.
-- The packaging, the player setup, `tools/vectors.py` and most of `patches/` are shared with my other PS2 ports.
+- The packaging, the player setup, `tools/vectors.py` and most of `patches/` are shared with my other PS2 ports. `patches/auto-compiling.patch` is from
+  my TOCA Race Driver 3 port (61414bf) by way of WRC II Extreme.
 
 The icon is the game's official cover art. It belongs to its owners, Genki and Konami, and is
 [not covered by the MIT licence](packaging/ICON.md).

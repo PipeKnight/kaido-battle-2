@@ -13,6 +13,9 @@ The [draft of its release text](RELEASE-1.0.5.md) begins with the checks that ar
   An image that is missing or is another game is named in the window, which stays open. `packaging/StartWindow.cs` comes from my WRC II Extreme port; new
   here is only that "Browse..." also shows `.bin`. `tests/windows_folder.py` uses the window as a player would, and `tests/test_tools.py` checks that the
   program knows every option it can give. **The window has not been built or used in this port yet:** the Windows job of the next package run does both first.
+- **Auto resolution:** pictures during which vector programs are still being compiled no longer count (`patches/auto-compiling.patch`, from my TOCA Race
+  Driver 3 port; test `ps2autoscaletest`). Auto could take the compiling for a slow graphics card, go from 2x to 1x and stay there until the game was closed.
+  The limit, 200 slow calls a picture, was measured in TOCA Race Driver 3 only. **Not compiled and not tried in this game yet.**
 - **Slow seconds:** below "[video] slow second" the log now names what that second waited for: the disc, the screen, the card or the game itself
   (`patches/slow-second-parts.patch`, from my older racing ports; test `ps2secondpartstest`).
 - **Vector programs:** the setup prepares 178 places where one can start instead of 157: also those behind a stop with the D or T bit (found with

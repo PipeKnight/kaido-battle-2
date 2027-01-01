@@ -1,7 +1,7 @@
 > **DRAFT, 1 January 2027. Nothing of this is released, and the number 1.0.5 is not fixed. Delete this block before the release.**
 >
 > What GitHub checked without a disc, up to commit 59c5019: the packages on Windows, Linux and macOS, and the tests of the disc reader and the setup.
-> The start window came after that, so it needs a green package run of its own.
+> The start window and the change of Auto came after that, so they need a green package run of their own.
 >
 > Still to be checked with the real disc. A point that fails or is left out also changes the text below:
 >
@@ -16,7 +16,8 @@
 > 8. **The log:** the line under "slow second" names the disc when the disk is slow.
 > 9. **The EXE, under Wine or on Windows:** the start window takes the disc as `.iso` and as `.bin`, refuses another game, and the setup runs through. The
 >    window's picture from the package run has to be looked at: no text cut off.
-> 10. **A graphics card:** one start in a window. Without a card in the test computer this stays open, and the text has to say so.
+> 10. **A graphics card:** one start in a window, and one with Auto while programs are still being compiled: it stays at 2x, and how many slow calls a picture has
+>     then and later. Without a card in the test computer this stays open, and the text has to say so.
 
 **On Windows a start window now has your disc image and the main settings.** Choppy moments because of a slow disk should become fewer, on every system.
 
@@ -28,6 +29,8 @@
   and with options are as they were.
 - **Slow disks:** the disc image is now read beside the game and ahead of it, up to 4 MB where the game reads on in a row, such as in the opening film. A short stop of the disk
   then no longer has to hold the picture. A disk that stops for longer, or just when the game jumps to a new place on the disc, still does.
+- **Resolution "Auto"** no longer takes the compiling of parts of the game for a slow graphics card. Until now it could go from 2x to 1x because of that and stay there until you
+  closed the game.
 - **Setup on slow computers:** preparing the first race no longer ends after an hour in all, but only after an hour in which nothing moved. Time in which the computer sleeps does
   not count. Until now such a setup went on without the rest, and the game could stutter while it compiled that during play.
 - **The setup prepares more of the game's vector programs:** 178 places where one can start instead of 157. No drive that I recorded needed one of the new ones. If another
