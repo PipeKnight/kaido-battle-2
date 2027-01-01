@@ -4,7 +4,7 @@
 
 Windows marks a file from a browser. In other ports of mine .NET then refused to load the program's own check of the tools, and the first setup stopped
 there. This port has no such step, and this keeps it so. The program runs as RecompLauncher starts it (--prepare) and as a double-click does it: without any
-option, with the disc image chosen before. The disc is made up: its program returns at once. WORK/data/cache/portable has the build tools afterwards.
+option, with the disc image chosen before, and a click on "Start the game" in the start window. The disc is made up: its program returns at once. WORK/data/cache/portable has the build tools afterwards.
 Then, on Windows, a build that is broken off twice in a folder with square brackets, where every start of the EXE runs a copy of CMake of its own: it has to go
 on. (From my Rumble Racing port, 559d0dd.)
 On Linux, with the AppImage or AppRun, only the way is tested, not the mark. Idea and mark from the check of my Rally Evolved port (Check-FinishedExe.py).
@@ -52,14 +52,33 @@ def end(process):
         os.killpg(process.pid, signal.SIGKILL)
 
 
-def first_step(name, command, data, limit=1500):
+def start_window(process, clicked, seconds=120):
+    """Presses "Start the game" in the start window, as a player does, and notes that in CLICKED."""
+    from windows_folder import parts, text, user, windows
+    until = time.monotonic() + seconds
+    while time.monotonic() < until and process.poll() is None:
+        for window in windows(process.pid):
+            inner = parts(window)
+            button = next((part for part in inner if text(part) == "Start the game"), None)
+            if button:
+                time.sleep(0.5)
+                user.PostMessageW(button, 0xF5, 0, 0)  # BM_CLICK
+                clicked.append(window)
+                return
+        time.sleep(0.1)
+
+
+def first_step(name, command, data, limit=1500, window=False):
     """Start it and end it with everything behind it at the compiler's first step, which must have left a compiled file below DATA: the step is counted, too,
-    when it fails, and ending the others makes them say FAILED. A message box that waits for a click runs into the limit."""
+    when it fails, and ending the others makes them say FAILED. A message box that waits for a click runs into the limit.
+    WINDOW: the start window has to come up first, and is answered."""
     process = subprocess.Popen(command, cwd=command[0].parent, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
                                errors="replace", start_new_session=not WINDOWS)
     watch = threading.Timer(limit, end, [process])
     watch.start()
-    reached = False
+    reached, clicked = False, []
+    if window:
+        threading.Thread(target=start_window, args=[process, clicked], daemon=True).start()
     for line in process.stdout:
         print(f"  {line.rstrip()}", flush=True)
         if not reached and COMPILER.search(line):
@@ -69,8 +88,9 @@ def first_step(name, command, data, limit=1500):
     watch.cancel()
     made = [f.name for f in data.glob("cache/setup/*/build/**/*.cpp.o*") if f.suffix in (".o", ".obj") and f.stat().st_size]
     said = f"the compiler made {', '.join(made)}" if made else "the first step of the compiler failed" if reached else f"ended with {process.returncode} before the compiler"
-    print(f"{'ok   ' if reached and made else 'WRONG'} {name}: {said}", flush=True)
-    return reached and bool(made)
+    good = reached and bool(made) and (bool(clicked) or not window)
+    print(f"{'ok   ' if good else 'WRONG'} {name}: {said}{'' if clicked or not window else '; the start window did not come up'}", flush=True)
+    return good
 
 
 # In the place of python.exe: with the folder of the EXE's tools it starts the real Python on BUILD. The installer asks it for its version.
@@ -169,7 +189,7 @@ def main():
         (home() / "disc.txt").write_text(f"{image}\n")
         if (data / "cache/portable").exists():
             shutil.copytree(data / "cache/portable", home() / "cache/portable")  # not 300 MB once more
-        good &= first_step("without options, as a double-click does it", [marked], home())
+        good &= first_step("without options, as a double-click does it", [marked], home(), window=WINDOWS)
     finally:
         shutil.rmtree(home(), ignore_errors=True)  # made by this test, see above
     if WINDOWS and good:
