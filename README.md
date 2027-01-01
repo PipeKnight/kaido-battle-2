@@ -54,6 +54,10 @@ If something fails, the newest file in the folder `logs` says why.
 free on Windows; afterwards about 0.5 GB stay, because what only the setup needed is deleted. An update downloads about 115 MB of build tools again.
 Deleting the folder removes the game.
 
+- **Windows, from the version after 1.0.4 on:** started by a double-click, the program shows a window with your disc image, full screen, picture format,
+  start in 60 Hz, resolution, VSync, controls and graphics interface. It remembers them in `start.txt` in the data folder. "As set in the F1 menu" leaves
+  a choice to the game's own menu. You can switch the window off; hold Ctrl at the start or use `--settings` to see it again. Starts from RecompLauncher
+  and with options do not show it.
 - **Windows, from 1.0.4 on:** the first start asks for the folder, shows the free space of the drive and suggests `KaidoRacerRecomp` beside the
   program. If you have played an older version, its folder stays in use: `%LOCALAPPDATA%\KaidoRacerRecomp`. To move it, hold Shift while you
   start the program, or start it with `--move`. A small file `KaidoRacerRecomp.txt` in `%LOCALAPPDATA%` only notes the folder, so that a newer
