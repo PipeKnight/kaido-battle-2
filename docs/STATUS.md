@@ -8,6 +8,9 @@ a window, on SLES-53191.
 
 - **Slow seconds:** below "[video] slow second" the log now names what that second waited for: the disc, the screen, the card or the game itself
   (`patches/slow-second-parts.patch`, from my older racing ports; test `ps2secondpartstest`).
+- **Vector programs:** the setup prepares 178 places where one can start instead of 157: also those behind a stop with the D or T bit (found with
+  Tokyo Xtreme Racer Zero) and those whose address the code puts into a register for a jump (found in Bomberman Kart). No recorded drive of Kaido needed
+  one of them. The 21 new ones all compile, in 45 s with two jobs on a busy server. The setup as a whole has not run with them yet.
 - **Slow disks:** the disc image is read by a thread of its own, 4 MB ahead where the game reads on in a row (`patches/disc-beside.patch`, from my Rumble
   Racing port; test `ps2discbesidetest`). With a disk made to stop for 0.4 s at every tenth read:
 
