@@ -21,6 +21,8 @@ a window, on SLES-53191.
 | Loading a career and driving, 3,301 frames | 66 pictures and the sound the same as in 1.0.4, no wait for the disc in the log |
 
   A disk that stops for longer than the lead, or at a read in a new place, still holds the picture. Not tried with a real hard disk that sleeps.
+  The test of the reader alone, 16 checks with a made-up disk, passes on Linux and, in the packages of my WRC II Extreme port, on GitHub's Windows and macOS.
+  Kaido itself has not run with the new reader on Windows or macOS yet.
 
 ## Disc
 
