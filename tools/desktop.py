@@ -218,19 +218,23 @@ def environment(slot, compiler, api="auto"):
     return env
 
 
-def watch(command, env, stream, look, timeout=3600):
-    """together.run() that calls look() once a second while the program runs."""
+def watch(command, env, stream, look=lambda: None, timeout=3600):
+    """together.run() that calls look() once a second while the program runs. However long that takes, it goes on: only `timeout` seconds without anything new,
+    neither in what look() returns nor in the log, end it. The seconds waited here are counted instead of the clock, which also runs while the computer sleeps.
+    The rule comes from Tourist Trophy Recomp, where a fixed limit ended the setup of a slow computer."""
     with together.started(command, env=env, stdout=stream, stderr=subprocess.STDOUT) as part:
-        end = time.monotonic() + timeout
-        while part.poll() is None:
-            look()
+        seen, quiet = None, 0
+        while True:
             try:
-                part.wait(1)
+                status = part.wait(1)
+                break
             except subprocess.TimeoutExpired:
-                if time.monotonic() > end:
-                    raise
-    if part.returncode:
-        raise subprocess.CalledProcessError(part.returncode, command[0])
+                now = look(), os.fstat(stream.fileno()).st_size
+                seen, quiet = now, 0 if now != seen else quiet + 1
+                if quiet >= timeout:
+                    raise subprocess.TimeoutExpired(command, timeout) from None
+    if status:
+        raise subprocess.CalledProcessError(status, command[0])
 
 
 def programs_made(vu, text, known):
@@ -280,20 +284,22 @@ def warm(slot, command, compiler, program, complete=True, jobs=2):
                 env["PS2_VU_PREPARE"] = str(folder)
             log = slot / f"warm-{name}.log"
 
-            def look():  # minutes pass here on a slow computer; without a sign of life they look like a hang
+            def look():  # minutes pass here on a slow computer; without a sign of life they look like a hang. Returns how far the run is, for watch()
                 nonlocal shown, reached, news
                 if name not in ROUTES:
-                    return
-                made = max(shown, min(programs_made(slot / "vu", log.read_text(errors="replace"), known), total))  # a library is uncounted for a moment
+                    return None
+                counted = programs_made(slot / "vu", log.read_text(errors="replace"), known)
+                made = max(shown, min(counted, total))  # a library is uncounted for a moment
                 picture = max(reached, picture_reached(Path(temp)))
                 if made > shown:
                     text = f"Preparing the vector programs, {made} of {total}"
                 elif picture > reached and time.monotonic() - news >= QUIET:  # the race goes on when all programs are ready
                     text = f"Playing the start of a race unseen, picture {picture} of {frames}"
                 else:
-                    return
+                    return counted, picture
                 shown, reached, news = made, picture, time.monotonic()
                 progress(0.75 + 0.11 * made / max(total, 1) + 0.11 * picture / frames, text)
+                return counted, picture
             with log.open("wb") as stream:
                 watch([*command, "--game-dir", temp, "--quick-dir", temp, "--no-record", "--misses", Path(temp) / "misses.txt",
                        "--memcard", Path(temp) / "card.ps2", "--rtc", CLOCK, "--frames", str(frames), *(["--frames-dir", temp, "--frame-every", "100"] if name in ROUTES else []), *presses], env, stream, look)
@@ -318,8 +324,8 @@ def starts(slot, command, compiler):
     log = slot / "warm-start.log"
     try:
         with tempfile.TemporaryDirectory(dir=slot, ignore_cleanup_errors=True) as temp, log.open("wb") as stream:
-            together.run([*command, "--game-dir", temp, "--quick-dir", temp, "--no-record", "--misses", Path(temp) / "misses.txt", "--frames", "1"],
-                         env=environment(slot, compiler, "software"), stdout=stream, stderr=subprocess.STDOUT, timeout=600)
+            watch([*command, "--game-dir", temp, "--quick-dir", temp, "--no-record", "--misses", Path(temp) / "misses.txt", "--frames", "1"],
+                  environment(slot, compiler, "software"), stream, timeout=600)
     except (OSError, subprocess.SubprocessError):
         return False
     return "stopped after 1 frames" in log.read_text(errors="replace")
@@ -333,7 +339,7 @@ def warm_or_say(slot, command, compiler, program, complete=True, jobs=2):
     except (RuntimeError, OSError, subprocess.SubprocessError) as error:
         if not starts(slot, command, compiler):
             raise
-        why = "it took too long" if isinstance(error, subprocess.TimeoutExpired) else error
+        why = "nothing new came for a long time" if isinstance(error, subprocess.TimeoutExpired) else error
         print(f"The vector programs were not all prepared: {why}. The game compiles the rest while you play and can stutter then", flush=True)
 
 
@@ -348,8 +354,8 @@ def warm_card(slot, command, compiler, api="auto"):
     log = slot / "warm-card.log"
     try:
         with tempfile.TemporaryDirectory(dir=slot, ignore_cleanup_errors=True) as temp, log.open("wb") as stream:
-            together.run([*command, "--game-dir", temp, "--quick-dir", temp, "--no-record", "--misses", Path(temp) / "misses.txt", "--window",
-                          "--frames", "2"], env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=180)
+            watch([*command, "--game-dir", temp, "--quick-dir", temp, "--no-record", "--misses", Path(temp) / "misses.txt", "--window",
+                   "--frames", "2"], env, stream, timeout=180)
         text = log.read_text(errors="replace")
         if "using the software renderer" in text:
             print(f"No graphics card with {'Metal' if sys.platform == 'darwin' else 'Direct3D 12 or Vulkan' if os.name == 'nt' else 'Vulkan'} could be used. The processor will draw the picture, which is too slow to play", flush=True)

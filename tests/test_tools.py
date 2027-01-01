@@ -526,6 +526,69 @@ class Player(unittest.TestCase):
                 desktop.watch([sys.executable, "-c", "import time; time.sleep(60)"], None, log, lambda: None, timeout=1)
             self.assertLess(time.monotonic() - start, 20)
 
+    def test_a_slow_computer_gets_as_long_as_it_needs(self):
+        """The unseen race as a made-up program with a made-up clock: a picture, a vector program or a log line every 100 seconds."""
+        class Computer:
+            pid = 0
+
+            def __init__(self, life, last, sleeps=0):
+                self.life, self.last, self.sleeps, self.clock, self.worked = life, last, sleeps, 0, 0
+
+            @contextlib.contextmanager
+            def started(self, command, stdout, **_):
+                self.command, self.stream, self.returncode, self.worked = command, stdout, None, 0
+                self.temp = Path(command[command.index("--game-dir") + 1])
+                yield self
+
+            def poll(self):
+                return self.returncode
+
+            def wait(self, seconds):
+                self.clock += seconds
+                self.worked += seconds
+                if self.sleeps and self.worked == 50:  # the lid is closed for a night
+                    self.clock += self.sleeps
+                if "--frames-dir" not in self.command:  # the second start, which only loads
+                    return self.end("[vu-live +0.0s] loaded 1 compiled vector programs from 1 files in vu", 1)
+                step, left = divmod(self.worked, 100)
+                if step > self.last or left:
+                    raise subprocess.TimeoutExpired(self.command, seconds)
+                if self.life == "picture":
+                    (self.temp / f"frame_{100 * step:06d}.ppm").write_text("")
+                elif self.life == "program":
+                    work = self.temp.parent / "vu/work-1/src"
+                    work.mkdir(parents=True, exist_ok=True)
+                    (work / f"vu1_{step:03d}.cpp").write_text("void vu1_x(Vu0Regs &r, std::uint8_t *mem) {\n}\n")
+                    (work / f"vu1_{step:03d}.o").write_text("")
+                else:
+                    self.say("a line")
+                if step == 76:
+                    return self.end("[vu-live +9.1s] 1 new vector programs compiled in 9.0 s (1 with jump targets; generate 0.4, compile 8.1, link 0.5), switched in", 7600)
+                raise subprocess.TimeoutExpired(self.command, seconds)
+
+            def say(self, line):
+                self.stream.write(f"{line}\n".encode())
+                self.stream.flush()
+
+            def end(self, line, frames):
+                self.say(f"{line}\n[ee] stopped after {frames} frames, 5 cycles: frame limit reached")
+                self.returncode = 0
+                return 0
+
+        def setup(computer):
+            with tempfile.TemporaryDirectory() as temp, contextlib.redirect_stdout(io.StringIO()) as said, mock.patch("vectors.images", return_value=[("0_0000.bin", b"")]), \
+                    mock.patch.object(desktop.together, "started", computer.started), mock.patch.object(desktop.time, "monotonic", lambda: computer.clock):
+                desktop.warm(Path(temp), ["game"], "clang++", b"")
+            return said.getvalue()
+        for life in ("picture", "program", "line"):
+            with self.subTest(life=life):
+                self.assertIn("1 vector programs ready", setup(Computer(life, 76)))  # 7,600 seconds
+                stuck = Computer(life, 10)
+                with self.assertRaises(subprocess.TimeoutExpired):
+                    setup(stuck)
+                self.assertEqual(stuck.worked, 1000 + 3600)  # an hour after the last sign of life
+        self.assertIn("1 vector programs ready", setup(Computer("picture", 76, sleeps=8 * 3600)))
+
     @unittest.skipUnless(os.name == "nt", "Linux and macOS end only the parts of the setup")
     def test_an_editor_opened_after_a_setup_stays_open(self):
         for free in (False, True):
