@@ -11,6 +11,8 @@ a window, on SLES-53191.
 - **Vector programs:** the setup prepares 178 places where one can start instead of 157: also those behind a stop with the D or T bit (found with
   Tokyo Xtreme Racer Zero) and those whose address the code puts into a register for a jump (found in Bomberman Kart). No recorded drive of Kaido needed
   one of them. The 21 new ones all compile, in 45 s with two jobs on a busy server. The setup as a whole has not run with them yet.
+- **Slow computers:** preparing the vector programs no longer ends after an hour in all. It ends only after an hour without a new picture, program or line
+  in the log, and hours in which the computer sleeps do not count (found in Tourist Trophy). Tested with a made-up program and clock only.
 - **Slow disks:** the disc image is read by a thread of its own, which stays up to 4 MB ahead where the game reads on in a row
   (`patches/disc-beside.patch`, the common form of my racing ports; test `ps2discbesidetest`). **This form has not run with the game's disc here yet.**
   Before a release: the opening film to the title and the drive of 1.0.4, both with a slow disk, same pictures and sound as before.
