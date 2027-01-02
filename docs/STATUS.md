@@ -1,12 +1,12 @@
-# Status, 31 December 2026
+# Status, 2 January 2027
 
-The current version is 1.0.4. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only.
+The current version is 1.0.5. The European edition boots, and a test driver wins the first daytime event and a night battle with pad input only.
 Buying a part, saving and reloading after a full restart work. **No person has played it.** Every result below comes from Linux, most of them without
 a window, on SLES-53191.
 
-## For the next version, 1 January 2027 (not released)
+## New in 1.0.5
 
-The [draft of its release text](RELEASE-1.0.5.md) begins with the checks that are still open.
+What is still open for this version stands in [ACCEPTANCE.md](ACCEPTANCE.md). The checks below ran with commit 18f967b; the code of the game and its setup has not changed since.
 
 - **Start window on Windows:** started without options, the program shows one window instead of the choice of a file: disc image, full screen, picture
   format, start in 60 Hz, resolution, VSync, controls and graphics interface. It can be switched off; Ctrl held at the start or `--settings` brings it back.

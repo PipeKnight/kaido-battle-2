@@ -4,7 +4,7 @@ An independent port of Genki's 2004 mountain racer for PlayStation 2. It compile
 it in a window. It works with the European disc `SLES-53191` only; version 1.02 is the one I tested.
 The original title is 街道バトル2 CHAIN REACTION (Kaidō Battle 2: Chain Reaction).
 
-The current version is [1.0.4](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v1.0.4). It can switch to 16:9 while you play.
+The current version is [1.0.5](https://github.com/PipeKnight/kaido-battle-2/releases/tag/v1.0.5). On Windows it starts with a window for the disc image and the settings.
 The number is no promise: nobody has played it by hand yet.
 
 No game data is included. You need an image of your own disc. The only game art here is the icon.
@@ -54,7 +54,7 @@ If something fails, the newest file in the folder `logs` says why.
 free on Windows; afterwards about 0.5 GB stay, because what only the setup needed is deleted. An update downloads about 115 MB of build tools again.
 Deleting the folder removes the game.
 
-- **Windows, from the version after 1.0.4 on:** started by a double-click, the program shows a window with your disc image, full screen, picture format,
+- **Windows, from 1.0.5 on:** started by a double-click, the program shows a window with your disc image, full screen, picture format,
   start in 60 Hz, resolution, VSync, controls and graphics interface. It remembers them in `start.txt` in the data folder. "As set in the F1 menu" leaves
   a choice to the game's own menu. You can switch the window off; hold Ctrl at the start or use `--settings` to see it again. Starts from RecompLauncher
   and with options do not show it.

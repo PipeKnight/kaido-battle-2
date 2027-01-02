@@ -1,6 +1,6 @@
 # Acceptance
 
-The current version is 1.0.4. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
+The current version is 1.0.5. Items ticked with an earlier version were not all repeated with it; STATUS.md says which build a result is from.
 
 Every item is open until STATUS.md names the evidence. Track Japan and Europe separately.
 A test by hand is welcome, but not needed for the first release.
@@ -40,6 +40,11 @@ Ticks below are for Europe, software renderer, headless Linux runner. Japan has 
 - [x] The finished files of 1.0.4: the update, the same drives and a night battle won with the same pictures and sound, a start on an NVIDIA card
 - [x] 1.0.4: the display settings of the F1 menu in a window on an NVIDIA card (files of a3e1827)
 - [x] The EXE of 1.0.4 under Wine: the whole setup, two starts (files of a3e1827)
+- [x] 1.0.5 on Linux: a whole setup with 178 vector programs, the opening film and a recorded drive with a slow disk, a night battle won, a career saved and loaded (files of 18f967b, no graphics card)
+- [ ] The finished files of 1.0.5: a whole setup, the same battle, saving and loading, a start with every setting
+- [ ] Update from 1.0.4 to 1.0.5: card, keys, remembered disc and quick saves stay, a career loads
+- [ ] The EXE of 1.0.5 on Windows: accepts the disc as `.iso` and `.bin`, refuses others, the whole setup and a start from the start window
+- [ ] 1.0.5 on a graphics card in a window, and "Auto" while vector programs are still being compiled
 - [x] The finished files of 1.0.3: a daytime event won in 60 Hz, part of a night battle as in 1.0.2, a second start refused
 - [x] The finished EXE of 1.0.3 under Wine: accepts the disc, refuses others and a cut copy, begins the setup
 - [x] The finished files of 1.0.2: a night battle against a rival with the same pictures and sound as 1.0.1, a career saved and loaded

@@ -1,20 +1,3 @@
-> **DRAFT, 1 January 2027. Nothing of this is released, and the number 1.0.5 is not fixed. Delete this block before the release.**
->
-> Done: the packages and all tests without a disc are green on Windows, Linux and macOS (commit 4263a58). With the real disc, on Linux and drawn by the
-> processor (commit 18f967b): a whole setup with all 178 vector programs, and the disc reader with a slow disk in the opening film, in the recorded drive of 1.0.4
-> and in a window; a night battle won against a rival, and saving and loading, with the pictures and sound of 1.0.4. The results are in STATUS.md.
->
-> Still to be checked with the real disc. A point that fails or is left out also changes the text below:
->
-> 1. **The finished, signed Linux files:** a whole setup.
-> 2. **A race or battle against an opponent** from power-on to the result, with the finished files of exactly this version. Pictures and sound as with 1.0.4.
-> 3. **Save and load** in the game's own menu.
-> 4. **Update over 1.0.4:** memory card, keys, remembered disc and quick saves stay. A career and a quick save from before load.
-> 5. **Every setting** of RecompLauncher, and every choice of the start window: the game starts with it.
-> 6. **The EXE, under Wine or on Windows:** the start window takes the disc as `.iso` and as `.bin`, refuses another game, and the setup runs through.
-> 7. **A graphics card:** one start in a window, and one with Auto while programs are still being compiled: it stays at 2x, and how many slow calls a picture has
->    then and later. Without a card in the test computer this stays open, and the text has to say so.
-
 **On Windows a start window now has your disc image and the main settings.** Choppy moments because of a slow disk should become fewer, on every system.
 
 ### Changes since 1.0.4
@@ -89,13 +72,22 @@ accelerates, Square brakes. For analog triggers or a wheel choose "Controls" in 
 
 **Nobody has played it by hand yet.** I tested with programs that press the buttons, on Linux.
 
-New in this version:
+New in this version, with the real disc, on Linux and drawn by the processor:
 
-- **The disc reader with the game:** the whole opening film and a recorded drive have the same pictures and sound with a disk made slow on purpose as before. In a window the game still
-  waited for a read in a new place, 0.4 s at most.
 - **A whole setup** with all 178 vector programs: 19 minutes on four shared processor cores. The next start loaded all of them.
-- **The disc reader without the game:** reads in order, late answers, jumps and the end of the image, with a made-up disc, on Windows, Linux and macOS.
+- **A night battle against a rival,** to "YOU WIN": 244 pictures and the sound are the same as with 1.0.4.
+- **Saving in the game's own menu, a restart and loading the career:** the same pictures and sound as with 1.0.4.
+- **The disc reader with a disk made slow on purpose:** the whole opening film has the same pictures and sound as without it, and a recorded drive the same as 1.0.4. In a window the
+  game still waited for reads in a new place, each time as long as the disk stopped.
+
+Without the game, on Windows, Linux and macOS:
+
+- **The start window,** used by a program as a player would: every setting reaches the game, a missing image and a file that is no disc image are refused, and the window stays away when it is switched off.
+- **The disc reader:** reads in order, late answers, jumps and the end of the image, with a made-up disc.
 - **The setup on a slow computer:** with a made-up program and clock, more than two hours with a sign of life every 100 seconds, and a night in which the computer sleeps.
+- **"Auto"** with made-up times only. I have not seen it at work in this game.
+
+This version has not run on a graphics card yet. The pictures of the card were checked with 1.0.4.
 
 With 1.0.4 and earlier versions:
 
