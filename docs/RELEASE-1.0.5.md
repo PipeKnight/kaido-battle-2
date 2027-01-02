@@ -2,7 +2,7 @@
 >
 > Done: the packages and all tests without a disc are green on Windows, Linux and macOS (commit 4263a58). With the real disc, on Linux and drawn by the
 > processor (commit 18f967b): a whole setup with all 178 vector programs, and the disc reader with a slow disk in the opening film, in the recorded drive of 1.0.4
-> and in a window. The results are in STATUS.md.
+> and in a window; a night battle won against a rival, and saving and loading, with the pictures and sound of 1.0.4. The results are in STATUS.md.
 >
 > Still to be checked with the real disc. A point that fails or is left out also changes the text below:
 >

@@ -36,6 +36,8 @@ The [draft of its release text](RELEASE-1.0.5.md) begins with the checks that ar
 | --- | --- |
 | From power-on through the whole opening film to the title, 8,600 frames without a window | With the slow disk 43 pictures, the sound and all 573 checkpoints as without the thread and with a fast disk; the last pictures show the end of the film and "Press Start Button" |
 | Loading a career and driving, 3,301 frames, with the slow disk | 66 pictures and the sound the same as in 1.0.4 |
+| A night battle against a rival, from five seconds after its start to "YOU WIN" and back to the parking area, 4,881 frames | 244 pictures and the sound the same as in 1.0.4. From power-on, 222 pictures up to frame 22,200, shortly before the battle, are the same too; the 1,420 frames between were not compared |
+| Saving the career in the game's menu, a restart and loading it | 105 pictures and both sounds the same as in 1.0.4 |
 | The same start in a window, 4,000 frames, which end in the film, with the slow disk | All 266 checkpoints of the recording as without the slow disk. The game waited 4.9 s for the disc in all. An earlier form waited 4.7 s in 5,600 frames, and 47.4 s without the thread |
 
   A disk that stops for longer than the lead, or at a read in a new place, still holds the picture. Not tried with a real hard disk that sleeps.
